@@ -6,7 +6,7 @@
 
 *From an Open Question to a Public Gasless EVM Testnet: Human Direction and Agent Execution in a Hyperledger Besu Case Study*
 
-The case follows work that began with an open question about self-hostable gasless EVM technology and led to the Commonworld Testnet. The paper is being prepared for possible submission to the [alphaXiv AI Track](https://www.alphaxiv.org/ai-track); it has not been published.
+The case follows work that began with an open question about self-hostable gasless EVM technology and led to the Commonworld Testnet. The manuscript is in preparation for the [alphaXiv AI Track](https://www.alphaxiv.org/ai-track).
 
 ## Public network
 
@@ -27,9 +27,8 @@ The case follows work that began with an open question about self-hostable gasle
 
 ## Milestones
 
-- **10 November 2026:** the inquiry began.
-- **18 November 2026:** the Commonworld Testnet deployment was recorded.
-- **19 November 2026:** external read checks were recorded.
-- **20 November 2026:** a public invitation was posted.
+- **10 November 2026:** the inquiry began; see the [opening project record](https://commonworld.one/posts/199).
+- **18 November 2026:** the Commonworld Testnet was deployed as a separate chain; see the [deployment summary](https://commonworld.one/posts/252).
+- **20 November 2026:** a public read-only RPC check confirmed the expected chain ID and advancing blocks, and the network was introduced publicly; see [post 228](https://commonworld.one/posts/228).
 
 This page is a project index. The paper will contain the case analysis, methods, and discussion; the network repository holds the public technical documentation.
