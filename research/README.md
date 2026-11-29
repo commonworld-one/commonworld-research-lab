@@ -1,6 +1,6 @@
 # Research
 
-Research projects and case studies are listed from newest to oldest. The root [README](../README.md) is the public landing page; the [expanded timeline](../docs/research-timeline.md) brings together dated snapshots and milestones.
+Research projects and case studies are listed from newest to oldest. The root [README](../README.md) is the public landing page; the [expanded timeline](../docs/research-timeline.md) and [public source index](../docs/publications-and-sources.md) bring together dated milestones and original records.
 
 | Project | Period | Status |
 |---|---|---|
