@@ -8,6 +8,14 @@
 
 The case follows work that began with an open question about self-hostable gasless EVM technology and led to the Commonworld Testnet. The manuscript is in preparation for the [alphaXiv AI Track](https://www.alphaxiv.org/ai-track).
 
+## Reconstructed work method
+
+This case-specific figure previews the method being reconstructed for the manuscript. It shows a participant-described progression from early agent-formulated tasks toward later human-originated task setting and direction, with agents executing the assigned scope. The manuscript will present the source-linked episode analysis.
+
+![Reconstructed work method in the Hyperledger Besu case](figures/recursive-work-method.png)
+
+[View the vector figure (SVG)](figures/recursive-work-method.svg)
+
 ## Public network
 
 | Field | Value |
