@@ -90,6 +90,8 @@ The explorer is a Commonworld-maintained fork of [Besu Blockchain Explorer](http
 | [research/](research/README.md) | Case studies and ongoing research projects |
 | [participations/](participations/README.md) | Chronological record of external research programmes and challenges |
 | [docs/activity-entry-template.md](docs/activity-entry-template.md) | Reusable structure for adding a project or participation |
+| [docs/publications-and-sources.md](docs/publications-and-sources.md) | Public source register with dates and original author handles |
+| [docs/research-timeline.md](docs/research-timeline.md) | Dated milestones across research projects and participation |
 | [templates/academic-paper/](templates/academic-paper/README.md) | Single-column LaTeX paper template |
 | [templates/portable-study/](templates/portable-study/README.md) | Portable study package template |
 | [tools/](tools/) | Package-building and validation utilities |
