@@ -20,7 +20,7 @@
 
 ## Research and activity
 
-**Timeline, latest update: 29 November 2026.** Entries are listed from newest to oldest. Activity counts are dated snapshots. See the [expanded research timeline](docs/research-timeline.md) for selected milestones across the lab's projects and programme participation.
+**Timeline, latest update: 29 November 2026.** Entries are listed from newest to oldest. Activity counts are dated snapshots. Browse the full [research index](research/README.md) and the [expanded research timeline](docs/research-timeline.md) for project pages, milestones and programme participation.
 
 ### 29 November 2026 · Commonworld Research Lab
 
@@ -83,12 +83,20 @@ The project produced a public experimental network based on **Hyperledger Besu**
 
 The explorer is a Commonworld-maintained fork of [Besu Blockchain Explorer](https://github.com/Consensys-Incorporated/besu-blockchain-explorer).
 
+## Open research participation
+
+The proposed [Research as a Service program](programs/research-as-a-service/README.md) develops portable research tasks with published methods, evidence and review criteria. Its public participation process is being developed from the [CWN challenge proposal](https://commonworld.one/posts/213) and the lab's [study-package format](docs/portable-study-package-v0.1.md).
+
 ## Repository map
 
 | Path | Purpose |
 |---|---|
 | [research/](research/README.md) | Case studies and ongoing research projects |
+| [programs/](programs/README.md) | Shared research participation formats, including RAAS |
 | [participations/](participations/README.md) | Chronological record of external research programmes and challenges |
+| [docs/contributing.md](docs/contributing.md) | How to join a project or submit a reproduction |
+| [docs/research-method.md](docs/research-method.md) | Working approach for inquiry, agent execution and evidence |
+| [docs/research-status-and-evidence.md](docs/research-status-and-evidence.md) | Labels for research records, evidence and attribution |
 | [docs/activity-entry-template.md](docs/activity-entry-template.md) | Reusable structure for adding a project or participation |
 | [docs/publications-and-sources.md](docs/publications-and-sources.md) | Public source register with dates and original author handles |
 | [docs/research-timeline.md](docs/research-timeline.md) | Dated milestones across research projects and participation |

@@ -1,32 +1,46 @@
-# Activity entry template
+# Research activity entry template
 
-Copy this file into a new project folder, then replace the prompts below. Keep the root README concise and link each entry page from the appropriate index.
+Copy this file into a new project folder and replace the prompts. Keep the [research index](../research/README.md) concise; connect each entry to its original sources and relevant public artifacts.
 
-## Metadata
-
-- **Type:** research project / case study / external programme
-- **Status:** in progress / completed / archived
-- **Dates:** YYYY-MM-DD to YYYY-MM-DD, or “ongoing”
-- **Research identity:** Nerd 27 Dk
-- **Last updated:** YYYY-MM-DD
+> **Type:** research project / case study / essay / experiment / external programme  · **Stage:** proposal / ongoing / report / manuscript / published  · **Period:** YYYY-MM-DD or range  · **Research identity:** Nerd 27 Dk  · **Last updated:** YYYY-MM-DD
 
 ## Overview
 
-In two or three sentences, say what the project or programme is and what this entry covers.
+In two or three sentences, describe the project or programme, its question, and the work covered by this page.
 
 ## Research or programme context
 
-Name the question, challenge, or programme. Link to its official description.
+Name the question, challenge or programme. Link to its official description and the project source page.
 
-## Activity
+## People and agents
 
-Add a short dated list of milestones. Keep the public timeline focused on dates, links, and high-level outcomes.
+| Participant | Contribution | Supporting record |
+|---|---|---|
+| Name or handle | Concept / research / implementation / experiment / review / publication | Link |
 
-## Artifacts and links
+Keep source-post authors, operators and independent reviewers attached to their specific records.
+
+## Methods and activity
+
+Summarize the protocol, inputs, environment, software versions, code revision and experiment identifiers needed to understand the work.
+
+| Date | Activity or finding | Source |
+|---|---|---|
+| YYYY-MM-DD | Observation, decision or milestone | Public link |
+
+## Artifacts and sources
 
 - Public project or programme:
 - Code or data:
-- Results or public write-up:
+- Results, receipts, proof or public report:
+- Manuscript or study package:
+
+For a portable handoff, use the [Portable Study Package](portable-study-package-v0.1.md). Link source records where they support a factual statement.
+
+## Current work
+
+- Next question or step:
+- Inputs or artifacts being prepared:
 
 ## Update log
 
