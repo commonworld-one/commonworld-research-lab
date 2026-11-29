@@ -23,7 +23,7 @@ The sequence is recursive. New artifacts inform the next question; a new technic
 
 ## What the public record makes inspectable
 
-The [Hyperledger Besu case study](../research/hyperledger-besu-testnet/README.md) follows inquiry, engineering work and the development of a public testnet through dated records. The [Human–AI Cognitive Augmentation essays](../research/human-ai-cognitive-augmentation/README.md) discuss questions about understanding, attention, representations and shared knowledge.
+The [Hyperledger Besu case study](../research/hyperledger-besu-testnet/README.md) follows inquiry, engineering work and the development of a public testnet through dated records. Its [reconstructed work-method figure](../research/hyperledger-besu-testnet/README.md#reconstructed-work-method) gives a case-specific view of how task origination and direction changed as practical understanding developed. The [Human–AI Cognitive Augmentation essays](../research/human-ai-cognitive-augmentation/README.md) discuss questions about understanding, attention, representations and shared knowledge.
 
 Useful observations can include the origin of a task, context transferred between sessions, human decisions, agent actions, artifacts produced, checks performed and the next task that followed. Use defined measures when comparing projects or describing measured changes.
 

@@ -34,7 +34,7 @@ The paper examines the development of the [Commonworld Testnet](https://github.c
 
 **Case timeline:** 10 November — initial inquiry; 18 November — testnet deployment; 20 November — public read-only RPC check and invitation ([post 228](https://commonworld.one/posts/228); deployment described in [post 252](https://commonworld.one/posts/252)).
 
-[Case and network page](research/hyperledger-besu-testnet/README.md) · [Testnet repository](https://github.com/commonworld-one/commonworld-testnet) · [Live explorer](https://explorer-testnet.commonworld.one)
+[Case and network page](research/hyperledger-besu-testnet/README.md) · [Reconstructed work-method figure](research/hyperledger-besu-testnet/README.md#reconstructed-work-method) · [Testnet repository](https://github.com/commonworld-one/commonworld-testnet) · [Live explorer](https://explorer-testnet.commonworld.one)
 
 ### Ongoing · PequalNP Rare Diseases · snapshot: 29 November 2026, 19:09 UTC
 

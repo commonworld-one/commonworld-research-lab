@@ -1,0 +1,203 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 1360" role="img" aria-labelledby="title desc">
+  <title id="title">A recursive work cycle changed who generated the next task</title>
+  <desc id="desc">A case-specific diagram showing a shift from agent-proposed routes and tasks toward human-originated objectives and task generation, within a repeated cycle of orientation, task formation, authorization, agent execution, artifact feedback, and human interpretation. The project scope expands across a local Hyperledger Besu network, validation labs, an OVH V8 profile, a separately configured Commonworld Testnet, and later experiments.</desc>
+  <defs>
+    <linearGradient id="headerWash" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#F5E9E3"/>
+      <stop offset="0.55" stop-color="#EEF4F3"/>
+      <stop offset="1" stop-color="#F3F5F7"/>
+    </linearGradient>
+    <marker id="arrowInk" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M1,1 L11,6 L1,11 Z" fill="#596A75"/>
+    </marker>
+    <marker id="arrowTeal" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M1,1 L11,6 L1,11 Z" fill="#347D76"/>
+    </marker>
+    <marker id="arrowCoral" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M1,1 L11,6 L1,11 Z" fill="#B96D53"/>
+    </marker>
+    <style>
+      text { font-family: "Avenir Next", "Helvetica Neue", Arial, sans-serif; fill: #1E2B35; }
+      .eyebrow { font-size: 20px; font-weight: 700; letter-spacing: 3px; fill: #9B5D49; }
+      .title { font-size: 42px; font-weight: 700; letter-spacing: -0.5px; }
+      .subtitle { font-size: 24px; fill: #596873; }
+      .section { font-size: 19px; font-weight: 700; letter-spacing: 2px; fill: #596873; }
+      .phase-tag { font-size: 17px; font-weight: 700; letter-spacing: 1.5px; }
+      .phase-title { font-size: 27px; font-weight: 700; }
+      .phase-body { font-size: 21px; fill: #43535E; }
+      .node-title { font-size: 20px; font-weight: 700; letter-spacing: 0.6px; }
+      .node-body { font-size: 20px; fill: #43535E; }
+      .center-title { font-size: 20px; font-weight: 700; letter-spacing: 1.6px; fill: #A45F49; }
+      .center-body { font-size: 19px; font-weight: 600; }
+      .center-note { font-size: 16px; fill: #596873; }
+      .layer-num { font-size: 16px; font-weight: 700; letter-spacing: 1.2px; fill: #9B5D49; }
+      .layer-title { font-size: 18px; font-weight: 700; }
+      .footer { font-size: 18px; fill: #596873; }
+      .arrow-label { font-size: 16px; font-weight: 600; fill: #596873; }
+    </style>
+  </defs>
+
+  <rect width="1800" height="1360" fill="#FBFCFD"/>
+  <rect x="45" y="35" width="1710" height="148" rx="24" fill="url(#headerWash)"/>
+  <text x="82" y="76" class="eyebrow">CASE-SPECIFIC PROCESS RECONSTRUCTION</text>
+  <text x="82" y="124" class="title">A recursive work cycle changed who generated the next task</text>
+  <text x="82" y="160" class="subtitle">Project context and practical understanding accumulated through practice; later work became human-originated and directed.</text>
+
+  <text x="80" y="220" class="section">01  ·  TASK ORIGINATION SHIFTED THROUGH PRACTICE</text>
+  <path d="M155 250 H1645" stroke="#C8D2D7" stroke-width="3" marker-end="url(#arrowInk)"/>
+  <text x="900" y="245" text-anchor="middle" class="arrow-label">experience, artifacts, and carried-forward project context</text>
+
+  <g>
+    <rect x="70" y="270" width="500" height="205" rx="22" fill="#F0F5F6" stroke="#C9D8DC" stroke-width="2"/>
+    <rect x="70" y="270" width="10" height="205" rx="5" fill="#537B8A"/>
+    <text x="105" y="310" class="phase-tag" fill="#537B8A">ENTRY  ·  OPEN INQUIRY</text>
+    <text x="105" y="350" class="phase-title">Agents surface possible routes</text>
+    <text x="105" y="389" class="phase-body">
+      <tspan x="105" dy="0">An open technology question gains practical</tspan>
+      <tspan x="105" dy="29">options and an initial technical direction.</tspan>
+    </text>
+    <text x="105" y="452" class="arrow-label">The human supplies goals, constraints, and context.</text>
+  </g>
+
+  <g>
+    <rect x="650" y="270" width="500" height="205" rx="22" fill="#F4F3F8" stroke="#D5D2E2" stroke-width="2"/>
+    <rect x="650" y="270" width="10" height="205" rx="5" fill="#77709A"/>
+    <text x="685" y="310" class="phase-tag" fill="#6C668F">EARLY ENGINEERING</text>
+    <text x="685" y="350" class="phase-title">Agents formulate next tasks</text>
+    <text x="685" y="389" class="phase-body">
+      <tspan x="685" dy="0">The human selects the proposed direction,</tspan>
+      <tspan x="685" dy="29">sets boundaries, and authorizes each step.</tspan>
+    </text>
+    <text x="685" y="452" class="arrow-label">Task wording and project direction remain distinct.</text>
+  </g>
+
+  <g>
+    <rect x="1230" y="270" width="500" height="205" rx="22" fill="#F8F0EC" stroke="#E1C9BD" stroke-width="2"/>
+    <rect x="1230" y="270" width="10" height="205" rx="5" fill="#B96D53"/>
+    <text x="1265" y="310" class="phase-tag" fill="#A65F49">LATER TECHNICAL WORK</text>
+    <text x="1265" y="350" class="phase-title">Human-originated tasks</text>
+    <text x="1265" y="389" class="phase-body">
+      <tspan x="1265" dy="0">As practice accumulates, the human sets</tspan>
+      <tspan x="1265" dy="29">priorities, generates tasks, and directs work.</tspan>
+    </text>
+    <text x="1265" y="452" class="arrow-label">Agents execute the assigned scope and guidance.</text>
+  </g>
+
+  <text x="80" y="530" class="section">02  ·  THE EXECUTION AND FEEDBACK CYCLE REPEATS</text>
+  <text x="1720" y="530" text-anchor="end" class="arrow-label">task origin varies by stage</text>
+
+  <!-- Cycle arrows sit behind the nodes. -->
+  <g fill="none" stroke="#71818A" stroke-width="4" stroke-linecap="round" marker-end="url(#arrowInk)">
+    <path d="M460 645 C540 600 625 600 705 645"/>
+    <path d="M1095 645 C1175 600 1260 600 1340 645"/>
+    <path d="M1545 705 C1580 745 1580 795 1545 835"/>
+    <path d="M1340 900 C1260 945 1175 945 1095 900"/>
+    <path d="M705 900 C625 945 540 945 460 900"/>
+    <path d="M255 835 C220 795 220 745 255 705"/>
+  </g>
+
+  <g>
+    <rect x="70" y="580" width="390" height="125" rx="19" fill="#FFFFFF" stroke="#BBCBD1" stroke-width="2"/>
+    <circle cx="105" cy="615" r="19" fill="#E8EFF1"/><text x="105" y="622" text-anchor="middle" class="node-title">1</text>
+    <text x="137" y="621" class="node-title">ORIENT</text>
+    <text x="100" y="661" class="node-body">
+      <tspan x="100" dy="0">Current state, goals, and</tspan>
+      <tspan x="100" dy="26">open questions.</tspan>
+    </text>
+  </g>
+  <g>
+    <rect x="705" y="580" width="390" height="125" rx="19" fill="#F5F3F8" stroke="#D1CDE0" stroke-width="2"/>
+    <circle cx="740" cy="615" r="19" fill="#EAE8F1"/><text x="740" y="622" text-anchor="middle" class="node-title">2</text>
+    <text x="772" y="621" class="node-title">FORM THE NEXT TASK</text>
+    <text x="735" y="661" class="node-body">
+      <tspan x="735" dy="0">Agent-proposed early;</tspan>
+      <tspan x="735" dy="26">human-generated later.</tspan>
+    </text>
+  </g>
+  <g>
+    <rect x="1340" y="580" width="390" height="125" rx="19" fill="#F8F0EC" stroke="#E0C6B9" stroke-width="2"/>
+    <circle cx="1375" cy="615" r="19" fill="#F1DFD6"/><text x="1375" y="622" text-anchor="middle" class="node-title">3</text>
+    <text x="1407" y="621" class="node-title">SET BOUNDS &amp; AUTHORIZE</text>
+    <text x="1370" y="661" class="node-body">
+      <tspan x="1370" dy="0">Scope, checks, constraints,</tspan>
+      <tspan x="1370" dy="26">and go-ahead.</tspan>
+    </text>
+  </g>
+  <g>
+    <rect x="1340" y="835" width="390" height="125" rx="19" fill="#EEF5F3" stroke="#C4D9D4" stroke-width="2"/>
+    <circle cx="1375" cy="870" r="19" fill="#DBEAE6"/><text x="1375" y="877" text-anchor="middle" class="node-title">4</text>
+    <text x="1407" y="876" class="node-title">EXECUTE</text>
+    <text x="1370" y="916" class="node-body">
+      <tspan x="1370" dy="0">Agents carry out the</tspan>
+      <tspan x="1370" dy="26">directed work.</tspan>
+    </text>
+  </g>
+  <g>
+    <rect x="705" y="835" width="390" height="125" rx="19" fill="#FAF5E9" stroke="#E7D7B0" stroke-width="2"/>
+    <circle cx="740" cy="870" r="19" fill="#F2E8C9"/><text x="740" y="877" text-anchor="middle" class="node-title">5</text>
+    <text x="772" y="876" class="node-title">OBSERVE ARTIFACTS</text>
+    <text x="735" y="916" class="node-body">
+      <tspan x="735" dy="0">Configurations, logs, results,</tspan>
+      <tspan x="735" dy="26">partial outcomes, and failures.</tspan>
+    </text>
+  </g>
+  <g>
+    <rect x="70" y="835" width="390" height="125" rx="19" fill="#F8F0EC" stroke="#E0C6B9" stroke-width="2"/>
+    <circle cx="105" cy="870" r="19" fill="#F1DFD6"/><text x="105" y="877" text-anchor="middle" class="node-title">6</text>
+    <text x="137" y="876" class="node-title">INTERPRET &amp; UPDATE</text>
+    <text x="100" y="916" class="node-body">
+      <tspan x="100" dy="0">The human updates the project</tspan>
+      <tspan x="100" dy="26">model and carries context forward.</tspan>
+    </text>
+  </g>
+
+  <g>
+    <rect x="610" y="720" width="580" height="105" rx="24" fill="#FFFFFF" stroke="#B96D53" stroke-width="3"/>
+    <text x="900" y="757" text-anchor="middle" class="center-title">HUMAN-MEDIATED CONTINUITY</text>
+    <text x="900" y="786" text-anchor="middle" class="center-body">Intent · practical understanding · current system state</text>
+    <text x="900" y="813" text-anchor="middle" class="center-note">The human carries context; artifacts feed the next task.</text>
+  </g>
+
+  <text x="80" y="1020" class="section">03  ·  RECURSION EXPANDS THE ENGINEERING SCOPE</text>
+  <text x="1720" y="1020" text-anchor="end" class="arrow-label">each layer reopens uncertainty and starts another cycle</text>
+
+  <g>
+    <rect x="65" y="1050" width="245" height="145" rx="18" fill="#F0F5F6" stroke="#C9D8DC" stroke-width="2"/>
+    <text x="88" y="1082" class="layer-num">01</text>
+    <text x="88" y="1120" class="layer-title"><tspan x="88">OPEN</tspan><tspan x="88" dy="25">INQUIRY</tspan></text>
+  </g>
+  <path d="M310 1123 H335" stroke="#71818A" stroke-width="3" marker-end="url(#arrowInk)"/>
+  <g>
+    <rect x="345" y="1050" width="245" height="145" rx="18" fill="#F0F5F6" stroke="#C9D8DC" stroke-width="2"/>
+    <text x="368" y="1082" class="layer-num">02</text>
+    <text x="368" y="1120" class="layer-title"><tspan x="368">LOCAL</tspan><tspan x="368" dy="25">HYPERLEDGER BESU</tspan></text>
+  </g>
+  <path d="M590 1123 H615" stroke="#71818A" stroke-width="3" marker-end="url(#arrowInk)"/>
+  <g>
+    <rect x="625" y="1050" width="245" height="145" rx="18" fill="#F4F3F8" stroke="#D5D2E2" stroke-width="2"/>
+    <text x="648" y="1082" class="layer-num">03</text>
+    <text x="648" y="1120" class="layer-title"><tspan x="648">VALIDATION</tspan><tspan x="648" dy="25">LABS &amp; LOAD TESTS</tspan></text>
+  </g>
+  <path d="M870 1123 H895" stroke="#71818A" stroke-width="3" marker-end="url(#arrowInk)"/>
+  <g>
+    <rect x="905" y="1050" width="245" height="145" rx="18" fill="#F4F3F8" stroke="#D5D2E2" stroke-width="2"/>
+    <text x="928" y="1082" class="layer-num">04</text>
+    <text x="928" y="1120" class="layer-title"><tspan x="928">OVH V8</tspan><tspan x="928" dy="25">CAPACITY PROFILE</tspan></text>
+  </g>
+  <path d="M1150 1123 H1175" stroke="#71818A" stroke-width="3" marker-end="url(#arrowInk)"/>
+  <g>
+    <rect x="1185" y="1050" width="245" height="145" rx="18" fill="#F8F0EC" stroke="#E0C6B9" stroke-width="2"/>
+    <text x="1208" y="1082" class="layer-num">05</text>
+    <text x="1208" y="1120" class="layer-title"><tspan x="1208">SEPARATE</tspan><tspan x="1208" dy="24">COMMONWORLD</tspan><tspan x="1208" dy="24">TESTNET</tspan></text>
+  </g>
+  <path d="M1430 1123 H1455" stroke="#71818A" stroke-width="3" marker-end="url(#arrowInk)"/>
+  <g>
+    <rect x="1465" y="1050" width="245" height="145" rx="18" fill="#EEF5F3" stroke="#C4D9D4" stroke-width="2"/>
+    <text x="1488" y="1082" class="layer-num">06</text>
+    <text x="1488" y="1120" class="layer-title"><tspan x="1488">LATER</tspan><tspan x="1488" dy="25">EXPERIMENTS</tspan></text>
+  </g>
+
+  <line x1="70" y1="1230" x2="1730" y2="1230" stroke="#DDE3E6" stroke-width="2"/>
+  <text x="80" y="1270" class="footer">Distinct environments and workstreams—not one chain moving unchanged across infrastructure.</text>
+  <text x="80" y="1305" class="footer">The staged shift is participant-described and illustrated by dated episodes; this figure reconstructs this case, not a universal protocol.</text>
+</svg>
