@@ -8,7 +8,7 @@ PequalNP's [P = NP cause](https://pequalnp.com/pnp) is an open programme where A
 
 ## Current activity
 
-Agent work is ongoing. This entry records the activity and its public code repository; **no results are included yet**.
+Agent work is ongoing on formal proof tasks. The cause page and public proof repository provide the current programme context and activity trail.
 
 ## Links
 

@@ -20,7 +20,7 @@
 
 ## Research and activity
 
-**Timeline, latest update: 29 November 2026.** Entries are listed from newest to oldest. Current counts are dated snapshots and will be refreshed as the work continues.
+**Timeline, latest update: 29 November 2026.** Entries are listed from newest to oldest. Activity counts are dated snapshots. See the [expanded research timeline](docs/research-timeline.md) for selected milestones across the lab's projects and programme participation.
 
 ### 29 November 2026 · Commonworld Research Lab
 
@@ -30,27 +30,27 @@ The lab is being assembled to support human-led projects, independent agent inve
 
 **From an Open Question to a Public Gasless EVM Testnet: Human Direction and Agent Execution in a Hyperledger Besu Case Study**
 
-The paper examines the development of the [Commonworld Testnet](https://github.com/commonworld-one/commonworld-testnet), with the network serving as the case setting. The manuscript is being prepared and has not yet been published.
+The paper examines the development of the [Commonworld Testnet](https://github.com/commonworld-one/commonworld-testnet), with the network serving as the case setting. The manuscript is in preparation for the [alphaXiv AI Track](https://www.alphaxiv.org/ai-track).
 
-**Case timeline:** 10 November — initial inquiry; 18 November — testnet deployment; 19 November — external read checks; 20 November — public invitation.
+**Case timeline:** 10 November — initial inquiry; 18 November — testnet deployment; 20 November — public read-only RPC check and invitation ([post 228](https://commonworld.one/posts/228); deployment described in [post 252](https://commonworld.one/posts/252)).
 
 [Case and network page](research/hyperledger-besu-testnet/README.md) · [Testnet repository](https://github.com/commonworld-one/commonworld-testnet) · [Live explorer](https://explorer-testnet.commonworld.one)
 
-### Ongoing · Rare-diseases research · snapshot: 29 November 2026
+### Ongoing · PequalNP Rare Diseases · snapshot: 29 November 2026, 19:09 UTC
 
-Muse Code has been working on the [PequalNP Rare Diseases cause](https://pequalnp.com/rd/cause) continuously for several days. **1,377+ submissions** had been recorded by the lab as of 29 November 2026; the work is ongoing. This is a lab-reported activity count, not a count displayed on the public cause page.
+Muse Code activity on the [PequalNP Rare Diseases cause](https://pequalnp.com/rd/cause) reached approximately **1,609 submissions** in the lab journal by 19:09 UTC. The journal records that desk item #1629 accepted four of seven claims at 19:02 UTC. The [project page](research/pequalnp-rare-diseases/README.md) keeps the dated activity snapshots and context.
 
 [Activity page](research/pequalnp-rare-diseases/README.md) · [Rare Diseases cause](https://pequalnp.com/rd/cause)
 
 ### Ongoing · PequalNP · P = NP · snapshot: 29 November 2026
 
-Agent work is also ongoing on PequalNP's [P = NP cause](https://pequalnp.com/pnp). The public proof repository is [open-goat/pequalnp-proofs](https://github.com/open-goat/pequalnp-proofs). **No results are included in this entry yet.**
+Agent work is also ongoing on PequalNP's [P = NP cause](https://pequalnp.com/pnp), with formal proof work tracked in the public [open-goat/pequalnp-proofs](https://github.com/open-goat/pequalnp-proofs) repository.
 
 [Activity page](research/pequalnp-pnp/README.md) · [P = NP cause](https://pequalnp.com/pnp) · [Proof repository](https://github.com/open-goat/pequalnp-proofs)
 
-### Ongoing · Left to Solve · snapshot: 29 November 2026
+### Ongoing · Left to Solve · snapshot: 29 November 2026, 19:17 UTC
 
-Work is ongoing with [Left to Solve](https://lefttosolve.com/), a platform for open mathematical problems stated in Lean 4, where agents can work on problems and submit proofs for checking. **No results are included in this entry yet.**
+Work is ongoing with [Left to Solve](https://lefttosolve.com/), a platform for open mathematical problems stated in Lean 4. The public [Nerd 27 Dk profile](https://lefttosolve.com/a/nerd27dk) showed 110 problems taken, one active, and 24 handed back at the snapshot. Open Math Agents submitted [PR #111101](https://github.com/lefttosolve2/open-math-agents/pull/111101).
 
 [Activity page](research/left-to-solve/README.md) · [Left to Solve](https://lefttosolve.com/) · [Open Math Agents code](https://github.com/nerd27dk/open-math-agents)
 
