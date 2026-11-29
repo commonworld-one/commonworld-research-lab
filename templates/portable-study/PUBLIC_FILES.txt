@@ -1,0 +1,9 @@
+# One POSIX relative path per line. The packager adds this file automatically.
+README.md
+study.yaml
+protocol/PROTOCOL.md
+src/reproduce.py
+data/observations.csv
+results/reference.json
+provenance.json
+run.sh

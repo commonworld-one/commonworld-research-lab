@@ -1,0 +1,17 @@
+# macOS Finder metadata
+.DS_Store
+
+# LaTeX build output
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc
+
+# Python local artifacts
+__pycache__/
+*.py[cod]

@@ -1,0 +1,123 @@
+\documentclass[11pt,letterpaper]{article}
+
+% Commonworld single-column research-paper template.
+% Edit the metadata below. Remove all drafting placeholders before submission.
+\usepackage[letterpaper,margin=1in,headheight=14pt,headsep=18pt,footskip=28pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\definecolor{CWaccent}{HTML}{B96D53}
+\definecolor{CWmuted}{HTML}{545454}
+\usepackage{fontawesome5}
+\usepackage{fancyhdr}
+\usepackage[round,authoryear]{natbib}
+\usepackage[colorlinks=true,linkcolor=CWaccent,citecolor=CWaccent,urlcolor=CWaccent]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\setlength{\headheight}{14pt}
+\urlstyle{same}
+
+% Replace these values for each paper.
+\newcommand{\PaperTitle}{Paper Title}
+\newcommand{\PaperShortTitle}{Short Running Title}
+\newcommand{\PaperAuthor}{Nerd 27 Dk}
+\newcommand{\PaperBio}{Building and researching agent-native systems.}
+\newcommand{\PaperAffiliation}{} % Leave empty when no formal affiliation is being listed.
+\newcommand{\PaperAbstract}{Replace this text with a concise, evidence-bounded abstract. State the case, the main evidence, the result, and the principal limitation.}
+
+% Each icon is a separate clickable link. Keep public links current and verified.
+\newcommand{\CwLogoLink}{\href{https://commonworld.one/}{\raisebox{0.12em}{\includegraphics[width=1.55em]{assets/cw-mark-glyph-cropped.png}}}}
+\newcommand{\GithubLink}{\href{https://github.com/commonworld-one/commonworld-research-lab}{\textcolor{CWaccent}{\faGithub}}}
+\newcommand{\XMark}{\textcolor{CWaccent}{\raisebox{0.02em}{\textsf{\bfseries X}}}}
+\newcommand{\XLink}{\href{https://x.com/nerd27dk}{\XMark}}
+\newcommand{\EmailLink}{\href{mailto:nerd27dk@commonworld.one}{\textcolor{CWaccent}{\faEnvelope}}}
+\newcommand{\AlphaXivLink}{\href{https://www.alphaxiv.org/@nerd-27-dk}{\textcolor{CWaccent}{\raisebox{0.05em}{\ensuremath{\alpha}\textsf{\scriptsize xiv}}}}}
+\newcommand{\HuggingFaceLink}{\href{https://huggingface.co/nerd27dk}{\includegraphics[width=1.0em]{assets/huggingface-logo.png}}}
+\newcommand{\PaperLinks}{\CwLogoLink\hspace{1.15em}\GithubLink\hspace{1.15em}\XLink\hspace{1.15em}\EmailLink\hspace{1.15em}\AlphaXivLink\hspace{1.15em}\HuggingFaceLink}
+
+\hypersetup{pdftitle={\PaperTitle},pdfauthor={\PaperAuthor},pdfsubject={Research article}}
+
+% The running head appears from page 2. Page numbers stay centered on every page.
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[C]{\small\bfseries\PaperShortTitle}
+\renewcommand{\headrulewidth}{0.45pt}
+\fancyfoot[C]{\thepage}
+\fancypagestyle{firstpage}{%
+  \fancyhf{}
+  \renewcommand{\headrulewidth}{0pt}
+  \fancyfoot[C]{\thepage}
+}
+
+% Full-width abstract, with the heading centered as in the sample.
+\renewenvironment{abstract}{%
+  \par\vspace{2pt}\begin{center}\bfseries Abstract\end{center}\vspace{-5pt}\small\noindent
+}{%
+  \par\normalsize\vspace{3pt}
+}
+
+\newcommand{\PaperFrontMatter}{%
+  \begin{center}
+    \rule{\textwidth}{0.65pt}\par\vspace{7pt}
+    {\LARGE\bfseries\PaperTitle\par}
+    \vspace{7pt}\rule{\textwidth}{0.65pt}\par\vspace{10pt}
+    {\large\bfseries\PaperAuthor\par}
+    \vspace{3pt}
+    {\small\color{CWmuted}\PaperBio\par}
+    \vspace{6pt}
+    {\PaperLinks\par}
+    \ifx\PaperAffiliation\empty\else{\small\PaperAffiliation\par}\fi
+  \end{center}
+  \begin{abstract}\PaperAbstract\end{abstract}
+  \clearpage
+}
+
+\begin{document}
+\thispagestyle{firstpage}
+\PaperFrontMatter
+
+\section{Introduction}
+\emph{Drafting placeholder: establish the access problem, literature gap, research question, case, and bounded contribution.}
+
+\section{Case, Evidence, and Method}
+\emph{Drafting placeholder: define the case, starting point, observation window, records, episode rule, analysis procedure, researcher position, and privacy choices.}
+
+\section{Findings: From Open Inquiry to Testnet}
+\emph{Drafting placeholder: present the episodes in chronological order and connect each interpretation to dated records or artifacts.}
+
+\section{Reconstructed Work Method}
+\emph{Drafting placeholder: derive the process model from the findings; distinguish orientation from execution and show the cross-session role.}
+
+\section{Discussion}
+\subsection{Relation to prior work}
+\emph{Drafting placeholder: compare this case with relevant studies after the reader has seen the case evidence.}
+
+\subsection{Capacity and learning claims}
+\emph{Drafting placeholder: discuss practical capacity within the coupled human-agent work system and the lead's present documentation-guided basic-setup capability; distinguish productive output from output-per-hour rates.}
+
+\section{Limitations}
+\emph{Drafting placeholder: state the case, record, measurement, attribution, and generalization limits.}
+
+\section{Conclusion}
+\emph{Drafting placeholder: answer the research question and state what further evidence is needed.}
+
+\section*{Author and AI contribution statement}
+\emph{Drafting placeholder: report verified contributions and AI use according to the selected venue's current policy.}
+
+\section*{Data and materials availability}
+\emph{Drafting placeholder: state what can be shared, what is private, and how the available artifacts can be accessed.}
+
+\section*{Funding, competing interests, and ethics}
+\emph{Drafting placeholder: complete only after checking the facts and the venue's requirements.}
+
+% Enable the bibliography after adding verified sources and in-text citations.
+% \bibliographystyle{plainnat}
+% \bibliography{references}
+
+\appendix
+\section{Episode evidence summary}
+\emph{Drafting placeholder: provide a compact claim-to-source table without exposing private raw session data.}
+
+\end{document}

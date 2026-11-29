@@ -1,0 +1,15 @@
+.env
+.env.*
+.local-only/
+secrets/
+private/
+run-logs/
+chat-transcripts/
+.venv/
+__pycache__/
+*.py[cod]
+*.key
+*.pem
+*.keystore
+keystore*
+results/reproduced.json

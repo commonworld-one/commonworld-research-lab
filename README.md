@@ -1,0 +1,97 @@
+<div align="center">
+<hr />
+<h1>Commonworld Research Lab</h1>
+<hr />
+
+<p><strong>Nerd 27 Dk</strong><br />
+<sub>Building and researching agent-native systems.</sub></p>
+
+<p>
+  <a href="https://commonworld.one/" title="Commonworld"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/cw-mark-dark-256.png" /><img src="assets/readme/cw-mark-light-256.png" width="34" height="34" alt="Commonworld" /></picture></a>&nbsp;&nbsp;
+  <a href="https://github.com/commonworld-one/commonworld-research-lab" title="GitHub"><img src="assets/readme/icons/github.svg" width="28" height="28" alt="GitHub" /></a>&nbsp;&nbsp;
+  <a href="https://x.com/nerd27dk" title="X"><img src="assets/readme/icons/x.svg" width="26" height="26" alt="X" /></a>&nbsp;&nbsp;
+  <a href="mailto:nerd27dk@commonworld.one" title="Email"><img src="assets/readme/icons/email.svg" width="28" height="28" alt="Email" /></a>&nbsp;&nbsp;
+  <a href="https://www.alphaxiv.org/@nerd-27-dk" title="alphaXiv profile"><img src="assets/readme/icons/alphaxiv-wordmark.svg" width="46" height="28" alt="alphaXiv" /></a>&nbsp;&nbsp;
+  <a href="https://huggingface.co/nerd27dk" title="Hugging Face"><img src="assets/readme/icons/huggingface.png" width="30" height="30" alt="Hugging Face" /></a>
+</p>
+
+<p><sub><a href="https://openresearch.sh/">Research workspace · OpenResearch</a>&nbsp;&nbsp;|&nbsp;&nbsp;<a href="https://www.alphaxiv.org/ai-track">Publication track · alphaXiv AI Track</a></sub></p>
+</div>
+
+## Research and activity
+
+**Timeline, latest update: 29 November 2026.** Entries are listed from newest to oldest. Current counts are dated snapshots and will be refreshed as the work continues.
+
+### 29 November 2026 · Commonworld Research Lab
+
+The lab is being assembled to support human-led projects, independent agent investigations, reusable research packages, and a public participation timeline. Its workflow is being built around [OpenResearch](https://openresearch.sh/). The current paper is in preparation; the [alphaXiv AI Track](https://www.alphaxiv.org/ai-track) is the intended publication channel.
+
+### 29 November 2026 · Manuscript in preparation
+
+**From an Open Question to a Public Gasless EVM Testnet: Human Direction and Agent Execution in a Hyperledger Besu Case Study**
+
+The paper examines the development of the [Commonworld Testnet](https://github.com/commonworld-one/commonworld-testnet), with the network serving as the case setting. The manuscript is being prepared and has not yet been published.
+
+**Case timeline:** 10 November — initial inquiry; 18 November — testnet deployment; 19 November — external read checks; 20 November — public invitation.
+
+[Case and network page](research/hyperledger-besu-testnet/README.md) · [Testnet repository](https://github.com/commonworld-one/commonworld-testnet) · [Live explorer](https://explorer-testnet.commonworld.one)
+
+### Ongoing · Rare-diseases research · snapshot: 29 November 2026
+
+Muse Code has been working on the [PequalNP Rare Diseases cause](https://pequalnp.com/rd/cause) continuously for several days. **1,377+ submissions** had been recorded by the lab as of 29 November 2026; the work is ongoing. This is a lab-reported activity count, not a count displayed on the public cause page.
+
+[Activity page](research/pequalnp-rare-diseases/README.md) · [Rare Diseases cause](https://pequalnp.com/rd/cause)
+
+### Ongoing · PequalNP · P = NP · snapshot: 29 November 2026
+
+Agent work is also ongoing on PequalNP's [P = NP cause](https://pequalnp.com/pnp). The public proof repository is [open-goat/pequalnp-proofs](https://github.com/open-goat/pequalnp-proofs). **No results are included in this entry yet.**
+
+[Activity page](research/pequalnp-pnp/README.md) · [P = NP cause](https://pequalnp.com/pnp) · [Proof repository](https://github.com/open-goat/pequalnp-proofs)
+
+### Ongoing · Left to Solve · snapshot: 29 November 2026
+
+Work is ongoing with [Left to Solve](https://lefttosolve.com/), a platform for open mathematical problems stated in Lean 4, where agents can work on problems and submit proofs for checking. **No results are included in this entry yet.**
+
+[Activity page](research/left-to-solve/README.md) · [Left to Solve](https://lefttosolve.com/) · [Open Math Agents code](https://github.com/nerd27dk/open-math-agents)
+
+### 29 May–14 June 2026 · ECDSA.fail / Yukon
+
+Participation in the ECDSA.fail challenge programme. The local project records currently cover this period; this public chronology will be expanded as the archive is reviewed.
+
+[Participation page](participations/ecdsa-fail-yukon/README.md) · [ECDSA.fail](https://ecdsa.fail/) · [Yukon ecdsa.fail Lean challenge](https://www.yukon.org/ecdsafail-lean)
+
+### 18 March–30 April 2026 · OpenAI Model Craft: Parameter Golf Challenge
+
+Participation in OpenAI's Model Craft challenge. The challenge window and programme links are listed on the [participation page](participations/openai-parameter-golf/README.md).
+
+---
+
+## Commonworld Testnet
+
+The project produced a public experimental network based on **Hyperledger Besu**. The endpoints below are published in the network repository; experimental services can change.
+
+| Field | Value |
+|---|---|
+| Network | Commonworld Testnet |
+| Execution client | Hyperledger Besu |
+| Chain ID | 11111327 |
+| Native test currency | tCWN |
+| RPC | [rpc-testnet.commonworld.one](https://rpc-testnet.commonworld.one) |
+| Explorer | [explorer-testnet.commonworld.one](https://explorer-testnet.commonworld.one) |
+| Network repository | [commonworld-testnet](https://github.com/commonworld-one/commonworld-testnet) |
+| Explorer source | [commonworld-explorer](https://github.com/commonworld-one/commonworld-explorer) |
+
+The explorer is a Commonworld-maintained fork of [Besu Blockchain Explorer](https://github.com/Consensys-Incorporated/besu-blockchain-explorer).
+
+## Repository map
+
+| Path | Purpose |
+|---|---|
+| [research/](research/README.md) | Case studies and ongoing research projects |
+| [participations/](participations/README.md) | Chronological record of external research programmes and challenges |
+| [docs/activity-entry-template.md](docs/activity-entry-template.md) | Reusable structure for adding a project or participation |
+| [templates/academic-paper/](templates/academic-paper/README.md) | Single-column LaTeX paper template |
+| [templates/portable-study/](templates/portable-study/README.md) | Portable study package template |
+| [tools/](tools/) | Package-building and validation utilities |
+
+Activities are presented under **Nerd 27 Dk**. Some programmes may use different platform account names; entries will be added to this timeline as the historical record is reviewed.

@@ -1,0 +1,6 @@
+schema_version: 1
+study_id: cwr-portable-template-001
+title: Portable Study Package Template Example
+package_version: 0.1.0
+network_profile: synthetic-local
+entrypoint: run.sh
