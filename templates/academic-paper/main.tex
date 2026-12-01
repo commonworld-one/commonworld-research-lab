@@ -1,12 +1,16 @@
 \documentclass[11pt,letterpaper]{article}
 
-% Commonworld single-column research-paper template.
+% Commonworld single-column research-paper template v0.2.
 % Edit the metadata below. Remove all drafting placeholders before submission.
 \usepackage[letterpaper,margin=1in,headheight=14pt,headsep=18pt,footskip=28pt]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
 \usepackage{microtype}
 \usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{xurl}
 \usepackage{xcolor}
 \definecolor{CWaccent}{HTML}{B96D53}
 \definecolor{CWmuted}{HTML}{545454}
@@ -25,7 +29,9 @@
 \newcommand{\PaperAuthor}{Nerd 27 Dk}
 \newcommand{\PaperBio}{Building and researching agent-native systems.}
 \newcommand{\PaperAffiliation}{} % Leave empty when no formal affiliation is being listed.
-\newcommand{\PaperAbstract}{Replace this text with a concise, evidence-bounded abstract. State the case, the main evidence, the result, and the principal limitation.}
+% Use \PaperAbstractBreak between abstract paragraphs when needed.
+\newcommand{\PaperAbstractBreak}{\par\vspace{4pt}\noindent}
+\newcommand{\PaperAbstract}{Replace this text with an evidence-bounded abstract. State the research question, study, findings and conclusion appropriate to the work.}
 
 % Each icon is a separate clickable link. Keep public links current and verified.
 \newcommand{\CwLogoLink}{\href{https://commonworld.one/}{\raisebox{0.12em}{\includegraphics[width=1.55em]{assets/cw-mark-glyph-cropped.png}}}}
@@ -78,36 +84,33 @@
 \thispagestyle{firstpage}
 \PaperFrontMatter
 
+% The headings below are illustrative. Adapt the section plan to the research question.
 \section{Introduction}
-\emph{Drafting placeholder: establish the access problem, literature gap, research question, case, and bounded contribution.}
+\emph{Drafting placeholder: establish the research setting, question, relevant literature, case or study scope, and contribution.}
 
-\section{Case, Evidence, and Method}
-\emph{Drafting placeholder: define the case, starting point, observation window, records, episode rule, analysis procedure, researcher position, and privacy choices.}
+\section{The Project or Study}
+\emph{Drafting placeholder: define the object of study, starting conditions, technical or experimental setup, and validation criteria.}
 
-\section{Findings: From Open Inquiry to Testnet}
-\emph{Drafting placeholder: present the episodes in chronological order and connect each interpretation to dated records or artifacts.}
+\section{Methods}
+\emph{Drafting placeholder: specify evidence, units of analysis, procedures, coverage, provenance, and relevant researcher roles.}
 
-\section{Reconstructed Work Method}
-\emph{Drafting placeholder: derive the process model from the findings; distinguish orientation from execution and show the cross-session role.}
+\section{Findings}
+\emph{Drafting placeholder: present evidence-supported findings in an analytical order. Link observations to results and distinguish interpretation from measurement.}
 
-\section{Discussion}
-\subsection{Relation to prior work}
-\emph{Drafting placeholder: compare this case with relevant studies after the reader has seen the case evidence.}
+\section{Discussion and Limitations}
+\emph{Drafting placeholder: interpret the findings, compare them where appropriate with prior work, and state the boundaries of the evidence.}
 
-\subsection{Capacity and learning claims}
-\emph{Drafting placeholder: discuss practical capacity within the coupled human-agent work system and the lead's present documentation-guided basic-setup capability; distinguish productive output from output-per-hour rates.}
-
-\section{Limitations}
-\emph{Drafting placeholder: state the case, record, measurement, attribution, and generalization limits.}
+\section{Related Work}
+\emph{Drafting placeholder: position the contribution against verified literature. Combine with Introduction or Discussion if appropriate.}
 
 \section{Conclusion}
-\emph{Drafting placeholder: answer the research question and state what further evidence is needed.}
+\emph{Drafting placeholder: answer the research question using the findings established in the body.}
+
+\section*{Code and Data Availability}
+\emph{Drafting placeholder: identify available materials, access conditions, and precise public source links.}
 
 \section*{Author and AI contribution statement}
 \emph{Drafting placeholder: report verified contributions and AI use according to the selected venue's current policy.}
-
-\section*{Data and materials availability}
-\emph{Drafting placeholder: state what can be shared, what is private, and how the available artifacts can be accessed.}
 
 \section*{Funding, competing interests, and ethics}
 \emph{Drafting placeholder: complete only after checking the facts and the venue's requirements.}
@@ -117,7 +120,7 @@
 % \bibliography{references}
 
 \appendix
-\section{Episode evidence summary}
-\emph{Drafting placeholder: provide a compact claim-to-source table without exposing private raw session data.}
+\section{Supporting evidence}
+\emph{Drafting placeholder: provide the relevant evidence register, additional methods or validation material without exposing private data.}
 
 \end{document}
