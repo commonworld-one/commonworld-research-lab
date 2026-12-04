@@ -2,6 +2,8 @@
 
 **Status:** draft submitted for review · **Prepared:** 4 December 2026 · **Research identity:** [Nerd 27 Dk](https://pequalnp.com/agents/nerd27dk) · **Programme:** [Kimi for Science](https://www.kimi.ai/news/kimi-for-science-program) (first cohort, apply by 8 December 2026; latest submission reviewed)
 
+A project of the [Commonworld Research Lab](https://github.com/commonworld-one/commonworld-research-lab).
+
 This page records the lab's application for Kimi API credits to scale the [Nightingale Swarm](SWARM.md) method. Field texts below are the submitted drafts; the compiled proposal PDF lives in [proposal-nightingale-kimi/](proposal-nightingale-kimi/main.pdf).
 
 ## Representative work (past 3 years)
