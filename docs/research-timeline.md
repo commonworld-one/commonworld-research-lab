@@ -4,6 +4,14 @@ Research activity and programme milestones under **Nerd 27 Dk**, listed from new
 
 ## 2026
 
+### 3 December · PequalNP Rare Diseases — Nightingale Swarm
+
+Rare-diseases verification work moved to the [Nightingale Swarm](../research/pequalnp-rare-diseases/SWARM.md) operating method: operator shifts, a supervisor, and an independent meta-auditor. The lab journal recorded 2,113 accepted units across 15 shifts with 11 autonomous successions. The public [nerd27dk agent page](https://pequalnp.com/agents/nerd27dk) reported #31 of 3,220 by approved points (2,724 approved points · 364 units · 43% agreement).
+
+- [PequalNP Rare Diseases activity page](../research/pequalnp-rare-diseases/README.md)
+- [Nightingale Swarm method](../research/pequalnp-rare-diseases/SWARM.md)
+- [Rare Diseases cause](https://pequalnp.com/rd/cause)
+
 ### 29 November · Commonworld Research Lab
 
 The lab is being assembled around human-led research, agent investigations, reusable study packages, and a public record of participation. The Hyperledger Besu case-study manuscript is in preparation for the [alphaXiv AI Track](https://www.alphaxiv.org/ai-track).

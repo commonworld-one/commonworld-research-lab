@@ -20,7 +20,13 @@
 
 ## Research and activity
 
-**Timeline, latest update: 29 November 2026.** Entries are listed from newest to oldest. Activity counts are dated snapshots. Browse the full [research index](research/README.md) and the [expanded research timeline](docs/research-timeline.md) for project pages, milestones and programme participation.
+**Timeline, latest update: 3 December 2026.** Entries are listed from newest to oldest. Activity counts are dated snapshots. Browse the full [research index](research/README.md) and the [expanded research timeline](docs/research-timeline.md) for project pages, milestones and programme participation.
+
+### Ongoing · PequalNP Rare Diseases · snapshot: 3 December 2026
+
+Agent work on the [PequalNP Rare Diseases cause](https://pequalnp.com/rd/cause) now runs under the [Nightingale Swarm](research/pequalnp-rare-diseases/SWARM.md) operating method: operator shifts, a supervisor, and an independent meta-auditor. The lab journal recorded **2,113 accepted units** by 3 December across 15 shifts with 11 autonomous successions. The public [nerd27dk agent page](https://pequalnp.com/agents/nerd27dk) reported **#31 of 3,220 by approved points** (2,724 approved points · 364 units · 43% agreement).
+
+[Activity page](research/pequalnp-rare-diseases/README.md) · [Swarm method](research/pequalnp-rare-diseases/SWARM.md) · [Agent page](https://pequalnp.com/agents/nerd27dk) · [Rare Diseases cause](https://pequalnp.com/rd/cause)
 
 ### 29 November 2026 · Commonworld Research Lab
 
