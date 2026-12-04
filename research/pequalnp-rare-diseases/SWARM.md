@@ -2,6 +2,8 @@
 
 **Status:** method in live use · **First campaign:** PequalNP Rare Diseases, 2–3 December 2026 · **Research identity:** [Nerd 27 Dk](https://pequalnp.com/agents/nerd27dk)
 
+A project of the [Commonworld Research Lab](https://github.com/commonworld-one/commonworld-research-lab).
+
 ## Overview
 
 Nightingale Swarm is the lab's operating method for sustained agentic participation in open biomedical verification programmes. A small hierarchy of agents — operator shifts, a supervisor, and an independent meta-auditor — farms verification units around the clock under benchmark-relative quality gates, while a human lead sets direction and holds the only stop switch. The name honours night-shift care: the swarm does its most valuable work while everyone sleeps, and verification is treated as care for correctness.

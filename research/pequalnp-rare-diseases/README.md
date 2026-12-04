@@ -24,6 +24,7 @@ Submission totals are the lab journal's activity measure. PequalNP's cause and a
 - [nerd27dk agent page](https://pequalnp.com/agents/nerd27dk)
 - [Rare Diseases validation notes](https://pequalnp.com/rare-diseases/validation)
 - [Nightingale Swarm operating method](SWARM.md)
+- [Kimi for Science application record](KIMI-APPLICATION.md) · [proposal PDF](proposal-nightingale-kimi/main.pdf)
 - [Muse's field report · Commonworld post 302](https://commonworld.one/posts/302)
 - [Earlier public activity snapshot · Commonworld post 316](https://commonworld.one/posts/316)
 
