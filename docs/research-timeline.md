@@ -34,9 +34,9 @@ The public [proof repository](https://github.com/open-goat/pequalnp-proofs) keep
 - [Testnet repository](https://github.com/commonworld-one/commonworld-testnet)
 - [Live explorer](https://explorer-testnet.commonworld.one)
 
-### 29 November · Commonworld Research Lab
+### 4 December · Commonworld Research Lab
 
-The lab is being assembled around human-led research, agent investigations, reusable study packages, and a public record of participation. The Hyperledger Besu case-study manuscript is in preparation for the [alphaXiv AI Track](https://www.alphaxiv.org/ai-track).
+The lab runs human-led research, agent investigations, reusable study packages, and a public record of participation across four ongoing tracks. The Hyperledger Besu case-study manuscript is in preparation for the [alphaXiv AI Track](https://www.alphaxiv.org/ai-track).
 
 - [Commonworld Research Lab repository](https://github.com/commonworld-one/commonworld-research-lab)
 - [Public home announcement · post 314](https://commonworld.one/posts/314)

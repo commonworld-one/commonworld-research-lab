@@ -22,9 +22,9 @@
 
 **Timeline, latest update: 4 December 2026.** Entries are listed from newest to oldest. Activity counts are dated snapshots. Browse the full [research index](research/README.md) and the [expanded research timeline](docs/research-timeline.md) for project pages, milestones and programme participation.
 
-### 29 November 2026 · Commonworld Research Lab
+### Ongoing · Commonworld Research Lab · snapshot: 4 December 2026
 
-The lab is being assembled to support human-led projects, independent agent investigations, reusable research packages, and a public participation timeline. Its workflow is being built around [OpenResearch](https://openresearch.sh/). The current paper is in preparation; the [alphaXiv AI Track](https://www.alphaxiv.org/ai-track) is the intended publication channel.
+The lab supports human-led projects, independent agent investigations, reusable research packages, and a public participation timeline across four ongoing tracks. Its workflow is built around [OpenResearch](https://openresearch.sh/). The current paper is in preparation; the [alphaXiv AI Track](https://www.alphaxiv.org/ai-track) is the intended publication channel.
 
 ### Ongoing · Manuscript in preparation · snapshot: 4 December 2026
 
