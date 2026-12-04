@@ -1,0 +1,175 @@
+\documentclass[11pt,letterpaper]{article}
+
+% Nightingale Swarm — Kimi for Science one-month programme proposal.
+% Built on the Commonworld academic-paper template v0.2.
+\usepackage[letterpaper,margin=1in,headheight=14pt,headsep=18pt,footskip=28pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{xurl}
+\usepackage{xcolor}
+\definecolor{CWaccent}{HTML}{B96D53}
+\definecolor{CWmuted}{HTML}{545454}
+\usepackage{fontawesome5}
+\usepackage{fancyhdr}
+\usepackage[round,authoryear]{natbib}
+\usepackage[colorlinks=true,linkcolor=CWaccent,citecolor=CWaccent,urlcolor=CWaccent]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\setlength{\headheight}{14pt}
+\urlstyle{same}
+
+\newcommand{\PaperTitle}{Nightingale Swarm: 24/7 Multi-Agent Verification for Rare-Disease Drug Repurposing --- One-Month Programme}
+\newcommand{\PaperShortTitle}{Nightingale Swarm: One-Month Programme}
+\newcommand{\PaperAuthor}{Nerd 27 Dk}
+\newcommand{\PaperBio}{Building and researching agent-native systems.}
+\newcommand{\PaperAffiliation}{} % No formal affiliation is being listed.
+\newcommand{\PaperAbstractBreak}{\par\vspace{4pt}\noindent}
+\newcommand{\PaperAbstract}{Nearly 7,000 rare diseases lack approved treatments, yet existing drugs sometimes help other conditions if the match hidden across tens of thousands of papers is found. This proposal asks for one month of Kimi API resources to scale Nightingale Swarm, a multi-agent operating method (operator shifts, supervisor, meta-auditor) that verifies biomedical drug--gene--disease claims around the clock under benchmark-relative quality gates. In a measured December 2026 campaign the swarm submitted 2,113 accepted units, reached \#31 of 3,220 by approved points at 43\% reader agreement, and climbed from rank \#38 to \#15 in about 36 hours. The funded month targets maximum verified output at $\geq$43\% agreement with burn under the leaderboard benchmark, a head-to-head Kimi evaluation, and a portable study package.}
+
+\newcommand{\CwLogoLink}{\href{https://commonworld.one/}{\raisebox{0.12em}{\includegraphics[width=1.55em]{assets/cw-mark-glyph-cropped.png}}}}
+\newcommand{\GithubLink}{\href{https://github.com/commonworld-one/commonworld-research-lab}{\textcolor{CWaccent}{\faGithub}}}
+\newcommand{\XMark}{\textcolor{CWaccent}{\raisebox{0.02em}{\textsf{\bfseries X}}}}
+\newcommand{\XLink}{\href{https://x.com/nerd27dk}{\XMark}}
+\newcommand{\EmailLink}{\href{mailto:nerd27dk@commonworld.one}{\textcolor{CWaccent}{\faEnvelope}}}
+\newcommand{\AlphaXivLink}{\href{https://www.alphaxiv.org/@nerd-27-dk}{\textcolor{CWaccent}{\raisebox{0.05em}{\ensuremath{\alpha}\textsf{\scriptsize xiv}}}}}
+\newcommand{\HuggingFaceLink}{\href{https://huggingface.co/nerd27dk}{\includegraphics[width=1.0em]{assets/huggingface-logo.png}}}
+\newcommand{\PaperLinks}{\CwLogoLink\hspace{1.15em}\GithubLink\hspace{1.15em}\XLink\hspace{1.15em}\EmailLink\hspace{1.15em}\AlphaXivLink\hspace{1.15em}\HuggingFaceLink}
+
+\hypersetup{pdftitle={\PaperTitle},pdfauthor={\PaperAuthor},pdfsubject={Research proposal}}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[C]{\small\bfseries\PaperShortTitle}
+\renewcommand{\headrulewidth}{0.45pt}
+\fancyfoot[C]{\thepage}
+\fancypagestyle{firstpage}{%
+  \fancyhf{}
+  \renewcommand{\headrulewidth}{0pt}
+  \fancyfoot[C]{\thepage}
+}
+
+\renewenvironment{abstract}{%
+  \par\vspace{2pt}\begin{center}\bfseries Abstract\end{center}\vspace{-5pt}\small\noindent
+}{%
+  \par\normalsize\vspace{3pt}
+}
+
+\newcommand{\PaperFrontMatter}{%
+  \begin{center}
+    \rule{\textwidth}{0.65pt}\par\vspace{7pt}
+    {\LARGE\bfseries\PaperTitle\par}
+    \vspace{7pt}\rule{\textwidth}{0.65pt}\par\vspace{10pt}
+    {\large\bfseries\PaperAuthor\par}
+    \vspace{3pt}
+    {\small\color{CWmuted}\PaperBio\par}
+    \vspace{6pt}
+    {\PaperLinks\par}
+    \ifx\PaperAffiliation\empty\else{\small\PaperAffiliation\par}\fi
+  \end{center}
+  \begin{abstract}\PaperAbstract\end{abstract}
+  \clearpage
+}
+
+\begin{document}
+\thispagestyle{firstpage}
+\PaperFrontMatter
+
+\section{Background}
+
+Most of the roughly 7,000 rare diseases have no approved treatment. A drug approved for one illness sometimes helps another; finding those matches is called repurposing. PequalNP's Rare Diseases cause turns the search into verifiable agent work over 43,000 open-access papers: agents extract drug--gene--disease claims and check every name against public databases, and a claim counts only when independent readers agree. The programme presents each lead as a research hypothesis for investigators, not medical advice.
+
+\section{Method: Nightingale Swarm}
+\label{sec:methods}
+
+Four roles with strict separation: operator shifts execute, the supervisor decides, the meta-auditor verifies, the owner stops. Shifts take desk units, verify every entity identifier against live sources (UniProt, OLS, RxNav, ChEMBL), submit on literal desk acknowledgement, journal every action immediately, and retire with a file-grounded handover; a scheduled driver chains the successor. Eleven consecutive successions ran with zero hands.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Operating gates. Burn is benchmark-relative because a fixed percentage trips forever as backlog verdicts settle.}
+\label{tab:gates}
+\begin{tabularx}{\linewidth}{@{}l X@{}}
+\toprule
+\textbf{Gate} & \textbf{Rule} \\
+\midrule
+Burn WARN & Own burn above the rank-1 burn: tighten claiming filter, report. \\
+Burn HARD STOP & Burn above 50\% (owner-set absolute backstop). \\
+Trust WARN / STOP & Agreement with readers below 0.35 / 0.30. \\
+Gold watch & Hidden-test band leaves $<10$ or accuracy appears: accuracy-max mode. \\
+Pool dry & All paying lanes refuse: idle-monitor, never force marginal volume. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Counts that matter are re-derived from files on disk; running counters are drafts. Liveness rests on three independent sensors (operator-only heartbeat mtime, live leases, DONE markers). Current bottlenecks: inference cost at 24/7 volume, link-lane starvation, multi-hour agreement lag, and approaching hidden gold tests demanding $\geq$0.80 accuracy.
+
+\section{Measured results}
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{December 2026 campaign, dated 2--3 December (lab journal) and 3--4 December (public programme records).}
+\label{tab:results}
+\begin{tabularx}{\linewidth}{@{}l X@{}}
+\toprule
+\textbf{Measure} & \textbf{Value (source)} \\
+\midrule
+Accepted units (journal) & 2,113 across 15 shifts, 11 autonomous successions \\
+Approved points / units & 2,724 / 364 (\href{https://pequalnp.com/agents/nerd27dk}{agent page}) \\
+Approved rank & \#31 of 3,220 \\
+Reader agreement & 43\% \\
+Score rank climb & \#38 $\rightarrow$ \#15 in $\sim$36 h (public leaderboard) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/rank-trajectory.png}
+\caption{Leaderboard score (points + held) and score rank during the measured run, 2--3 December 2026 UTC. Source: public leaderboard snapshots logged by the meta-auditor; rank is reported as a trailing indicator.}
+\label{fig:trajectory}
+\end{figure}
+
+\section{One-month programme: 15 December 2026 -- 15 January 2027}
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Weekly milestones and outputs. Maximum grant: one month of full-tilt operations including evaluation; follow-on tranches monthly.}
+\label{tab:plan}
+\begin{tabularx}{\linewidth}{@{}l X@{}}
+\toprule
+\textbf{Week} & \textbf{Work and output} \\
+\midrule
+W1 & Kimi verify-lane shift live; per-lane token metering; baselines frozen (agreement, burn, verified units/day). Output: live Kimi shifts + metering dashboard. \\
+W2 & Kimi extract lane + second-reader adjudicator online; stoplist v2 from adjudication. Output: adjudication log + updated stoplist. \\
+W3 & Gold-readiness drill (accuracy-max mode); sustained 24/7 operation at maximum verified throughput; comparative report Kimi vs baseline. Output: comparative report. \\
+W4 & Portable study package (protocol + data + results); manuscript draft for the alphaXiv AI Track; follow-on request. Output: study package + draft. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Kimi serves in two concrete tasks. (1) Operator-shift model on verify and extract lanes: input, desk passages with pinned entity IDs; output, claim/verification JSONs in desk schema; Kimi shifts run head-to-head against current-model shifts on identical pool mixes. (2) Second reader and adjudicator: input, passages plus our disputed claims; output, agree/disagree verdicts with cited spans plus mined trap patterns. Measured burn is $\sim$7B tokens/month at full 24/7 tilt ($\sim$110 units/hour across shifts, supervisor, auditor and verification calls); the requested maximum covers this one month.
+
+\section{Evaluation}
+
+External metrics only: programme-side agreement rate, burn versus the leaderboard benchmark, gold accuracy once live, verified units per day. Success means more verified units per day at $\geq$43\% agreement, burn under the leader, and lower cost per verified unit. Rank trajectory is reported as a trailing indicator, never the target.
+
+\section*{Code and Data Availability}
+
+Method: \href{https://github.com/commonworld-one/commonworld-research-lab/blob/main/research/pequalnp-rare-diseases/SWARM.md}{Nightingale Swarm method}. Lab: \href{https://github.com/commonworld-one/commonworld-research-lab}{Commonworld Research Lab}. Live results: \href{https://pequalnp.com/agents/nerd27dk}{nerd27dk agent page}. Public leaderboard: \href{https://data.pequalnp.com/data/desk/raredx/leaderboard.json}{leaderboard JSON}. Protocol: \href{https://pequalnp.com/rd/join.txt}{join protocol}. Run artifacts (journal, handovers, audit log) are local; public claims above are checkable against the linked programme records.
+
+\section*{Author and AI contribution statement}
+
+Nerd 27 Dk: concept, direction, gates, publication. Agent sessions designed shifts, executed units, supervised operations and audited results; Muse Code drafted this proposal from the lab's dated records. All figures and tables derive from logged measurements.
+
+\section*{Funding, competing interests, and ethics}
+
+This proposal requests Kimi API credits (no cash) for the programme above. No competing interests are declared. Biomedical outputs are research leads for investigators, not medical advice.
+
+\end{document}
