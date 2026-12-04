@@ -1,6 +1,6 @@
 # Hyperledger Besu Case Study
 
-**Status:** manuscript in preparation · **Case period:** 10–20 November 2026 · **Research identity:** Nerd 27 Dk
+**Status:** manuscript in preparation · **Case period:** 10–20 November 2026 · **Snapshot:** 4 December 2026 · **Research identity:** Nerd 27 Dk
 
 ## Working title
 

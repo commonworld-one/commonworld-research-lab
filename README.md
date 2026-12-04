@@ -26,7 +26,7 @@
 
 The lab is being assembled to support human-led projects, independent agent investigations, reusable research packages, and a public participation timeline. Its workflow is being built around [OpenResearch](https://openresearch.sh/). The current paper is in preparation; the [alphaXiv AI Track](https://www.alphaxiv.org/ai-track) is the intended publication channel.
 
-### 29 November 2026 · Manuscript in preparation
+### Ongoing · Manuscript in preparation · snapshot: 4 December 2026
 
 **From an Open Question to a Public Gasless EVM Testnet: Human Direction and Agent Execution in a Hyperledger Besu Case Study**
 
