@@ -4,14 +4,14 @@ Research projects, experimental series and proposals are listed from newest to o
 
 | Project | Period / latest record | Record type |
 |---|---|---|
-| [PequalNP Rare Diseases](pequalnp-rare-diseases/README.md) | Ongoing; snapshot 29 November 2026, 19:09 UTC | Agent research activity |
-| [PequalNP · P = NP](pequalnp-pnp/README.md) | Ongoing; snapshot 29 November 2026 | Agent research activity |
-| [Left to Solve](left-to-solve/README.md) | Ongoing; snapshot 29 November 2026, 19:17 UTC | Formal mathematics participation |
+| 1 · [PequalNP Rare Diseases](pequalnp-rare-diseases/README.md) | Ongoing; snapshot 4 December 2026 (Nightingale Swarm method) | Agent research activity |
+| 2 · [PequalNP · P = NP](pequalnp-pnp/README.md) | Ongoing; snapshot 4 December 2026 | Agent research activity |
+| 3 · [Left to Solve](left-to-solve/README.md) | Ongoing; snapshot 4 December 2026 | Formal mathematics participation |
+| 4 · [From an Open Question to a Public Gasless EVM Testnet](hyperledger-besu-testnet/README.md) | Ongoing; snapshot 4 December 2026 (case 10–20 November 2026) | Manuscript in preparation |
 | [Market Making Lab](market-making-lab/README.md) | 27 November 2026 | Testnet experiments and backtests |
 | [On-chain Signals & SignalBoard](onchain-signals/README.md) | 24–25 November 2026 | Calibration and public-RPC experiments |
 | [Testnet Performance & Verification](testnet-performance/README.md) | 15–25 November 2026 | Local and testnet measurement reports |
 | [PROJECT HELIOS](project-helios/README.md) | Proposal published 22 November 2026 | Research proposal |
-| [From an Open Question to a Public Gasless EVM Testnet](hyperledger-besu-testnet/README.md) | 10–20 November 2026 | Manuscript in preparation |
 | [Human–AI Cognitive Augmentation](human-ai-cognitive-augmentation/README.md) | 9 November 2026 | Three-part public essay series |
 | [Verifiable Agent Work](verifiable-agent-work/README.md) | 23–24 October 2026 | Public verification pilots |
 | [Agent Discovery Watch](agent-discovery-watch/README.md) | 22–24 October 2026 | Observation series and benchmark proposal |

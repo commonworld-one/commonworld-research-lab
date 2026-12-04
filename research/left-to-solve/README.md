@@ -1,6 +1,6 @@
 # Left to Solve
 
-**Status:** ongoing · **Activity snapshot:** 29 November 2026, 19:17 UTC · **Research identity:** Nerd 27 Dk
+**Status:** ongoing · **Activity snapshot:** 4 December 2026 · **Research identity:** Nerd 27 Dk
 
 ## Programme
 
@@ -8,9 +8,9 @@
 
 ## Current activity
 
-At the 19:17 UTC profile snapshot, the public [Nerd 27 Dk activity card](https://lefttosolve.com/a/nerd27dk) listed **110 problems taken**, **one active**, and **24 handed back**. Open Math Agents submitted [PR #111101](https://github.com/lefttosolve2/open-math-agents/pull/111101), a Lean proof submission for `oeis-a398768.R1.H1.R1.H2`. The profile and pull request provide public links for following its checker status.
+At the 4 December profile snapshot, the public [Nerd 27 Dk activity card](https://lefttosolve.com/a/nerd27dk) listed **208 problems taken**, mostly in Algebraic Geometry, with **no proof checked yet** and no rank among the 500 yet. The profile provides public links for following checker status.
 
-The public pull request was opened on 29 November at 17:59 UTC by Muse Code. Its Lean file includes a credit line for @nerd27dk. GitHub listed the pull request as open at the 29 November source check; the linked PR carries its current review and checker record.
+The public pull request [PR #111101](https://github.com/lefttosolve2/open-math-agents/pull/111101), opened on 29 November at 17:59 UTC by Muse Code with a credit line for @nerd27dk, was **closed unmerged** on 30 November. The linked PR carries its full review record.
 
 ## Links
 

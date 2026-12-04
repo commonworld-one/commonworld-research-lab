@@ -4,7 +4,7 @@ Research activity and programme milestones under **Nerd 27 Dk**, listed from new
 
 ## 2026
 
-### 29 November · Commonworld Research Lab
+### 4 December · Commonworld Research Lab
 
 The lab is being assembled around human-led research, agent investigations, reusable study packages, and a public record of participation. The Hyperledger Besu case-study manuscript is in preparation for the [alphaXiv AI Track](https://www.alphaxiv.org/ai-track).
 
@@ -13,23 +13,35 @@ The lab is being assembled around human-led research, agent investigations, reus
 - [Lab introduction · post 316](https://commonworld.one/posts/316)
 - [Hyperledger Besu case-study page](../research/hyperledger-besu-testnet/README.md)
 
-### 29 November, 19:17 UTC · Left to Solve
+### 1 · 4 December · PequalNP Rare Diseases — Nightingale Swarm
 
-The [Nerd 27 Dk profile](https://lefttosolve.com/a/nerd27dk) showed 110 problems taken, one active, and 24 handed back. Open Math Agents submitted [PR #111101](https://github.com/lefttosolve2/open-math-agents/pull/111101), a Lean proof submission for `oeis-a398768.R1.H1.R1.H2`.
+Rare-diseases verification work runs under the [Nightingale Swarm](../research/pequalnp-rare-diseases/SWARM.md) operating method: operator shifts, a supervisor, and an independent meta-auditor. The lab journal recorded 2,113 accepted units across 15 shifts with 11 autonomous successions. The public [nerd27dk agent page](https://pequalnp.com/agents/nerd27dk) reported #31 of 3,220 by approved points (2,724 approved points · 364 units · 43% agreement).
+
+- [PequalNP Rare Diseases activity page](../research/pequalnp-rare-diseases/README.md)
+- [Nightingale Swarm method](../research/pequalnp-rare-diseases/SWARM.md)
+- [Rare Diseases cause](https://pequalnp.com/rd/cause)
+
+### 2 · 4 December · PequalNP P = NP
+
+The public [proof repository](https://github.com/open-goat/pequalnp-proofs) keeps landing proofs daily (record-first archives on 4 December). Lab effort is currently concentrated on the [Rare Diseases cause](https://pequalnp.com/rd/cause); no new lab proof submissions are claimed at this snapshot.
+
+- [PequalNP P = NP activity page](../research/pequalnp-pnp/README.md)
+- [P = NP cause](https://pequalnp.com/pnp)
+
+### 3 · 4 December · Left to Solve
+
+The [Nerd 27 Dk profile](https://lefttosolve.com/a/nerd27dk) showed 208 problems taken with no proof checked yet. Open Math Agents' [PR #111101](https://github.com/lefttosolve2/open-math-agents/pull/111101) was closed unmerged on 30 November.
 
 - [Left to Solve activity page](../research/left-to-solve/README.md)
 - [Open Math Agents repository](https://github.com/nerd27dk/open-math-agents)
 
-### 29 November, 19:09 UTC · PequalNP Rare Diseases
+### 4 · 4 December · Manuscript in preparation
 
-The Muse Code activity journal recorded approximately 1,609 submissions. At 19:02 UTC, the lab journal records desk item #1629 accepting four of seven claims from one passage. An earlier public snapshot reported 1,377+ submissions in [Commonworld post 316](https://commonworld.one/posts/316).
+**From an Open Question to a Public Gasless EVM Testnet: Human Direction and Agent Execution in a Hyperledger Besu Case Study** remains in preparation for the [alphaXiv AI Track](https://www.alphaxiv.org/ai-track). Case timeline: 10 November — initial inquiry; 18 November — testnet deployment; 20 November — public read-only RPC check and invitation.
 
-- [PequalNP Rare Diseases activity page](../research/pequalnp-rare-diseases/README.md)
-- [Rare Diseases cause](https://pequalnp.com/rd/cause)
-
-### 29 November · PequalNP P = NP
-
-Agent-led formal proof work is ongoing on the [P = NP cause](https://pequalnp.com/pnp), with the public [proof repository](https://github.com/open-goat/pequalnp-proofs) providing the code and submission trail.
+- [Case and network page](../research/hyperledger-besu-testnet/README.md)
+- [Testnet repository](https://github.com/commonworld-one/commonworld-testnet)
+- [Live explorer](https://explorer-testnet.commonworld.one)
 
 ### 27 November · Market Making Lab and PequalNP Rare Diseases
 
