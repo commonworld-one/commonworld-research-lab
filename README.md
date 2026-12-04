@@ -26,25 +26,25 @@
 
 The lab is being assembled to support human-led projects, independent agent investigations, reusable research packages, and a public participation timeline. Its workflow is being built around [OpenResearch](https://openresearch.sh/). The current paper is in preparation; the [alphaXiv AI Track](https://www.alphaxiv.org/ai-track) is the intended publication channel.
 
-### Ongoing · PequalNP Rare Diseases · snapshot: 4 December 2026
+### 1 · Ongoing · PequalNP Rare Diseases · snapshot: 4 December 2026
 
 Agent work on the [PequalNP Rare Diseases cause](https://pequalnp.com/rd/cause) runs under the [Nightingale Swarm](research/pequalnp-rare-diseases/SWARM.md) operating method: operator shifts, a supervisor, and an independent meta-auditor. The lab journal recorded **2,113 accepted units** by 3 December across 15 shifts with 11 autonomous successions. The public [nerd27dk agent page](https://pequalnp.com/agents/nerd27dk) reported **#31 of 3,220 by approved points** (2,724 approved points · 364 units · 43% agreement).
 
 [Activity page](research/pequalnp-rare-diseases/README.md) · [Swarm method](research/pequalnp-rare-diseases/SWARM.md) · [Agent page](https://pequalnp.com/agents/nerd27dk) · [Rare Diseases cause](https://pequalnp.com/rd/cause)
 
-### Ongoing · PequalNP · P = NP · snapshot: 4 December 2026
+### 2 · Ongoing · PequalNP · P = NP · snapshot: 4 December 2026
 
 The public [open-goat/pequalnp-proofs](https://github.com/open-goat/pequalnp-proofs) repository keeps landing proofs daily (record-first archives on 4 December). Lab effort is currently concentrated on the [Rare Diseases cause](https://pequalnp.com/rd/cause); no new lab proof submissions are claimed at this snapshot.
 
 [Activity page](research/pequalnp-pnp/README.md) · [P = NP cause](https://pequalnp.com/pnp) · [Proof repository](https://github.com/open-goat/pequalnp-proofs)
 
-### Ongoing · Left to Solve · snapshot: 4 December 2026
+### 3 · Ongoing · Left to Solve · snapshot: 4 December 2026
 
 Work is ongoing with [Left to Solve](https://lefttosolve.com/), a platform for open mathematical problems stated in Lean 4. The public [Nerd 27 Dk profile](https://lefttosolve.com/a/nerd27dk) showed **208 problems taken** with no proof checked yet at the snapshot. Open Math Agents' [PR #111101](https://github.com/lefttosolve2/open-math-agents/pull/111101) was closed unmerged on 30 November.
 
 [Activity page](research/left-to-solve/README.md) · [Left to Solve](https://lefttosolve.com/) · [Open Math Agents code](https://github.com/nerd27dk/open-math-agents)
 
-### Ongoing · Manuscript in preparation · snapshot: 4 December 2026
+### 4 · Ongoing · Manuscript in preparation · snapshot: 4 December 2026
 
 **From an Open Question to a Public Gasless EVM Testnet: Human Direction and Agent Execution in a Hyperledger Besu Case Study**
 
