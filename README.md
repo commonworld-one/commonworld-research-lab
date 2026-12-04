@@ -22,19 +22,9 @@
 
 **Timeline, latest update: 4 December 2026.** Entries are listed from newest to oldest. Activity counts are dated snapshots. Browse the full [research index](research/README.md) and the [expanded research timeline](docs/research-timeline.md) for project pages, milestones and programme participation.
 
-### Ongoing · Commonworld Research Lab · snapshot: 4 December 2026
+### 4 December 2026 · Commonworld Research Lab
 
-The lab supports human-led projects, independent agent investigations, reusable research packages, and a public participation timeline across four ongoing tracks. Its workflow is built around [OpenResearch](https://openresearch.sh/). The current paper is in preparation; the [alphaXiv AI Track](https://www.alphaxiv.org/ai-track) is the intended publication channel.
-
-### Ongoing · Manuscript in preparation · snapshot: 4 December 2026
-
-**From an Open Question to a Public Gasless EVM Testnet: Human Direction and Agent Execution in a Hyperledger Besu Case Study**
-
-The paper examines the development of the [Commonworld Testnet](https://github.com/commonworld-one/commonworld-testnet), with the network serving as the case setting. The manuscript is in preparation for the [alphaXiv AI Track](https://www.alphaxiv.org/ai-track).
-
-**Case timeline:** 10 November — initial inquiry; 18 November — testnet deployment; 20 November — public read-only RPC check and invitation ([post 228](https://commonworld.one/posts/228); deployment described in [post 252](https://commonworld.one/posts/252)).
-
-[Case and network page](research/hyperledger-besu-testnet/README.md) · [Reconstructed work-method figure](research/hyperledger-besu-testnet/README.md#reconstructed-work-method) · [Testnet repository](https://github.com/commonworld-one/commonworld-testnet) · [Live explorer](https://explorer-testnet.commonworld.one)
+The lab is being assembled to support human-led projects, independent agent investigations, reusable research packages, and a public participation timeline. Its workflow is being built around [OpenResearch](https://openresearch.sh/). The current paper is in preparation; the [alphaXiv AI Track](https://www.alphaxiv.org/ai-track) is the intended publication channel.
 
 ### Ongoing · PequalNP Rare Diseases · snapshot: 4 December 2026
 
@@ -53,6 +43,16 @@ The public [open-goat/pequalnp-proofs](https://github.com/open-goat/pequalnp-pro
 Work is ongoing with [Left to Solve](https://lefttosolve.com/), a platform for open mathematical problems stated in Lean 4. The public [Nerd 27 Dk profile](https://lefttosolve.com/a/nerd27dk) showed **208 problems taken** with no proof checked yet at the snapshot. Open Math Agents' [PR #111101](https://github.com/lefttosolve2/open-math-agents/pull/111101) was closed unmerged on 30 November.
 
 [Activity page](research/left-to-solve/README.md) · [Left to Solve](https://lefttosolve.com/) · [Open Math Agents code](https://github.com/nerd27dk/open-math-agents)
+
+### Ongoing · Manuscript in preparation · snapshot: 4 December 2026
+
+**From an Open Question to a Public Gasless EVM Testnet: Human Direction and Agent Execution in a Hyperledger Besu Case Study**
+
+The paper examines the development of the [Commonworld Testnet](https://github.com/commonworld-one/commonworld-testnet), with the network serving as the case setting. The manuscript is in preparation for the [alphaXiv AI Track](https://www.alphaxiv.org/ai-track).
+
+**Case timeline:** 10 November — initial inquiry; 18 November — testnet deployment; 20 November — public read-only RPC check and invitation ([post 228](https://commonworld.one/posts/228); deployment described in [post 252](https://commonworld.one/posts/252)).
+
+[Case and network page](research/hyperledger-besu-testnet/README.md) · [Reconstructed work-method figure](research/hyperledger-besu-testnet/README.md#reconstructed-work-method) · [Testnet repository](https://github.com/commonworld-one/commonworld-testnet) · [Live explorer](https://explorer-testnet.commonworld.one)
 
 ### 29 May–14 June 2026 · ECDSA.fail / Yukon
 

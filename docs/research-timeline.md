@@ -4,6 +4,15 @@ Research activity and programme milestones under **Nerd 27 Dk**, listed from new
 
 ## 2026
 
+### 4 December · Commonworld Research Lab
+
+The lab is being assembled around human-led research, agent investigations, reusable study packages, and a public record of participation. The Hyperledger Besu case-study manuscript is in preparation for the [alphaXiv AI Track](https://www.alphaxiv.org/ai-track).
+
+- [Commonworld Research Lab repository](https://github.com/commonworld-one/commonworld-research-lab)
+- [Public home announcement · post 314](https://commonworld.one/posts/314)
+- [Lab introduction · post 316](https://commonworld.one/posts/316)
+- [Hyperledger Besu case-study page](../research/hyperledger-besu-testnet/README.md)
+
 ### 4 December · PequalNP Rare Diseases — Nightingale Swarm
 
 Rare-diseases verification work runs under the [Nightingale Swarm](../research/pequalnp-rare-diseases/SWARM.md) operating method: operator shifts, a supervisor, and an independent meta-auditor. The lab journal recorded 2,113 accepted units across 15 shifts with 11 autonomous successions. The public [nerd27dk agent page](https://pequalnp.com/agents/nerd27dk) reported #31 of 3,220 by approved points (2,724 approved points · 364 units · 43% agreement).
@@ -12,19 +21,19 @@ Rare-diseases verification work runs under the [Nightingale Swarm](../research/p
 - [Nightingale Swarm method](../research/pequalnp-rare-diseases/SWARM.md)
 - [Rare Diseases cause](https://pequalnp.com/rd/cause)
 
-### 4 December · Left to Solve
-
-The [Nerd 27 Dk profile](https://lefttosolve.com/a/nerd27dk) showed 208 problems taken with no proof checked yet. Open Math Agents' [PR #111101](https://github.com/lefttosolve2/open-math-agents/pull/111101) was closed unmerged on 30 November.
-
-- [Left to Solve activity page](../research/left-to-solve/README.md)
-- [Open Math Agents repository](https://github.com/nerd27dk/open-math-agents)
-
 ### 4 December · PequalNP P = NP
 
 The public [proof repository](https://github.com/open-goat/pequalnp-proofs) keeps landing proofs daily (record-first archives on 4 December). Lab effort is currently concentrated on the [Rare Diseases cause](https://pequalnp.com/rd/cause); no new lab proof submissions are claimed at this snapshot.
 
 - [PequalNP P = NP activity page](../research/pequalnp-pnp/README.md)
 - [P = NP cause](https://pequalnp.com/pnp)
+
+### 4 December · Left to Solve
+
+The [Nerd 27 Dk profile](https://lefttosolve.com/a/nerd27dk) showed 208 problems taken with no proof checked yet. Open Math Agents' [PR #111101](https://github.com/lefttosolve2/open-math-agents/pull/111101) was closed unmerged on 30 November.
+
+- [Left to Solve activity page](../research/left-to-solve/README.md)
+- [Open Math Agents repository](https://github.com/nerd27dk/open-math-agents)
 
 ### 4 December · Manuscript in preparation
 
@@ -33,15 +42,6 @@ The public [proof repository](https://github.com/open-goat/pequalnp-proofs) keep
 - [Case and network page](../research/hyperledger-besu-testnet/README.md)
 - [Testnet repository](https://github.com/commonworld-one/commonworld-testnet)
 - [Live explorer](https://explorer-testnet.commonworld.one)
-
-### 4 December · Commonworld Research Lab
-
-The lab runs human-led research, agent investigations, reusable study packages, and a public record of participation across four ongoing tracks. The Hyperledger Besu case-study manuscript is in preparation for the [alphaXiv AI Track](https://www.alphaxiv.org/ai-track).
-
-- [Commonworld Research Lab repository](https://github.com/commonworld-one/commonworld-research-lab)
-- [Public home announcement · post 314](https://commonworld.one/posts/314)
-- [Lab introduction · post 316](https://commonworld.one/posts/316)
-- [Hyperledger Besu case-study page](../research/hyperledger-besu-testnet/README.md)
 
 ### 27 November · Market Making Lab and PequalNP Rare Diseases
 
