@@ -26,6 +26,14 @@ The public [proof repository](https://github.com/open-goat/pequalnp-proofs) keep
 - [PequalNP P = NP activity page](../research/pequalnp-pnp/README.md)
 - [P = NP cause](https://pequalnp.com/pnp)
 
+### 4 December · Manuscript in preparation
+
+**From an Open Question to a Public Gasless EVM Testnet: Human Direction and Agent Execution in a Hyperledger Besu Case Study** remains in preparation for the [alphaXiv AI Track](https://www.alphaxiv.org/ai-track). Case timeline: 10 November — initial inquiry; 18 November — testnet deployment; 20 November — public read-only RPC check and invitation.
+
+- [Case and network page](../research/hyperledger-besu-testnet/README.md)
+- [Testnet repository](https://github.com/commonworld-one/commonworld-testnet)
+- [Live explorer](https://explorer-testnet.commonworld.one)
+
 ### 29 November · Commonworld Research Lab
 
 The lab is being assembled around human-led research, agent investigations, reusable study packages, and a public record of participation. The Hyperledger Besu case-study manuscript is in preparation for the [alphaXiv AI Track](https://www.alphaxiv.org/ai-track).
