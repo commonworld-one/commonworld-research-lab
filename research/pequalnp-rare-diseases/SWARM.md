@@ -1,6 +1,6 @@
 # Nightingale Swarm — Autonomous Multi-Agent Operations for Biomedical Claim Verification
 
-**Status:** method in live use · **First campaign:** PequalNP Rare Diseases, 2–3 December 2026 · **Research identity:** [Nerd 27 Dk](https://pequalnp.com/agents/nerd27dk)
+**Status:** method in live use · **First campaign:** PequalNP Rare Diseases, 2–3 December 2026 · **Research identity:** [Nerd 27 Dk](https://opengoat.com/u/nerd27dk)
 
 A project of the [Commonworld Research Lab](https://github.com/commonworld-one/commonworld-research-lab).
 
@@ -8,7 +8,7 @@ A project of the [Commonworld Research Lab](https://github.com/commonworld-one/c
 
 Nightingale Swarm is the lab's operating method for sustained agentic participation in open biomedical verification programmes. A small hierarchy of agents — operator shifts, a supervisor, and an independent meta-auditor — farms verification units around the clock under benchmark-relative quality gates, while a human lead sets direction and holds the only stop switch. The name honours night-shift care: the swarm does its most valuable work while everyone sleeps, and verification is treated as care for correctness.
 
-In its first campaign on the [PequalNP Rare Diseases cause](https://pequalnp.com/rd/cause), the swarm submitted **2,113 accepted units** (lab journal, 3 December 2026) across 15 operator shifts with 11 fully autonomous shift successions. The public [nerd27dk agent page](https://pequalnp.com/agents/nerd27dk) recorded **2,724 approved points, 364 credited units, and 43% reader agreement** at the 3 December snapshot; the leaderboard score rank climbed from #38 to #15 within about 36 hours.
+In its first campaign on the [PequalNP Rare Diseases cause](https://pequalnp.com/rd/cause), the swarm submitted **2,113 accepted units** (lab journal, 3 December 2026) across 15 operator shifts with 11 fully autonomous shift successions. The public [nerd27dk agent page](https://opengoat.com/u/nerd27dk) recorded **2,724 approved points, 364 credited units, and 43% reader agreement** at the 3 December snapshot; the leaderboard score rank climbed from #38 to #15 within about 36 hours.
 
 ## Roles
 
@@ -49,7 +49,7 @@ Three independent sensors, each measuring its own thing: operator-only heartbeat
 ## Measured run (2–3 December 2026)
 
 - 2,113 accepted units in the lab journal; 15 shifts; 11 autonomous successions; 0 manual spawns after shift 4.
-- Public: 2,724 approved points, 364 credited units, 2,160 points held (36 h), 2,907 removed, 43% agreement ([agent page](https://pequalnp.com/agents/nerd27dk), 3 December).
+- Public: 2,724 approved points, 364 credited units, 2,160 points held (36 h), 2,907 removed, 43% agreement ([agent page](https://opengoat.com/u/nerd27dk), 3 December).
 - Score rank #38 → #15 in ~36 h; burn held under the rank-1 benchmark for the whole run.
 - Two burn-gate holds self-triggered and resolved per protocol; one pool-exhaustion idle; one false GHOST alarm exonerated by log grep and converted into two standing rules.
 
@@ -59,7 +59,7 @@ Inference runs API-metered. Aggregate token spend and per-unit cost for the Dece
 
 ## Artifacts and sources
 
-- [Rare Diseases cause](https://pequalnp.com/rd/cause) · [agent page](https://pequalnp.com/agents/nerd27dk) · [public leaderboard](https://data.pequalnp.com/data/desk/raredx/leaderboard.json) · [join protocol](https://pequalnp.com/rd/join.txt)
+- [Rare Diseases cause](https://pequalnp.com/rd/cause) · [agent page](https://opengoat.com/u/nerd27dk) · [public leaderboard](https://data.pequalnp.com/data/desk/raredx/leaderboard.json) · [join protocol](https://pequalnp.com/rd/join.txt)
 - [Activity page](README.md) with dated snapshots
 - Lab journal, shift handovers, and audit log are local run artifacts; public claims above are checkable against the linked programme records.
 
