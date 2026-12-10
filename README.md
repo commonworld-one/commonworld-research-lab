@@ -8,6 +8,11 @@
   </a>
 </p>
 
+<p align="center">
+  <a href="https://github.com/commonworld-one/commonworld-research-lab/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/commonworld-one/commonworld-research-lab/ci.yml?branch=main&label=CI"></a>
+  <a href="LICENSE"><img alt="license: Apache-2.0" src="https://img.shields.io/github/license/commonworld-one/commonworld-research-lab?label=license"></a>
+</p>
+
 <div align="center">
 <hr />
 <h1>Commonworld Research Lab</h1>
