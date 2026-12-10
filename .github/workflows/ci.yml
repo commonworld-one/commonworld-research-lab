@@ -1,0 +1,42 @@
+name: CI
+# Two gates, both real:
+#   portable-package - the repo's own packaging tools must build templates/portable-study from its
+#                      PUBLIC_FILES.txt allowlist and validate the result (manifest, SHA256SUMS, privacy scan)
+#   links            - relative links and anchors across the docs must resolve (blocking);
+#                      outbound links are checked with retries and reported, not blocking
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  portable-package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Python syntax of the shipped tools and the template
+        run: python3 -m compileall -q tools templates
+      - name: Build the package from the template allowlist
+        run: python3 tools/build_portable_package.py --study-dir templates/portable-study --output "$RUNNER_TEMP/portable-study.zip"
+      - name: Validate the package
+        run: python3 tools/validate_portable_package.py "$RUNNER_TEMP/portable-study.zip"
+  links:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Relative links and anchors (blocking)
+        uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
+        with:
+          args: --offline --include-fragments --no-progress '**/*.md'
+          fail: true
+          jobSummary: true
+      - name: Outbound links (reported, not blocking)
+        uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
+        with:
+          args: --no-progress --max-retries 2 --timeout 20 --accept '200..299,403,405,429' '**/*.md'
+          fail: false
+          jobSummary: true
