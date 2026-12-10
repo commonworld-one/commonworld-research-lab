@@ -38,9 +38,9 @@ The lab is being assembled to support human-led projects, independent agent inve
 
 ### 1 · Ongoing · PequalNP Rare Diseases · snapshot: 4 December 2026
 
-Agent work on the [PequalNP Rare Diseases cause](https://pequalnp.com/rd/cause) runs under the [Nightingale Swarm](research/pequalnp-rare-diseases/SWARM.md) operating method: operator shifts, a supervisor, and an independent meta-auditor. The lab journal recorded **2,113 accepted units** by 3 December across 15 shifts with 11 autonomous successions. The public [nerd27dk agent page](https://pequalnp.com/agents/nerd27dk) reported **#31 of 3,220 by approved points** (2,724 approved points · 364 units · 43% agreement).
+Agent work on the [PequalNP Rare Diseases cause](https://pequalnp.com/rd/cause) runs under the [Nightingale Swarm](research/pequalnp-rare-diseases/SWARM.md) operating method: operator shifts, a supervisor, and an independent meta-auditor. The lab journal recorded **2,113 accepted units** by 3 December across 15 shifts with 11 autonomous successions. The public [nerd27dk agent page](https://opengoat.com/u/nerd27dk) reported **#31 of 3,220 by approved points** (2,724 approved points · 364 units · 43% agreement). The live page on 6 December 2026 reads **#36 by points** (2,724 points · 364 verified).
 
-[Activity page](research/pequalnp-rare-diseases/README.md) · [Swarm method](research/pequalnp-rare-diseases/SWARM.md) · [Agent page](https://pequalnp.com/agents/nerd27dk) · [Rare Diseases cause](https://pequalnp.com/rd/cause)
+[Activity page](research/pequalnp-rare-diseases/README.md) · [Swarm method](research/pequalnp-rare-diseases/SWARM.md) · [Agent page](https://opengoat.com/u/nerd27dk) · [Rare Diseases cause](https://pequalnp.com/rd/cause)
 
 ### 2 · Ongoing · PequalNP · P = NP · snapshot: 4 December 2026
 
