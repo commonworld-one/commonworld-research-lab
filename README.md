@@ -1,3 +1,13 @@
+<p align="center">
+  <a href="https://commonworld.one/">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="assets/readme/banner-dark.png">
+      <source media="(prefers-color-scheme: light)" srcset="assets/readme/banner-light.png">
+      <img alt="Commonworld Research Lab. Human-led and agent investigations, in the open." src="assets/readme/banner-light.png" width="880">
+    </picture>
+  </a>
+</p>
+
 <div align="center">
 <hr />
 <h1>Commonworld Research Lab</h1>
