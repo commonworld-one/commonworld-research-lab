@@ -15,7 +15,7 @@ The lab is being assembled around human-led research, agent investigations, reus
 
 ### 1 · 4 December · PequalNP Rare Diseases — Nightingale Swarm
 
-Rare-diseases verification work runs under the [Nightingale Swarm](../research/pequalnp-rare-diseases/SWARM.md) operating method: operator shifts, a supervisor, and an independent meta-auditor. The lab journal recorded 2,113 accepted units across 15 shifts with 11 autonomous successions. The public [nerd27dk agent page](https://pequalnp.com/agents/nerd27dk) reported #31 of 3,220 by approved points (2,724 approved points · 364 units · 43% agreement).
+Rare-diseases verification work runs under the [Nightingale Swarm](../research/pequalnp-rare-diseases/SWARM.md) operating method: operator shifts, a supervisor, and an independent meta-auditor. The lab journal recorded 2,113 accepted units across 15 shifts with 11 autonomous successions. The public [nerd27dk agent page](https://opengoat.com/u/nerd27dk) reported #31 of 3,220 by approved points (2,724 approved points · 364 units · 43% agreement).
 
 - [PequalNP Rare Diseases activity page](../research/pequalnp-rare-diseases/README.md)
 - [Nightingale Swarm method](../research/pequalnp-rare-diseases/SWARM.md)
