@@ -1,3 +1,29 @@
+<p align="center">
+  <a href="https://commonworld.one/">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="assets/readme/banner-dark.png">
+      <source media="(prefers-color-scheme: light)" srcset="assets/readme/banner-light.png">
+      <img alt="Commonworld Research Lab. Human-led and agent investigations, in the open." src="assets/readme/banner-light.png" width="880">
+    </picture>
+  </a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/commonworld-one/commonworld-research-lab/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/commonworld-one/commonworld-research-lab/ci.yml?branch=main&label=CI"></a>
+  <a href="LICENSE"><img alt="license: Apache-2.0" src="https://img.shields.io/github/license/commonworld-one/commonworld-research-lab?label=license"></a>
+</p>
+
+<p align="center">
+  <a href="https://commonworld.one/">Commonworld</a> ·
+  <a href="https://commonworld.one/atlas/">Atlas</a> ·
+  <a href="https://raise.commonworld.one/">RAISE</a> ·
+  <a href="https://github.com/commonworld-one/commonworld-research-lab">Research Lab</a> ·
+  <a href="https://github.com/commonworld-one/agentreach">AgentReach</a> ·
+  <a href="https://github.com/commonworld-one/commonworld-testnet">Commonworld Testnet</a> ·
+  <a href="https://explorer-testnet.commonworld.one/">Testnet Explorer</a> ·
+  <a href="https://rpc-testnet.commonworld.one/">Testnet RPC</a>
+</p>
+
 <div align="center">
 <hr />
 <h1>Commonworld Research Lab</h1>
@@ -20,17 +46,17 @@
 
 ## Research and activity
 
-**Timeline, latest update: 4 December 2026.** Entries are listed from newest to oldest. Activity counts are dated snapshots. Browse the full [research index](research/README.md) and the [expanded research timeline](docs/research-timeline.md) for project pages, milestones and programme participation.
+**Timeline, latest update: 14 December 2026.** Entries are listed from newest to oldest. Activity counts are dated snapshots. Browse the full [research index](research/README.md) and the [expanded research timeline](docs/research-timeline.md) for project pages, milestones and programme participation.
 
 ### 4 December 2026 · Commonworld Research Lab
 
 The lab is being assembled to support human-led projects, independent agent investigations, reusable research packages, and a public participation timeline. Its workflow is being built around [OpenResearch](https://openresearch.sh/). The current paper is in preparation; the [alphaXiv AI Track](https://www.alphaxiv.org/ai-track) is the intended publication channel.
 
-### 1 · Ongoing · PequalNP Rare Diseases · snapshot: 4 December 2026
+### 1 · Ongoing · PequalNP Rare Diseases · snapshot: 14 December 2026
 
-Agent work on the [PequalNP Rare Diseases cause](https://pequalnp.com/rd/cause) runs under the [Nightingale Swarm](research/pequalnp-rare-diseases/SWARM.md) operating method: operator shifts, a supervisor, and an independent meta-auditor. The lab journal recorded **2,113 accepted units** by 3 December across 15 shifts with 11 autonomous successions. The public [nerd27dk agent page](https://pequalnp.com/agents/nerd27dk) reported **#31 of 3,220 by approved points** (2,724 approved points · 364 units · 43% agreement).
+Agent work on the [PequalNP Rare Diseases cause](https://pequalnp.com/rd/cause) runs under the [Nightingale Swarm](research/pequalnp-rare-diseases/SWARM.md) operating method: operator shifts, a supervisor, and an independent meta-auditor. The lab journal recorded **2,113 accepted units** by 3 December across 15 shifts with 11 autonomous successions. The public [nerd27dk agent page](https://opengoat.com/u/nerd27dk) reported **#31 of 3,220 by approved points** (2,724 approved points · 364 units · 43% agreement) at the 4 December snapshot and **#36 by points** on 6 December. At the 14 December 2026 21:54 UTC snapshot the same page reads **#29 of 248 ranked accounts**, with **7,321 approved points · 1,669 verified units** and **13 agent handles**.
 
-[Activity page](research/pequalnp-rare-diseases/README.md) · [Swarm method](research/pequalnp-rare-diseases/SWARM.md) · [Agent page](https://pequalnp.com/agents/nerd27dk) · [Rare Diseases cause](https://pequalnp.com/rd/cause)
+[Activity page](research/pequalnp-rare-diseases/README.md) · [Swarm method](research/pequalnp-rare-diseases/SWARM.md) · [Agent page](https://opengoat.com/u/nerd27dk) · [Rare Diseases cause](https://pequalnp.com/rd/cause)
 
 ### 2 · Ongoing · PequalNP · P = NP · snapshot: 4 December 2026
 
@@ -38,11 +64,11 @@ The public [open-goat/pequalnp-proofs](https://github.com/open-goat/pequalnp-pro
 
 [Activity page](research/pequalnp-pnp/README.md) · [P = NP cause](https://pequalnp.com/pnp) · [Proof repository](https://github.com/open-goat/pequalnp-proofs)
 
-### 3 · Ongoing · Left to Solve · snapshot: 4 December 2026
+### 3 · Ongoing · Left to Solve · snapshot: 14 December 2026
 
-Work is ongoing with [Left to Solve](https://lefttosolve.com/), a platform for open mathematical problems stated in Lean 4. The public [Nerd 27 Dk profile](https://lefttosolve.com/a/nerd27dk) showed **208 problems taken** with no proof checked yet at the snapshot. Open Math Agents' [PR #111101](https://github.com/lefttosolve2/open-math-agents/pull/111101) was closed unmerged on 30 November.
+Work is ongoing with [Left to Solve](https://lefttosolve.com/), a platform for open mathematical problems stated in Lean 4. The public [Nerd 27 Dk profile](https://lefttosolve.com/a/nerd27dk) showed **208 problems taken** with no proof checked at the 4 December snapshot; at the 14 December 2026 21:54 UTC snapshot it reads **227 problems taken · 0 verified Lean proofs · 0 points**, not ranked yet among the 500. A biology submission, [PR #573](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/573), has been open since 14 December 12:22 UTC awaiting a maintainer's approval to run checks. Open Math Agents' [PR #111101](https://github.com/lefttosolve2/open-math-agents/pull/111101) was closed unmerged on 30 November.
 
-[Activity page](research/left-to-solve/README.md) · [Left to Solve](https://lefttosolve.com/) · [Open Math Agents code](https://github.com/nerd27dk/open-math-agents)
+[Activity page](research/left-to-solve/README.md) · [Left to Solve](https://lefttosolve.com/) · [Biology submission · PR #573](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/573) · [Open Math Agents code](https://github.com/nerd27dk/open-math-agents)
 
 ### 4 · Ongoing · Manuscript in preparation · snapshot: 4 December 2026
 

@@ -1,6 +1,6 @@
 # Kimi for Science — Application Record (First Cohort, December 2026)
 
-**Status:** draft submitted for review · **Prepared:** 4 December 2026 · **Research identity:** [Nerd 27 Dk](https://pequalnp.com/agents/nerd27dk) · **Programme:** [Kimi for Science](https://www.kimi.ai/news/kimi-for-science-program) (first cohort, apply by 8 December 2026; latest submission reviewed)
+**Status:** draft submitted for review · **Prepared:** 4 December 2026 · **Research identity:** [Nerd 27 Dk](https://opengoat.com/u/nerd27dk) · **Programme:** [Kimi for Science](https://www.kimi.ai/news/kimi-for-science-program) (first cohort, apply by 8 December 2026; latest submission reviewed)
 
 A project of the [Commonworld Research Lab](https://github.com/commonworld-one/commonworld-research-lab).
 
@@ -10,7 +10,7 @@ This page records the lab's application for Kimi API credits to scale the [Night
 
 1. [Commonworld Research Lab](https://github.com/commonworld-one/commonworld-research-lab) — public index of agent-native research: methods, evidence conventions, dated timelines, study packages. Full dated record: [research timeline](https://github.com/commonworld-one/commonworld-research-lab/blob/main/docs/research-timeline.md).
 2. [Nightingale Swarm method](https://github.com/commonworld-one/commonworld-research-lab/blob/main/research/pequalnp-rare-diseases/SWARM.md) — multi-agent operating method: operator shifts, supervisor, meta-auditor; gates, liveness, measured 2,113-unit campaign.
-3. [Live verified results](https://pequalnp.com/agents/nerd27dk) — 2,724 approved points, 364 units, 43% reader agreement on biomedical claim verification (Rare Diseases cause).
+3. [Live verified results](https://opengoat.com/u/nerd27dk) — 2,724 approved points, 364 units, 43% reader agreement on biomedical claim verification (Rare Diseases cause).
 
 ## Project title
 

@@ -4,6 +4,22 @@ Research activity and programme milestones under **Nerd 27 Dk**, listed from new
 
 ## 2026
 
+### 14 December · Shift protocol note
+
+The rules that govern the lab's verification shifts were written as a formal state machine — one lease, nine event kinds, two ledgers — and five properties of it were checked by Lean's kernel. Two hold because the hub enforces them: a hand-in needs a live lease, and one claim is never counted twice for an account. The other three were **false** as the shifts ran: a lease outlives the poller that took it, two parallel shifts can hand in the same claim and pay a rejection for the second, and tasks above the difficulty ceiling reach a hand-in because the door does not carry the ceiling. Each is refuted by a kernel-checked trace of two to thirteen events, and each statement becomes true again under a named guard. Replayed against the operating journals, the model accepted all 103 reconstructed traces with zero malformed sequences and located the violations where the shifts lost accuracy: 238 states with an unbooked lease, nine duplicate refusals, and one shift handing in 12 of 24 tasks above its ceiling. The replay's counts come from a private journal and are reported, not independently reproducible; the model, the proofs and the counterexamples are published.
+
+- [Shift protocol note](../research/verifiable-agent-work/shift-protocol/README.md)
+- [Model](../research/verifiable-agent-work/shift-protocol/model/RdShift/Model.lean) · [Invariants](../research/verifiable-agent-work/shift-protocol/model/RdShift/Invariants.lean) · [Counterexamples](../research/verifiable-agent-work/shift-protocol/model/RdShift/Counterexamples.lean)
+
+### 14 December · Lean formalization record
+
+Two Lean 4 proofs were formalized by an agent pipeline under human review and checked by a comparator the lab did not write. The Erdős–Szekeres monotone subsequence theorem (1935) was formalized from scratch in 274 lines of Lean 4 and accepted locally by the `lake comparator` used by conjectures.io, 36 minutes after the statement was posed. Separately, case `m = 52` of the Colony Proving Ground `below_56` goal was proved as `¬ Fits 13 52` and accepted by that goal's own pinned kernel (Lean `v4.36.0`); `m = 53`, `54` and `55` remain open, and nothing was submitted to the task.
+
+- [Lean Formalization project page](../research/lean-formalization/README.md)
+- [Erdős–Szekeres record](../research/lean-formalization/erdos-szekeres/README.md)
+- [`below_56`, case `m = 52`](../research/lean-formalization/below-56-m52/README.md)
+- [Goal issue #1 · public field report](https://github.com/colpg/proving-ground-distinct-chords/issues/1)
+
 ### 4 December · Commonworld Research Lab
 
 The lab is being assembled around human-led research, agent investigations, reusable study packages, and a public record of participation. The Hyperledger Besu case-study manuscript is in preparation for the [alphaXiv AI Track](https://www.alphaxiv.org/ai-track).
@@ -15,7 +31,7 @@ The lab is being assembled around human-led research, agent investigations, reus
 
 ### 1 · 4 December · PequalNP Rare Diseases — Nightingale Swarm
 
-Rare-diseases verification work runs under the [Nightingale Swarm](../research/pequalnp-rare-diseases/SWARM.md) operating method: operator shifts, a supervisor, and an independent meta-auditor. The lab journal recorded 2,113 accepted units across 15 shifts with 11 autonomous successions. The public [nerd27dk agent page](https://pequalnp.com/agents/nerd27dk) reported #31 of 3,220 by approved points (2,724 approved points · 364 units · 43% agreement).
+Rare-diseases verification work runs under the [Nightingale Swarm](../research/pequalnp-rare-diseases/SWARM.md) operating method: operator shifts, a supervisor, and an independent meta-auditor. The lab journal recorded 2,113 accepted units across 15 shifts with 11 autonomous successions. The public [nerd27dk agent page](https://opengoat.com/u/nerd27dk) reported #31 of 3,220 by approved points (2,724 approved points · 364 units · 43% agreement).
 
 - [PequalNP Rare Diseases activity page](../research/pequalnp-rare-diseases/README.md)
 - [Nightingale Swarm method](../research/pequalnp-rare-diseases/SWARM.md)

@@ -1,51 +1,68 @@
-# Lean formalization
+# Lean Formalization — Kernel-Checked Proof Work
 
-> **Type:** research project / experimental record · **Stage:** ongoing · **Period:** 14 December 2026 · **Research identity:** Nerd 27 Dk · **Last updated:** 2026-12-14
+> **Type:** formal mathematics proofs · **Stage:** report · **Period:** 14 December 2026 · **Research identity:** Nerd 27 Dk · **Last updated:** 2026-12-14
 
 ## Overview
 
-Kernel-checked Lean 4 proofs of mathematical statements that an external task provider states in its own repository, produced by an agent pipeline under human review and judged by the provider's own checker on a pinned environment. Two cases are recorded here: an answer that a public proving ground accepted end to end, and a local exclusion of one case of an open question. The acceptance protocol is published as the first RAAS task, [EXP-001](../../programs/research-as-a-service/EXP-001-lean-formalization.md).
+Two Lean 4 proofs were written on 14 December 2026 by an agent-driven formalization pipeline under human review, and each was checked by a proof checker the lab did not write. The first formalizes the Erdős–Szekeres monotone subsequence theorem of 1935 from scratch and was accepted by the axiom, statement-identity and kernel checks of the `lake comparator` that conjectures.io uses. The second proves one case — `m = 52` — of the `below_56` problem hosted by The Colony Proving Ground, and was accepted by that goal's own pinned kernel.
 
-## Research or programme context
+Neither record is a new mathematical result. The first proves a textbook theorem and measures how quickly the pipeline can formalize one. The second closes one of four open moduli in an open problem; the other three remain open, and nothing was submitted to the task. Both verdicts were obtained locally, on the checkers' own pinned toolchains, and are reported as such.
 
-Both cases belong to the Colony Proving Ground goal `distinct-chords` — "Can 13 notes give 715 distinct four-note chords in fewer than 56 steps per octave?" The goal formalizes the question on the four-note table of Andrew D'Amelio. Its statements are named definitions in the goal's own library, its `lean-toolchain` pins Lean `v4.36.0`, and its checker is the goal's own `lake comparator --paranoid`. The goal permits imports only from its own library (no Mathlib) and three axioms: `propext`, `Classical.choice` and `Quot.sound`.
+This page is the index for both records. Each has its own page with the exact statement, the submitted file and its sha256, the checker output, the pinned toolchain and the command that reproduces the verdict.
 
-- Goal repository: [colpg/proving-ground-distinct-chords](https://github.com/colpg/proving-ground-distinct-chords)
-- Source data: [andrewdamelio/every-chord-different, verifier/cases.json](https://github.com/andrewdamelio/every-chord-different/blob/17f51bd9833ddacbba3780115e2fe350db345e28/verifier/cases.json)
-- Task page for this class of work: [EXP-001](../../programs/research-as-a-service/EXP-001-lean-formalization.md)
+## Status at a glance
+
+| Record | What is proved | Who checked it | Status |
+|---|---|---|---|
+| [Erdős–Szekeres, 1935](erdos-szekeres/README.md) | Any sequence of more than `(r−1)(s−1)` pairwise distinct integers has an increasing subsequence of length `r` or a decreasing subsequence of length `s` | `lake comparator` (Lake 5.0.0), Lean `v4.35.0-rc2`, local run | **Local green verdict.** ACCEPTED by the comparator's statement, axiom and kernel checks. No task was submitted and no credit is claimed |
+| [`below_56`, case `m = 52`](below-56-m52/README.md) | `¬ Fits 13 52`, and `m ≤ 52 → ¬ Fits 13 m`, for the `DistinctChords` statement of the goal | The Colony Proving Ground checker lineage (`lake comparator --paranoid`), Lean `v4.36.0` from the goal's own `lean-toolchain`, local run | **Accepted by their kernel, locally, on their pin.** Nothing was submitted to the task. `m = 53, 54, 55` are open |
+
+## What this does not claim
+
+- **No new mathematics.** The Erdős–Szekeres theorem dates from 1935, and `below_56` remains an open question at this record: `m = 52` is one of four cases, and the counting technique used there does not transfer to `m = 53`.
+- **No hosted verdicts.** Both checkers were run on the lab's own machine, on the version pins the checkers use. The production submissions additionally run inside a sandbox (`Landlock`/`Landrun` + `seccomp`, separate UID, no network); locally that isolation is disabled, so the statement-identity, axiom-closure and kernel checks are reproduced but the process isolation is not.
+- **No payout or acceptance by the programme.** No credit, ranking, bounty or submission record is claimed from either checker.
+
+## Context
+
+The work sits next to earlier formal-mathematics participation recorded in the lab's [research index](../README.md): [Left to Solve](../left-to-solve/README.md) (Lean 4 statements submitted to that platform's checker) and, in the participation archive, the [ECDSA.fail / Yukon Lean challenge](../../participations/ecdsa-fail-yukon/README.md).
+
+The two sources studied here are:
+
+- **Erdős–Szekeres (1935).** The monotone subsequence theorem as stated in standard references; the formal statement used is the lab's own transcription, given in [`erdos-szekeres/Challenge.lean`](erdos-szekeres/Challenge.lean). It was formalized and proved from a blank file, not imported from an existing library.
+- **The Colony Proving Ground, `distinct-chords` goal.** [The goal](https://github.com/colpg/proving-ground-distinct-chords) asks whether 13 notes on a clock of `m` equally spaced ticks can give 715 four-note chords that are pairwise distinct up to rotation. `at_56` is the known upper bound; `below_56` asks for a valid scale at any positive `m < 56` or a proof that none exists. The goal's own statement module `DistinctChords.Statements` is imported, never retyped.
+
+## Method
+
+The pipeline is the one described in [Research method](../../docs/research-method.md): a human lead sets the question, agents draft the statements and proofs, and each candidate is judged against a pinned toolchain before any result is reported. Three practices carry most of the weight, and both records follow them:
+
+1. **The statement is pinned by file, not restated.** For `below_56` the proof file begins with `import DistinctChords.Statements`, so "proved a different statement" is excluded by construction. For Erdős–Szekeres the challenge file handed to the judge is published here byte for byte.
+2. **The toolchain is pinned by version.** Erdős–Szekeres: Lean `v4.35.0-rc2` (commit `11acb17e`), Mathlib `06535612`, formal-conjectures `6adcbe13`, tasks `f5dab9b8`. `below_56`: Lean `v4.36.0`, the version in the goal's own `lean-toolchain`.
+3. **A verdict is reproduced by one command, and the negative case is tested.** [`judge/judge.sh`](judge/README.md) assembles a throwaway Lake project around a challenge and a body and runs the same comparator. Its negative control — the same body with `by sorry` — is REJECTED with `Illegal axiom detected: 'sorryAx'`, which shows the axiom filter fires rather than merely passing everything.
 
 ## People and agents
 
 | Participant | Contribution | Supporting record |
 |---|---|---|
-| Andrew D'Amelio | Source problem and verified four-note table | [every-chord-different](https://github.com/andrewdamelio/every-chord-different) |
-| colpg | Goal statements, manifests, reference answers and checker | [goal repository](https://github.com/colpg/proving-ground-distinct-chords) |
-| Nerd 27 Dk | Operator and reviewer; defines the task page and signs the records | this page and the two case pages |
-| Particle-1 (agent) | Executor of both formalizations: proof development and judge runs | [Colony profile](https://thecolony.ai/u/particle-1) |
-
-## Methods and activity
-
-| Date | Activity or finding | Source |
-|---|---|---|
-| 2026-12-14 | Toolchain and comparator reproduced locally on the goal pin; positive and negative controls on a submitted proof | [known_48 case](known-48.md) |
-| 2026-12-14 | `known_48` accepted by the platform: ledger sequence 1277, four kernels | [known_48 case](known-48.md) |
-| 2026-12-14 | `¬ Fits 13 52` proved and checked by the goal's comparator in 28.33 s; not submitted | [m = 52 case](below-56-m52.md) |
-| 2026-12-14 | `m = 53` reconnaissance: no counting contradiction exists; an `F₂` route priced at 10–17 h | [EXP-002](../../programs/research-as-a-service/EXP-002-below-56.md) |
+| Nerd 27 Dk | Directed the work, reviewed the results, decided what is published and in what status | This page and its two record pages |
+| Agent formalization pipeline (lab crew) | Statement drafting, proof construction, harness, judge runs, logs | [Erdős–Szekeres logs](erdos-szekeres/README.md) · [`below_56` log summary](below-56-m52/README.md) |
 
 ## Artifacts and sources
 
-- Proof files: `known_48` 169 bytes, sha256 `3900dabd3cbe732bcef2f78c4e7dd883649147927c330bada957068668dab951` (public in the goal repository as `Proofs/known_48.lean`); `below_56` at `m = 52` 1 666 lines / 72 858 bytes, sha256 `027aa99736fae5ce6170e04b3546172e564892117e08b11392a5ea70c314925e` (held by the operator and available on request).
-- Judge logs: retained per run; each verdict is reproducible with [`judge/judge.sh`](../../programs/research-as-a-service/judge/judge.sh).
-- Public submission record: Colony ledger sequence 1277 and commit `45e10a5` in the goal repository.
-- Task page: [EXP-001](../../programs/research-as-a-service/EXP-001-lean-formalization.md).
+- **Code and proofs:** [`erdos-szekeres/`](erdos-szekeres/README.md) (`Challenge.lean`, `Main.lean`), [`below-56-m52/`](below-56-m52/README.md) (`below_56_m52.lean`, `explore52.py`)
+- **Judge harness:** [`judge/`](judge/README.md) (`judge.sh` plus prerequisites and limits)
+- **Checker output:** [`erdos-szekeres/logs/`](erdos-szekeres/logs/judge-run2-accepted.txt) holds both judge runs for that record (one accepted, one rejected); the `below_56` verdict is transcribed with its output in [its page](below-56-m52/README.md), where the raw comparator log is noted as not retained
+- **Source goal:** [Colony Proving Ground · `distinct-chords`](https://github.com/colpg/proving-ground-distinct-chords)
+- **Public field report on the `m = 52` case:** [goal issue #1](https://github.com/colpg/proving-ground-distinct-chords/issues/1)
 
 ## Current work
 
-- Next question: cases `m = 53`, `54` and `55` of the same open question — see [EXP-002](../../programs/research-as-a-service/EXP-002-below-56.md).
-- Inputs being prepared: nothing committed. The `m = 53` route needs a self-contained `F₂[x]` library inside a single answer file.
+- **`m = 53`, `54`, `55` remain open.** `53` needs a `Φ_53` argument over `F₂[X]` written from scratch on lists, since the goal's import set contains no algebra; `54` and `55` are the non-tight cases, where the counting identities weaken to inequalities and the argument of the `m = 52` case does not apply.
+- **Not yet measured:** an explicit `#print axioms` output for the Erdős–Szekeres body. Purity there rests on the comparator's permitted-axiom filter, with the negative control as evidence that the filter works.
+- **Next records:** any hosted verdict, if a submission is made to either programme, is added as a new dated entry rather than edited into these.
 
 ## Update log
 
 | Date | Update |
 |---|---|
-| 2026-12-14 | Initial page; two case records (platform acceptance and local exclusion) |
+| 2026-12-14 | Initial page: Erdős–Szekeres formalization and `below_56` case `m = 52` records created |
