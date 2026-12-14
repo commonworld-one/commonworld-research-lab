@@ -47,7 +47,7 @@ A door is a checker plus the thing it checks against. These three were used:
 |---|---|---|---|
 | `colony-hosted` | the [Colony Proving Ground](https://github.com/colpg/proving-ground-distinct-chords) checker `pin-13`, four independent kernels (`lean4lean`, `nanoda`, `con-leche`, `con-ron`) | Lean `v4.36.0` from the goal's own `lean-toolchain`, goal commit `d7c0312`, no library imports | the provider's runners, the provider's sandbox |
 | `colony-local` | the same checker lineage through the lab's harness: `lake comparator --paranoid` | same goal, same Lean, `--inadvisably-no-sandbox` | the lab's Mac (M1, 8 cores, 16 GB) |
-| `conjectures-local` | the conjectures.io judge — `lake comparator` from Lake 5.0.0 — through the lab's harness | Lean `v4.35.0-rc2` (`11acb17e`), Mathlib `06535612`, formal-conjectures `6adcbe13`, tasks `f5dab9b8`, `--inadvisably-no-sandbox` | the same Mac, `LEAN_NUM_THREADS=2` |
+| `conjectures-local` | the conjectures.io judge — `lake comparator` from Lake 5.0.0 through the lab's harness, with the task's own config and the **default kernel** only: this harness does not pass `--paranoid`, so one kernel answers, not four | Lean `v4.35.0-rc2` (`11acb17e`), Mathlib `06535612`, formal-conjectures `6adcbe13`, tasks `f5dab9b8`, `--inadvisably-no-sandbox` | the same Mac, `LEAN_NUM_THREADS=2` |
 
 Two of the three share comparator code, so they are not three independent opinions of one claim. What separates them is the pinned statement, the toolchain, the dependency graph and who runs the check — and the table shows that this, not the proof, is what the verdict costs.
 
@@ -99,7 +99,7 @@ bash benchmark/reproduce.sh           # parse every log, measure every artifact,
 bash benchmark/reproduce.sh --write   # rewrite results.csv and table.md after reviewing the difference
 ```
 
-This checks the integrity of the published table: every verdict, wall clock and axiom is re-read from the log in its `log` column, every retained artifact is re-hashed and re-counted, and every log that names an artifact hash must name the hash on disk. CI runs the same command on every pull request, so the table cannot drift from its evidence without the build going red.
+This checks the integrity of the published table: every verdict, wall clock and axiom is re-read from the log in its `log` column, every retained artifact is re-hashed and re-counted, and every log that names an artifact hash must name the hash on disk. Before it touches the table it runs the builder's own rules against synthetic logs — a failed build with a passing comparator, a body that prints the marker and then fails on axioms, a header that carries only the challenge's hash — so the acceptance rule is tested, not just exercised. CI runs the same command on every pull request, so the table cannot drift from its evidence without the build going red.
 
 Reproduce a verdict rather than the table, when the toolchain is at hand:
 

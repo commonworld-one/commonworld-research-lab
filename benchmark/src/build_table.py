@@ -38,10 +38,11 @@ MARKER = "Your solution is okay!"
 AXIOM_RE = re.compile(r"Illegal axiom detected: '([^']+)'")
 HARNESS_SECONDS_RE = re.compile(r"SECONDS=(\d+)")
 HARNESS_STATUS_RE = re.compile(r"(?:COMPARATOR_RC|NEG_RC)=(\d+)")
+HARNESS_BUILD_RE = re.compile(r"BUILD_RC=(\d+)")
 HARNESS_REAL_RE = re.compile(r"^real ([\d.]+)$", re.MULTILINE)
 TRANSCRIPTION_RE = re.compile(r"^([\d.]+) real\s+exit (\d+)", re.MULTILINE)
 LOG_DATE_RE = re.compile(r"(\d{4}-\d{2}-\d{2})")
-LOG_MAIN_RE = re.compile(r"^# main:\s+(\S+)\s+sha256 ([0-9a-f]{64})", re.MULTILINE)
+LOG_SHA_RE = re.compile(r"sha256 ([0-9a-f]{64})", re.MULTILINE)
 
 COLUMNS = [
     "id",
@@ -64,6 +65,28 @@ class Drift(Exception):
 
 def text_of(path: Path) -> str:
     return path.read_text(encoding="utf-8")
+
+
+def header_sha(text: str) -> str | None:
+    """The artifact hash a log records, in either the '# main:' or the multiline '# artifact:' form.
+
+    The challenge's own hash also sits in these headers, so only the artifact block is searched: the
+    line that names the submitted body, plus whatever continuation lines follow it.
+    """
+    lines = text.splitlines()
+    for index, line in enumerate(lines):
+        opening = re.match(r"^#\s*(main|artifact):(.*)$", line)
+        if opening is None:
+            continue
+        block = [opening.group(2)]
+        cursor = index + 1
+        while cursor < len(lines) and re.match(r"^#\s{6,}\S", lines[cursor]):
+            block.append(lines[cursor])
+            cursor += 1
+        match = LOG_SHA_RE.search("\n".join(block))
+        if match:
+            return match.group(1)
+    return None
 
 
 def parse_colony_platform(text: str) -> dict:
@@ -95,6 +118,15 @@ def parse_colony_platform(text: str) -> dict:
     }
 
 
+def verdict_of(marker: bool, status: int, build_status: int | None) -> str:
+    """The door's rule: the closing marker is necessary and not sufficient; every status must be zero."""
+    if marker and status == 0 and build_status in (None, 0):
+        return "accepted"
+    if marker:
+        return "refused"
+    return "rejected"
+
+
 def parse_harness(text: str) -> dict:
     """Output of a judge.sh-family harness: SECONDS and a status line, plus the marker if accepted."""
     seconds = HARNESS_REAL_RE.search(text)
@@ -105,25 +137,19 @@ def parse_harness(text: str) -> dict:
     if seconds is None and counted is None:
         raise Drift("harness log has no wall clock")
     rc = int(status.group(1))
+    build = HARNESS_BUILD_RE.search(text)
+    build_rc = int(build.group(1)) if build else None
     marker = MARKER in text
-    if rc == 0 and not marker:
-        raise Drift("harness log exits 0 without the door's closing marker")
-    if rc == 0:
-        outcome = "accepted"
-    elif marker:
-        outcome = "refused"
-    else:
-        outcome = "rejected"
+    outcome = verdict_of(marker, rc, build_rc)
     axiom = AXIOM_RE.search(text)
-    main = LOG_MAIN_RE.search(text)
     header_date = LOG_DATE_RE.search(text.splitlines()[0]) if text.splitlines() else None
     return {
         "outcome": outcome,
         "seconds": float(seconds.group(1)) if seconds else float(counted.group(1)),
         "date": header_date.group(1) if header_date else None,
         "axiom": axiom.group(1) if axiom else None,
-        "sha": main.group(2) if main else None,
-        "detail": {"status": rc, "marker": marker},
+        "sha": header_sha(text),
+        "detail": {"status": rc, "build_status": build_rc, "marker": marker},
     }
 
 
@@ -134,15 +160,19 @@ def parse_transcription(text: str) -> dict:
         raise Drift("transcription has no '<seconds> real   exit <status>' line")
     rc = int(match.group(2))
     marker = MARKER in text
-    if not marker or rc != 0:
+    outcome = verdict_of(marker, rc, None)
+    if outcome != "accepted":
         raise Drift("transcription does not record an acceptance")
     header_date = LOG_DATE_RE.search(text.splitlines()[0])
+    sha = header_sha(text)
+    if sha is None:
+        raise Drift("transcription records no artifact sha256, so it cannot be tied to the bytes it judged")
     return {
-        "outcome": "accepted",
+        "outcome": outcome,
         "seconds": float(match.group(1)),
         "date": header_date.group(1) if header_date else None,
         "axiom": None,
-        "sha": None,
+        "sha": sha,
         "detail": {"status": rc, "marker": marker},
     }
 
@@ -381,10 +411,110 @@ def render(doors: dict, rows: list[dict]) -> tuple[str, str]:
     return csv_text, "\n".join(body)
 
 
+SELF_TESTS = [
+    (
+        "an accepted run needs the marker and two zero statuses",
+        "harness",
+        "# judge.sh run 2026-12-14T00:00:00Z\nYour solution is okay!\nSECONDS=10 BUILD_RC=0 COMPARATOR_RC=0\n",
+        "accepted",
+    ),
+    (
+        "a failed build is refused even when the comparator passes",
+        "harness",
+        "# judge.sh run 2026-12-14T00:00:00Z\nYour solution is okay!\nSECONDS=10 BUILD_RC=1 COMPARATOR_RC=0\n",
+        "refused",
+    ),
+    (
+        "a printed marker with a failing comparator is refused",
+        "harness",
+        "# judge.sh run 2026-12-14T00:00:00Z\ninfo: Your solution is okay!\nerror: Illegal axiom detected: 'sorryAx'\n"
+        "SECONDS=10 BUILD_RC=0 COMPARATOR_RC=1\n",
+        "refused",
+    ),
+    (
+        "a body closed over sorryAx is rejected",
+        "harness",
+        "# judge.sh run 2026-12-14T00:00:00Z\nerror: Illegal axiom detected: 'sorryAx'\nSECONDS=10 COMPARATOR_RC=1\n",
+        "rejected",
+    ),
+    (
+        "the artifact hash is read from an artifact block, not from the challenge beside it",
+        "harness",
+        "# judge.sh run 2026-12-14T00:00:00Z\n"
+        "# challenge: ../C.lean  sha256 " + "a" * 64 + "\n"
+        "# artifact:  research/x.lean\n#            sha256 " + "b" * 64 + "\n"
+        "Your solution is okay!\nSECONDS=10 BUILD_RC=0 COMPARATOR_RC=0\n",
+        "accepted",
+        "b" * 64,
+    ),
+    (
+        "the artifact hash is read from a main line",
+        "harness",
+        "# judge.sh run 2026-12-14T00:00:00Z\n"
+        "# challenge: ../C.lean  sha256 " + "a" * 64 + "\n"
+        "# main:      ../Main.lean  sha256 " + "c" * 64 + "\n"
+        "Your solution is okay!\nSECONDS=10 BUILD_RC=0 COMPARATOR_RC=0\n",
+        "accepted",
+        "c" * 64,
+    ),
+    (
+        "a transcription without an artifact hash is refused at build time",
+        "transcription",
+        "# below_56, case m = 52 — first local verdict, 2026-12-14\nYour solution is okay!\n28.33 real   exit 0\n",
+        None,
+    ),
+    (
+        "a transcription with an artifact hash is accepted",
+        "transcription",
+        "# below_56, case m = 52 — first local verdict, 2026-12-14\n"
+        "# artifact:  research/x.lean\n#            sha256 " + "d" * 64 + "\n"
+        "Your solution is okay!\n28.33 real   exit 0\n",
+        "accepted",
+        "d" * 64,
+    ),
+]
+
+
+def self_test() -> int:
+    """The verdict rule and the hash extraction, against logs shaped like the ones in evidence/."""
+    failures = 0
+    for case in SELF_TESTS:
+        name, kind, payload, expected_outcome = case[:4]
+        expected_sha = case[4] if len(case) > 4 else ...
+        parser = {"harness": parse_harness, "transcription": parse_transcription}[kind]
+        try:
+            parsed = parser(payload)
+        except Drift as error:
+            if expected_outcome is None:
+                print(f"ok   {name}")
+            else:
+                failures += 1
+                print(f"FAIL {name}: unexpected refusal ({error})", file=sys.stderr)
+            continue
+        if expected_outcome is None:
+            failures += 1
+            print(f"FAIL {name}: parsed {parsed['outcome']}, expected a refusal", file=sys.stderr)
+            continue
+        if parsed["outcome"] != expected_outcome:
+            failures += 1
+            print(f"FAIL {name}: {parsed['outcome']} != {expected_outcome}", file=sys.stderr)
+            continue
+        if expected_sha is not ... and parsed["sha"] != expected_sha:
+            failures += 1
+            print(f"FAIL {name}: sha {parsed['sha']} != {expected_sha}", file=sys.stderr)
+            continue
+        print(f"ok   {name}")
+    return 1 if failures else 0
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--write", action="store_true", help="rewrite results.csv and table.md")
+    parser.add_argument("--self-test", action="store_true", help="check the verdict rule against synthetic logs")
     args = parser.parse_args()
+
+    if args.self_test:
+        return self_test()
 
     try:
         doors, rows, notes = load_runs()

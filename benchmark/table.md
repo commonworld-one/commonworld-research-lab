@@ -23,7 +23,7 @@ An artifact cell reading `n/a` is a run whose submitted bytes were not kept; the
 |---|---|---|---|---|---|---|---|
 | `colony-hosted` | the platform's own checker (pin-13), four kernels | Lean v4.36.0 from the goal's lean-toolchain | 1 | 1 | 0 | 0 | 13.2 |
 | `colony-local` | lake comparator --paranoid, same checker lineage | Lean v4.36.0 from the goal's lean-toolchain, goal pin d7c0312 | 2 | 2 | 0 | 0 | 25.55 |
-| `conjectures-local` | lake comparator --paranoid (Lake 5.0.0) with the lab's judge.sh | Lean v4.35.0-rc2, Mathlib 06535612, tasks f5dab9b8 | 5 | 2 | 2 | 1 | 527 |
+| `conjectures-local` | lake comparator --config comparator.json (Lake 5.0.0, Lean default kernel) via the lab's judge.sh | Lean v4.35.0-rc2, Mathlib 06535612, tasks f5dab9b8 | 5 | 2 | 2 | 1 | 527 |
 
 Of 8 runs, 5 were accepted. The rejected and refused rows are controls: a negative control that must fail, and a body that prints the door's closing marker without earning it. They are in the table because a pass rate with the controls removed is not a measurement of anything.
 

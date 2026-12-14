@@ -17,7 +17,7 @@
     },
     "conjectures-local": {
       "label": "conjectures.io judge, local",
-      "checker": "lake comparator --paranoid (Lake 5.0.0) with the lab's judge.sh",
+      "checker": "lake comparator --config comparator.json (Lake 5.0.0, Lean default kernel) via the lab's judge.sh",
       "toolchain": "Lean v4.35.0-rc2, Mathlib 06535612, tasks f5dab9b8",
       "runs_on": "the lab's Mac (M1, 8 cores, 16 GB), LEAN_NUM_THREADS=2",
       "sandbox": "disabled (--inadvisably-no-sandbox), verdict checks unchanged"
