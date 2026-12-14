@@ -42,6 +42,41 @@ theorem shadow_lease_closed_by_audit :
     (run Policy.asRun (St.init 5) (traceShadow ++ [{ kind := .audit, aid := 0 }])).map
       (fun σ' => (isHeld σ', σ'.known)) = some (true, true) := rfl
 
+/-- The window between the pack read and the bookkeeping write.  A poller killed
+    in it leaves the same shadow as one killed before the read: the lease is in
+    hand, the book has nothing. -/
+def traceKilledAfterRead : List Ev :=
+  [ { kind := .door, aid := 0, key := 5 }
+  , { kind := .inspect, aid := 0, race := some 4 }
+  , { kind := .kill, aid := 0 } ]
+
+theorem killed_between_read_and_write_under_asRun :
+    (run Policy.asRun (St.init 5) traceKilledAfterRead).map
+      (fun σ' => (isHeld σ', σ'.known)) = some (true, false) := rfl
+
+/-- The ordinary bookkeeping step closes that window under the policy that was
+    actually running: no policy switch needed, just the write the shift already
+    performs after a successful pack read. -/
+theorem record_closes_the_read_window :
+    (run Policy.asRun (St.init 5) (traceKilledAfterRead ++ [{ kind := .record, aid := 0 }])).map
+      (fun σ' => (isHeld σ', σ'.known)) = some (true, true) := rfl
+
+/-- The operating trace, with the bookkeeping write where the shift actually
+    performs it: after the pack read and before the hand-in.  This is the trace
+    shape the replay uses, and under it the book knows the lease for every held
+    state after the write — so I3 counts the shadow leases, not every holding. -/
+def traceNormal : List Ev :=
+  [ { kind := .door, aid := 0, key := 5 }
+  , { kind := .inspect, aid := 0, race := some 4 }
+  , { kind := .record, aid := 0 }
+  , { kind := .tick, aid := 0 }
+  , { kind := .submit, aid := 0 }
+  , { kind := .verdict, aid := 0 } ]
+
+theorem normal_trace_is_booked_under_asRun :
+    (run Policy.asRun (St.init 5) traceNormal).map
+      (fun σ' => (σ'.phase, σ'.known, σ'.keys)) = some (.closed, true, [5]) := rfl
+
 /-! ### I2 — the same claim, counted once, refused twice
 
 Two shifts hold two different tasks that name the *same claim*.  Both submit.
@@ -99,6 +134,40 @@ def traceBlindSubmit : List Ev :=
 theorem blind_submit_aborts_under_repaired :
     (run Policy.repaired (St.init 3) traceBlindSubmit).map
       (fun σ' => (σ'.localAborts, σ'.phase)) = some ([.raceOverPolicy], .dropped) := rfl
+
+/-! ### I4 — the two sides of the ceiling
+
+The measured rule is `r ≤ 7`: r3–r7 are the control hand-ins and r8+ is the
+leak.  The boundary is therefore inclusive at 7 and exclusive at 8, and both
+sides are checked here rather than argued in prose. -/
+
+def traceRaceSeven : List Ev :=
+  [ { kind := .door, aid := 0, key := 3 }
+  , { kind := .inspect, aid := 0, race := some 7 }
+  , { kind := .submit, aid := 0 } ]
+
+/-- r = 7 is *inside* the policy: the hand-in goes through. -/
+theorem race_seven_is_handed_in_under_repaired :
+    (run Policy.repaired (St.init 3) traceRaceSeven).map
+      (fun σ' => (σ'.phase, σ'.submittedRace, σ'.localAborts)) =
+      some (.submitted, some 7, []) := rfl
+
+/-- …and the same trace under the policy that was actually running also goes
+    through, so the difference at r = 7 is the policy, not the model. -/
+theorem race_seven_is_handed_in_under_asRun :
+    (run Policy.asRun (St.init 3) traceRaceSeven).map (fun σ' => σ'.submittedRace) =
+      some (some 7) := rfl
+
+def traceRaceEight : List Ev :=
+  [ { kind := .door, aid := 0, key := 3 }
+  , { kind := .inspect, aid := 0, race := some 8 }
+  , { kind := .submit, aid := 0 } ]
+
+/-- r = 8 is the first task outside it: aborted locally, nothing counted. -/
+theorem race_eight_is_dropped_under_repaired :
+    (run Policy.repaired (St.init 3) traceRaceEight).map
+      (fun σ' => (σ'.phase, σ'.localAborts, σ'.hubRefusals)) =
+      some (.dropped, [.raceOverPolicy], []) := rfl
 
 /-! ### I1 — the loss that is not accuracy
 

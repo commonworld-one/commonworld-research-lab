@@ -28,15 +28,23 @@ def Rd.demoMain : IO Unit := do
   showTrace "as run" 5 Policy.asRun traceShadow
   showTrace "repaired (recordAtDoor)" 5 Policy.repaired traceShadow
   showTrace "as run + audit" 5 Policy.asRun (traceShadow ++ [{ kind := .audit, aid := 0 }])
+  showTrace "as run, killed between read and write" 5 Policy.asRun traceKilledAfterRead
+  showTrace "as run, killed between read and write, then record" 5 Policy.asRun
+    (traceKilledAfterRead ++ [{ kind := .record, aid := 0 }])
+  showTrace "as run, normal trace (read, record, hand in)" 5 Policy.asRun traceNormal
   IO.println ""
   IO.println "== I2 same claim, two hand-ins =="
   showTrace "as run" 7 Policy.asRun traceDupKey
   showTrace "repaired (checkKey)" 7 Policy.repaired traceDupKey
   IO.println ""
-  IO.println "== I4 race 9 handed in =="
+  IO.println "== I4 race above the ceiling handed in =="
   showTrace "as run" 3 Policy.asRun traceRaceLeak
   showTrace "repaired (checkRace)" 3 Policy.repaired traceRaceLeak
   showTrace "repaired, no inspect at all" 3 Policy.repaired traceBlindSubmit
+  IO.println ""
+  IO.println "== I4 the two sides of the ceiling =="
+  showTrace "repaired, race 7 (inside)" 3 Policy.repaired traceRaceSeven
+  showTrace "repaired, race 8 (outside)" 3 Policy.repaired traceRaceEight
   IO.println ""
   IO.println "== I1 expired lease =="
   showTrace "as run, 11 ticks then submit" 11 Policy.asRun traceExpired

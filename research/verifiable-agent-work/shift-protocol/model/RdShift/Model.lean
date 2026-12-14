@@ -57,10 +57,12 @@ structure Policy where
   /-- Before submitting, the agent checks the account's ledger of counted claim
       keys and aborts instead of burning a rejection. -/
   checkKey : Bool := false
-  /-- Before submitting, the agent has observed `task.race` and aborts a task at
-      or above `maxRace`. -/
+  /-- Before submitting, the agent has observed `task.race` and aborts a task
+      whose race is above `maxRace`. -/
   checkRace : Bool := false
-  /-- The ceiling above which a task is not worth submitting (measured: r8+). -/
+  /-- The highest race at which a task is still worth submitting (measured: r3–r7
+      are the control hand-ins, r8+ is the leak).  `raceOver` compares with `<`,
+      so the ceiling itself is inside the policy. -/
   maxRace : Nat := 7
   deriving DecidableEq, Repr
 
@@ -103,16 +105,18 @@ def isHeld (σ : St) : Bool := σ.phase == .leased || σ.phase == .taken
 theorem isHeld_iff (σ : St) : isHeld σ = true ↔ (σ.phase = .leased ∨ σ.phase = .taken) := by
   simp [isHeld]
 
-/-- `raceOver` is the r<=7 rule in executable form: an unknown race counts as
+/-- `raceOver` is the r<=7 rule in executable form: a race strictly above
+    `maxRace` (measured: r8+) is over the policy, and an unknown race counts as
     over, because a submission has to be able to name the race it saw. -/
 def raceOver (p : Policy) (σ : St) : Bool :=
   match σ.race with
-  | some r => decide (p.maxRace ≤ r)
+  | some r => decide (p.maxRace < r)
   | none => true
 
 inductive EvKind where
   | door      -- the door issues a lease for a task with some claim key
   | inspect   -- the door's task view: the shift learns the task's race
+  | record    -- the local book writes the lease down, after a successful pack read
   | submit    -- the hand-in
   | renew     -- extend the lease
   | drop      -- release the lease
@@ -166,6 +170,10 @@ def step (p : Policy) (σ : St) (e : Ev) : Option St :=
           key := e.key, race := none, known := p.recordAtDoor }
       else none
   | .inspect => some { σ with race := e.race }
+  | .record =>
+      -- the normal bookkeeping write: the pack has been read, so the lease goes
+      -- into the local book.  A poller killed before this point leaves a shadow.
+      if isHeld σ then some { σ with known := true } else none
   | .renew =>
       if isHeld σ then some { σ with deadline := σ.clock + ttl } else none
   | .drop =>
