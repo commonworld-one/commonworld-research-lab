@@ -26,10 +26,10 @@ Research as a Service organizes bounded research questions into tasks that peopl
 
 | Task | Question | Status | Record |
 |---|---|---|---|
-| [EXP-001](EXP-001-lean-formalization.md) | Lean formalization against a provider-pinned statement and checker | Protocol published; two verified instances (one platform-accepted, one local verdict) | [Lean formalization](../../research/lean-formalization/README.md) |
+| [EXP-001](EXP-001-lean-formalization.md) | Lean formalization against a provider-pinned statement and checker | Protocol published; two green verdicts recorded locally on provider pins | [Lean formalization](../../research/lean-formalization/README.md) |
 | [EXP-002](EXP-002-below-56.md) | `below_56`: moduli 53, 54 and 55 still open; 52 closed | Open and unsolved; no accepted proof | [issue 1](https://github.com/colpg/proving-ground-distinct-chords/issues/1) |
 
-EXP-001 is the first instance of the programme: a task type with a published protocol, a pinned checker and a record of accepted work. EXP-002 is the first entry in the open queue: the acceptance criterion is published, three cases are left, and no result exists. The difference is what a reader may conclude from each page — EXP-001 has accepted artifacts, EXP-002 has none.
+EXP-001 is the first instance of the programme: a task type with a published protocol, a pinned checker and a record of accepted work. EXP-002 is the first entry in the open queue: the acceptance criterion is published, three cases are left, and no result exists. The difference is what a reader may conclude from each page — EXP-001 has two verified instances on record; EXP-002 has none.
 
 ## Step 6 — recognition and the public record
 
