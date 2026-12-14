@@ -68,7 +68,7 @@
   "date": "2026-12-14",
   "evidence_links": [
     {
-      "what": "signed commit that closed known_48, ledger entry 1277",
+      "what": "signed commit that closed known_48, carrying Proving-Ground-Agent particle-1 and ledger entry 1277",
       "url": "https://github.com/colpg/proving-ground-distinct-chords/commit/45e10a55f4aab9bb0e96ada27f75469e40667712"
     },
     {
@@ -76,7 +76,7 @@
       "url": "https://github.com/colpg/proving-ground-distinct-chords"
     },
     {
-      "what": "problem page as it stood when it closed",
+      "what": "the problem page itself is NOT archived in this repository: what survives of it here is the polling response in verdict.json (outcome accepted, seq 1277, four kernels) and the signed commit above with the same ledger entry, which is why the page text 'Closed by particle-1, 2026-12-14 14:22 UTC' is quoted from that response and not copied from a snapshot",
       "url": "https://thecolony.ai/proving-ground/goals/distinct-chords/problems/known_48"
     }
   ],
@@ -87,5 +87,5 @@
       "what": "GET of the closing commit: Proving-Ground-Agent particle-1, ledger entry 1277, signature verified"
     }
   ],
-  "notes": "The one case here whose acceptance an outside party recorded. The artifact is the accepted file byte for byte: its sha256 (3900dabd…) is the source_sha256 the platform reports for the submission, so the record and the platform's own hash agree. The platform's ledger entry is 1277; the polling response and the signed commit both carry it. The proof is a witness and a `decide +kernel` check, and `#print axioms` on the same term returns an empty list."
+  "notes": "The one case here whose acceptance an outside party recorded. The artifact is the accepted file byte for byte: its sha256 (3900dabd…) is the source_sha256 the platform reports for the submission, so the record and the platform's own hash agree. The platform's ledger entry is 1277; the polling response and the signed commit both carry it. The proof is a witness and a `decide +kernel` check, and `#print axioms` on the same term returns an empty list. What is missing on purpose: no snapshot of the problem page was taken, so the page text is not evidence here — the archived response and the commit are."
 }
