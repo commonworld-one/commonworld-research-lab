@@ -1,0 +1,27 @@
+# case.sh run 2026-12-14T23:26:56Z
+# note: for publication the operator home path and the per-user temp prefix in the trace lines below were rewritten to /home/runner and /tmp; no verdict line was touched
+# kind:      core
+# statement: es.statement.lean  sha256 8aec134896d1c7bc57c752bf2b766bd35a57086ee75dd032aa44ba9671b4aa5b
+# body:      subst.proof.lean  sha256 6a2842bcf727bae130424175874a2b13c5065c64af0840d122025d84fdf6ef22
+# theorem:   Bounty.target
+# lean:      Lean (version 4.35.0-rc2, arm64-apple-darwin24.6.0, commit 11acb17ec6b07a8f9e9173e6845197929540936b, Release)
+
+info: judged: no previous manifest, creating one from scratch
+info: toolchain not updated; already up-to-date
+⚠ [2/5] Built Challenge (1.1s)
+warning: Challenge.lean:7:8: declaration uses `sorry`
+✔ [4/5] Built Solution (1.1s)
+Build completed successfully (5 jobs).
+WARNING: Sandbox disabled, this run is not trustworthy.
+Resolving dependencies
+Building Challenge
+⚠ [2/3] Replayed Challenge
+warning: Challenge.lean:7:8: declaration uses `sorry`
+Build completed successfully (3 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, Bounty.target, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Challenge
+Building Solution
+Build completed successfully (3 jobs).
+error: Challenge and solution theorem statement do not match: 'Bounty.target'
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, Bounty.target, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Solution
+
+SECONDS=5 BUILD_RC=0 COMPARATOR_RC=1

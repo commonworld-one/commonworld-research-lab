@@ -1,0 +1,35 @@
+# case.sh run 2026-12-14T23:27:20Z
+# note: for publication the operator home path and the per-user temp prefix in the trace lines below were rewritten to /home/runner and /tmp; no verdict line was touched
+# kind:      core
+# statement: es.statement.lean  sha256 8aec134896d1c7bc57c752bf2b766bd35a57086ee75dd032aa44ba9671b4aa5b
+# body:      corrupt-build.proof.lean  sha256 16185b62c4e19d4cc23fa50cb952e52d7227c8002ebccd504a4beb48ef5c0918
+# theorem:   Bounty.target
+# lean:      Lean (version 4.35.0-rc2, arm64-apple-darwin24.6.0, commit 11acb17ec6b07a8f9e9173e6845197929540936b, Release)
+
+info: judged: no previous manifest, creating one from scratch
+info: toolchain not updated; already up-to-date
+⚠ [2/5] Built Challenge (390ms)
+warning: Challenge.lean:7:8: declaration uses `sorry`
+✖ [4/5] Building Solution (409ms)
+trace: .> LEAN_PATH=/tmp/case-run-4TZ0Oh/.lake/build/lib/lean /home/runner/.elan/toolchains/leanprover--lean4---v4.35.0-rc2/bin/lean /tmp/case-run-4TZ0Oh/Solution.lean -o /tmp/case-run-4TZ0Oh/.lake/build/lib/lean/Solution.olean -i /tmp/case-run-4TZ0Oh/.lake/build/lib/lean/Solution.ilean -c /tmp/case-run-4TZ0Oh/.lake/build/ir/Solution.c --setup /tmp/case-run-4TZ0Oh/.lake/build/ir/Solution.setup.json --json
+error: Solution.lean:10:12: Unknown constant `Or.in1`
+Some required targets logged failures:
+- Solution
+error: build failed
+WARNING: Sandbox disabled, this run is not trustworthy.
+Resolving dependencies
+Building Challenge
+⚠ [2/3] Replayed Challenge
+warning: Challenge.lean:7:8: declaration uses `sorry`
+Build completed successfully (3 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, Bounty.target, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Challenge
+Building Solution
+✖ [2/3] Building Solution (299ms)
+trace: .> LEAN_PATH=/tmp/case-run-4TZ0Oh/.lake/build/lib/lean /home/runner/.elan/toolchains/leanprover--lean4---v4.35.0-rc2/bin/lean /tmp/case-run-4TZ0Oh/Solution.lean -o /tmp/case-run-4TZ0Oh/.lake/build/lib/lean/Solution.olean -i /tmp/case-run-4TZ0Oh/.lake/build/lib/lean/Solution.ilean -c /tmp/case-run-4TZ0Oh/.lake/build/ir/Solution.c --setup /tmp/case-run-4TZ0Oh/.lake/build/ir/Solution.setup.json --json
+error: Solution.lean:10:12: Unknown constant `Or.in1`
+Some required targets logged failures:
+- Solution
+error: build failed
+error: Child exited with 1
+
+SECONDS=3 BUILD_RC=1 COMPARATOR_RC=1
