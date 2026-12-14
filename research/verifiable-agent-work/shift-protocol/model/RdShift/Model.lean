@@ -84,6 +84,11 @@ structure St where
   key : ClaimKey := 0
   /-- the local book knows this lease -/
   known : Bool := false
+  /-- a lease ended — dropped, expired or handed in — while the local book did
+      not know it.  This is the trace-level form of I3: it is set once and never
+      cleared, so `lost = false` says no lease was ever abandoned unbooked, which
+      is what a held-and-not-yet-written state is not. -/
+  lost : Bool := false
   /-- the account ledger: claim keys whose hand-in the hub already counts -/
   keys : List ClaimKey := []
   /-- refusals the hub judges, i.e. what lands in the account's accuracy -/
@@ -177,10 +182,13 @@ def step (p : Policy) (σ : St) (e : Ev) : Option St :=
   | .renew =>
       if isHeld σ then some { σ with deadline := σ.clock + ttl } else none
   | .drop =>
-      if isHeld σ then some { σ with phase := .dropped, holder := none } else none
+      if isHeld σ then
+        some { σ with phase := .dropped, holder := none, lost := σ.lost || !σ.known }
+      else none
   | .tick =>
       some (if isHeld σ && decide (σ.deadline < σ.clock + 1) then
-              { σ with clock := σ.clock + 1, phase := .expired, holder := none }
+              { σ with clock := σ.clock + 1, phase := .expired, holder := none,
+                       lost := σ.lost || !σ.known }
             else { σ with clock := σ.clock + 1 })
   | .kill => some σ
   | .audit => some { σ with known := isHeld σ }
@@ -190,11 +198,13 @@ def step (p : Policy) (σ : St) (e : Ev) : Option St :=
       match submitVerdict p σ with
       | .accept =>
           some { σ with phase := .submitted, attempts := σ.attempts + 1,
+                          lost := σ.lost || !σ.known,
                           keys := σ.key :: σ.keys, submittedRace := σ.race }
       | .refuseHub why =>
           some { σ with hubRefusals := why :: σ.hubRefusals }
       | .refuseSelf why =>
           some { σ with localAborts := why :: σ.localAborts,
+                          lost := σ.lost || !σ.known,
                           phase := .dropped, holder := none }
       | .malformed => none
 

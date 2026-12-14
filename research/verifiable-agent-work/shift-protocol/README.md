@@ -14,7 +14,7 @@ This note is a report on a system that was failing, by the people operating it. 
 
 ## What is modelled
 
-The model is one lease over one task at a time, plus the two books that decide what a mistake costs. It is [`model/RdShift/Model.lean`](model/RdShift/Model.lean), 209 lines, pure, no input/output: `step` is a total function from a state and an event to the next state, and `none` when the event could not have happened at all.
+The model is one lease over one task at a time, plus the two books that decide what a mistake costs. It is [`model/RdShift/Model.lean`](model/RdShift/Model.lean), 219 lines, pure, no input/output: `step` is a total function from a state and an event to the next state, and `none` when the event could not have happened at all.
 
 **Lease phases** (`phase`): `none → leased → taken → submitted → closed`, with two ways out — `dropped` (released back to the door) and `expired` (the lease ran out). The lease carries a deadline of ten minutes; `tick` is one minute.
 
@@ -45,7 +45,7 @@ if no lease is in hand:
 | **I1** | No hand-in without a live lease | `hand_in_needs_live_lease` | **Proved** — structural, the hub's gate |
 | **I2a** | One claim is counted for the account at most once | `keys_nodup_step` | **Proved** — structural, the hub's gate |
 | **I2b** | A duplicate claim is not paid for with a rejection | `checkKey_prevents_notIndependent` | **Refuted** under `asRun`; **proved** with `checkKey` |
-| **I3** | A lease that is held and read is in the local book | `shadowFree_step`, `shadowFree_record`, `shadowFree_audit` | **Refuted** for a poller killed before its write; **proved** with `recordAtDoor`; closed for any policy by the ordinary `record` |
+| **I3** | No lease is abandoned unbooked (instantaneous form: a held lease is in the book) | `noLost_step`, `shadowFree_step`, `shadowFree_record`, `shadowFree_audit` | **Refuted** for a poller killed inside the write window; **proved** as a trace property with `recordAtDoor`, and on the operating trace by the ordinary `record` |
 | **I4** | A task above the race ceiling (r ≥ 8) never reaches a hand-in | `raceSafe_step` | **Refuted** under `asRun`; **proved** with `checkRace` |
 
 Each theorem is stated as "the invariant survives one step", which makes it true on every reachable prefix by induction from the initial state, where all five are vacuously true.
@@ -105,7 +105,26 @@ as run, killed between read and write   → phase=leased   known=false
 as run, normal trace                    → phase=closed   known=true     -- read, record, hand in
 ```
 
-Two things follow, and the second one is the correction. Recording at the door (`recordAtDoor`) is sufficient, and so is reconciling with the hub (`audit`) — the line the operating playbook already asked for and the shift scripts did not do. But the ordinary `record` is sufficient as well (`shadowFree_record`), which means the *normal* trace is not a violation of I3: it is only unbooked while the pack is being read and written. I3, read as "every held state is booked", is false for a pipeline that writes after the read; read as "no lease is left unbooked", it holds on every trace that writes.
+Recording at the door (`recordAtDoor`) is sufficient, and so is reconciling with the hub (`audit`) — the line the operating playbook already asked for and the shift scripts did not do. But the ordinary `record` is sufficient as well (`shadowFree_record`), which means the *normal* trace is not a violation of I3: it is only unbooked while the pack is being read and written.
+
+**Two forms, and only one of them is a state invariant.** "Every held state is booked" is the instantaneous form (`shadowFree`), and a pipeline that writes after the read is false on it for exactly two prefixes per lease — after `door` and after `inspect` (`normal_trace_unbooked_window`). That prefix is the write window, and calling it a violation is what made the first replay report every holding. The form a shift is judged on is the trace-level one: **no lease is abandoned unbooked**. The state carries it as a history variable, `lost`, set when a holding ends — dropped, expired or handed in — while the book did not know the lease, and never cleared:
+
+```lean
+def noLost (σ : St) : Prop := σ.lost = false
+
+theorem noLost_step (p : Policy) {σ : St} (hk : shadowFree σ) (hl : noLost σ)
+    (e : Ev) {σ' : St} (hs : step p σ e = some σ') : noLost σ'
+```
+
+`noLost_step` needs the instantaneous form at the step it runs from, which is the honest statement: a lease is lost exactly when it ends inside the window. Both sides are kernel-checked on the same traces:
+
+| trace | `as run` | with the write |
+|---|---|---|
+| normal trace — `door → inspect → record → tick → submit → verdict` | `known=true lost=false phase=closed` | — |
+| shadow lease dropped — `door → kill → drop` | `known=false lost=true phase=dropped` | `recordAtDoor`: `known=true lost=false` |
+| killed after read, dropped — `door → inspect → kill → drop` | `known=false lost=true phase=dropped` | one `record` before the drop: `known=true lost=false` |
+
+(`normal_trace_abandons_no_lease`, `abandoned_shadow_lease_is_lost`, `abandoned_shadow_lease_clean_under_recordAtDoor`, `read_window_abandoned_is_lost`, `read_window_abandoned_clean_after_record`.)
 
 ### (b) I2 — one claim, two hand-ins from two shifts
 
@@ -227,7 +246,9 @@ An external review of the merged version found two defects. Both were in the mod
 
 **2. A normal bookkeeping step was missing.** The model could only make the local book aware of a lease through the corrective `audit` (or by writing at the door), so the ordinary trace `door → inspect → tick → submit → verdict` stayed unbooked for the whole holding time — although the shifts do write the lease down, right after the pack is read. The model now has that event: `record`, with `shadowFree_record` proving it keeps I3 for any policy. Effect on the published numbers: the I3 figure of "238 states with a lease held and not booked" was counting every held state, including the ordinary window between the door and the shift's own write. Recomputed on the same 103 reconstructed traces: **0 leases were never booked**, and the 206 remaining state-observations are that write window (2 per task), which the `recordAtDoor` policy removes. So I3 is a real property of the protocol — a poller killed before its write does leave a shadow — but the day's journals contain no instance of it, and the earlier count was an artefact of the model.
 
-Both fixes are in the same commit as this note; the model, the demo output and the numbers above were regenerated together. The replay script and the journals remain unpublished, so the recomputed numbers are reported measurements, as before.
+**3. The claim needed a theorem, not a sentence.** Reviewing the correction, an external reviewer noted that "no lease is left unbooked" was asserted in prose while the formal statement, `shadowFree`, is still false on the prefixes of the normal trace. That is right, and the model now carries both forms: the instantaneous one (`shadowFree`, false inside the write window, proved for the `recordAtDoor` and `record` steps) and the trace-level one (`noLost`, "no lease is abandoned unbooked", with `noLost_step` and the five trace theorems above). The published I3 number is the trace-level one, and the page says which form it is counting.
+
+All three fixes are in the same commit as this note; the model, the demo output and the numbers above were regenerated together. The replay script and the journals remain unpublished, so the recomputed numbers are reported measurements, as before.
 
 ## What the model does not cover
 
@@ -262,12 +283,12 @@ lake env lean RdShift/Demo.lean     # prints the counterexample traces and their
 
 | File | Lines / bytes | sha256 (first 16) |
 |---|---|---|
-| [`RdShift/Model.lean`](model/RdShift/Model.lean) | 209 / 8 676 | `b32be8d17168c11c` |
-| [`RdShift/Invariants.lean`](model/RdShift/Invariants.lean) | 341 / 13 267 | `75a08a1a48932e7c` |
-| [`RdShift/Counterexamples.lean`](model/RdShift/Counterexamples.lean) | 197 / 8 708 | `98a3ba22da065162` |
-| [`RdShift/Demo.lean`](model/RdShift/Demo.lean) | 52 / 2 177 | `4f5d0e18879996da` |
+| [`RdShift/Model.lean`](model/RdShift/Model.lean) | 219 / 9 212 | `1aff15ba612283b6` |
+| [`RdShift/Invariants.lean`](model/RdShift/Invariants.lean) | 428 / 16 413 | `2e37009e83c51a82` |
+| [`RdShift/Counterexamples.lean`](model/RdShift/Counterexamples.lean) | 239 / 10 787 | `ab2e4b8abcd63e9f` |
+| [`RdShift/Demo.lean`](model/RdShift/Demo.lean) | 67 / 3 055 | `3ef43cae6579cfc6` |
 
-Checked on the published copy: `rg 'sorry|admit|native_decide|axiom'` over `RdShift/` returns nothing, and `#print axioms` for the seven invariant theorems and all sixteen `rfl` trace theorems returns `[propext, Classical.choice, Quot.sound]` (`raceOver_false` alone, which needs only `propext`).
+Checked on the published copy: `rg 'sorry|admit|native_decide|axiom'` over `RdShift/` returns nothing, and `#print axioms` for the eight invariant theorems, `noLost_step`'s helper `held_of_refuseSelf` and all twenty-two `rfl` trace theorems returns `[propext, Classical.choice, Quot.sound]` (`raceOver_false` alone, which needs only `propext`).
 
 The files here are the operating model with its comments rewritten for publication: identifiers that named internal tooling and shift labels were replaced by their abstract descriptions. Theorem statements, definitions and proofs are unchanged from the version that produced the replay, except for the 14 December correction recorded above, which was applied to the model, the replay and this page in the same pass.
 

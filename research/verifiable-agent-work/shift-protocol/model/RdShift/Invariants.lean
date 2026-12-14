@@ -263,6 +263,93 @@ theorem shadowFree_step (p : Policy) (hp : p.recordAtDoor = true) {σ : St}
         simp [isHeld] at hheld
     | malformed => simp only [hv] at hs; simp at hs
 
+/-! ### I3, trace level — no lease is ever abandoned unbooked
+
+`shadowFree` is the instantaneous form and it is false inside the write window of
+any policy that books the lease after the pack read: between the door and the
+`record`, the lease is held and the book has nothing.  What a shift is actually
+judged on is the trace-level form: a lease that ends — dropped, expired or handed
+in — was in the book.  `St.lost` is that history variable, set once when a
+holding ends unbooked and never cleared.
+
+So the two forms are one statement about the same window: `shadowFree` holds
+after every write and fails before it, `noLost` says the window is always closed
+before the lease ends, and a poller that dies inside the window is exactly what
+makes `noLost` false. -/
+
+def noLost (σ : St) : Prop := σ.lost = false
+
+theorem held_of_refuseSelf (p : Policy) (σ : St) (w : Refusal)
+    (h : submitVerdict p σ = .refuseSelf w) : isHeld σ = true := by
+  unfold submitVerdict at h
+  by_cases h1 : isHeld σ = true
+  · exact h1
+  · rw [if_neg h1] at h
+    split at h <;> simp at h
+
+theorem noLost_step (p : Policy) {σ : St} (hk : shadowFree σ) (hl : noLost σ)
+    (e : Ev) {σ' : St} (hs : step p σ e = some σ') : noLost σ' := by
+  have hl' : σ.lost = false := hl
+  obtain ⟨k, a, r, key⟩ := e
+  cases k <;> simp only [step] at hs
+  case door =>
+    split at hs
+    · simp only [Option.some.injEq] at hs; subst σ'
+      simpa [noLost] using hl
+    · simp at hs
+  case inspect =>
+    simp only [Option.some.injEq] at hs; subst σ'
+    simpa [noLost] using hl
+  case record =>
+    split at hs
+    · simp only [Option.some.injEq] at hs; subst σ'
+      simpa [noLost] using hl
+    · simp at hs
+  case renew =>
+    split at hs
+    · simp only [Option.some.injEq] at hs; subst σ'
+      simpa [noLost] using hl
+    · simp at hs
+  case drop =>
+    split at hs
+    · rename_i hheld
+      simp only [Option.some.injEq] at hs; subst σ'
+      simp [noLost, hl', hk hheld]
+    · simp at hs
+  case tick =>
+    split at hs
+    · rename_i hheld
+      simp only [Bool.and_eq_true] at hheld
+      simp only [Option.some.injEq] at hs; subst σ'
+      simp [noLost, hl', hk hheld.1]
+    · simp only [Option.some.injEq] at hs; subst σ'
+      simpa [noLost] using hl
+  case kill =>
+    simp only [Option.some.injEq] at hs; subst σ'
+    simpa [noLost] using hl
+  case audit =>
+    simp only [Option.some.injEq] at hs; subst σ'
+    simpa [noLost] using hl
+  case verdict =>
+    split at hs
+    · simp only [Option.some.injEq] at hs; subst σ'
+      simpa [noLost] using hl
+    · simp at hs
+  case submit =>
+    cases hv : submitVerdict p σ with
+    | accept =>
+        simp only [hv, Option.some.injEq] at hs; subst σ'
+        have hheld := (accept_facts p σ hv).1
+        simp [noLost, hl', hk hheld]
+    | refuseHub w =>
+        simp only [hv, Option.some.injEq] at hs; subst σ'
+        simpa [noLost] using hl
+    | refuseSelf w =>
+        simp only [hv, Option.some.injEq] at hs; subst σ'
+        have hheld := held_of_refuseSelf p σ w hv
+        simp [noLost, hl', hk hheld]
+    | malformed => simp only [hv] at hs; simp at hs
+
 /-! ### I4 — no hand-in with `race` above the ceiling
 
 `raceSafe` is about what was submitted, so it is stated over `submittedRace`,

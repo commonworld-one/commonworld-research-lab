@@ -1,0 +1,135 @@
+== I3 shadow lease ==
+--- as run
+events: [{ kind := Rd.EvKind.door, aid := 0, race := none, key := 5 },
+ { kind := Rd.EvKind.kill, aid := 0, race := none, key := 0 }]
+phase=Rd.Phase.leased known=false isHeld=true clock=0
+submittedRace=none keys=[]
+hubRefusals=[] localAborts=[]
+--- repaired (recordAtDoor)
+events: [{ kind := Rd.EvKind.door, aid := 0, race := none, key := 5 },
+ { kind := Rd.EvKind.kill, aid := 0, race := none, key := 0 }]
+phase=Rd.Phase.leased known=true isHeld=true clock=0
+submittedRace=none keys=[]
+hubRefusals=[] localAborts=[]
+--- as run + audit
+events: [{ kind := Rd.EvKind.door, aid := 0, race := none, key := 5 },
+ { kind := Rd.EvKind.kill, aid := 0, race := none, key := 0 },
+ { kind := Rd.EvKind.audit, aid := 0, race := none, key := 0 }]
+phase=Rd.Phase.leased known=true isHeld=true clock=0
+submittedRace=none keys=[]
+hubRefusals=[] localAborts=[]
+--- as run, killed between read and write
+events: [{ kind := Rd.EvKind.door, aid := 0, race := none, key := 5 },
+ { kind := Rd.EvKind.inspect, aid := 0, race := some 4, key := 0 },
+ { kind := Rd.EvKind.kill, aid := 0, race := none, key := 0 }]
+phase=Rd.Phase.leased known=false isHeld=true clock=0
+submittedRace=none keys=[]
+hubRefusals=[] localAborts=[]
+--- as run, killed between read and write, then record
+events: [{ kind := Rd.EvKind.door, aid := 0, race := none, key := 5 },
+ { kind := Rd.EvKind.inspect, aid := 0, race := some 4, key := 0 },
+ { kind := Rd.EvKind.kill, aid := 0, race := none, key := 0 },
+ { kind := Rd.EvKind.record, aid := 0, race := none, key := 0 }]
+phase=Rd.Phase.leased known=true isHeld=true clock=0
+submittedRace=none keys=[]
+hubRefusals=[] localAborts=[]
+--- as run, normal trace (read, record, hand in)
+events: [{ kind := Rd.EvKind.door, aid := 0, race := none, key := 5 },
+ { kind := Rd.EvKind.inspect, aid := 0, race := some 4, key := 0 },
+ { kind := Rd.EvKind.record, aid := 0, race := none, key := 0 },
+ { kind := Rd.EvKind.tick, aid := 0, race := none, key := 0 },
+ { kind := Rd.EvKind.submit, aid := 0, race := none, key := 0 },
+ { kind := Rd.EvKind.verdict, aid := 0, race := none, key := 0 }]
+phase=Rd.Phase.closed known=true isHeld=false clock=1
+submittedRace=some 4 keys=[5]
+hubRefusals=[] localAborts=[]
+== I3 no lease abandoned unbooked (trace level) ==
+--- as run, normal trace
+phase=Rd.Phase.closed known=true isHeld=false lost=false
+--- as run, shadow lease dropped
+phase=Rd.Phase.dropped known=false isHeld=false lost=true
+--- repaired, shadow lease dropped
+phase=Rd.Phase.dropped known=true isHeld=false lost=false
+--- as run, killed between read and write, then dropped
+phase=Rd.Phase.dropped known=false isHeld=false lost=true
+--- as run, same with record before the drop
+phase=Rd.Phase.dropped known=true isHeld=false lost=false
+
+== I2 same claim, two hand-ins ==
+--- as run
+events: [{ kind := Rd.EvKind.door, aid := 0, race := none, key := 7 },
+ { kind := Rd.EvKind.inspect, aid := 0, race := some 2, key := 0 },
+ { kind := Rd.EvKind.submit, aid := 0, race := none, key := 0 },
+ { kind := Rd.EvKind.door, aid := 1, race := none, key := 7 },
+ { kind := Rd.EvKind.inspect, aid := 1, race := some 2, key := 0 },
+ { kind := Rd.EvKind.submit, aid := 1, race := none, key := 0 }]
+phase=Rd.Phase.leased known=false isHeld=true clock=0
+submittedRace=some 2 keys=[7]
+hubRefusals=[Rd.Refusal.notIndependent] localAborts=[]
+--- repaired (checkKey)
+events: [{ kind := Rd.EvKind.door, aid := 0, race := none, key := 7 },
+ { kind := Rd.EvKind.inspect, aid := 0, race := some 2, key := 0 },
+ { kind := Rd.EvKind.submit, aid := 0, race := none, key := 0 },
+ { kind := Rd.EvKind.door, aid := 1, race := none, key := 7 },
+ { kind := Rd.EvKind.inspect, aid := 1, race := some 2, key := 0 },
+ { kind := Rd.EvKind.submit, aid := 1, race := none, key := 0 }]
+phase=Rd.Phase.dropped known=true isHeld=false clock=0
+submittedRace=some 2 keys=[7]
+hubRefusals=[] localAborts=[Rd.Refusal.notIndependent]
+
+== I4 race above the ceiling handed in ==
+--- as run
+events: [{ kind := Rd.EvKind.door, aid := 0, race := none, key := 3 },
+ { kind := Rd.EvKind.inspect, aid := 0, race := some 9, key := 0 },
+ { kind := Rd.EvKind.submit, aid := 0, race := none, key := 0 }]
+phase=Rd.Phase.submitted known=false isHeld=false clock=0
+submittedRace=some 9 keys=[3]
+hubRefusals=[] localAborts=[]
+--- repaired (checkRace)
+events: [{ kind := Rd.EvKind.door, aid := 0, race := none, key := 3 },
+ { kind := Rd.EvKind.inspect, aid := 0, race := some 9, key := 0 },
+ { kind := Rd.EvKind.submit, aid := 0, race := none, key := 0 }]
+phase=Rd.Phase.dropped known=true isHeld=false clock=0
+submittedRace=none keys=[]
+hubRefusals=[] localAborts=[Rd.Refusal.raceOverPolicy]
+--- repaired, no inspect at all
+events: [{ kind := Rd.EvKind.door, aid := 0, race := none, key := 3 },
+ { kind := Rd.EvKind.submit, aid := 0, race := none, key := 0 }]
+phase=Rd.Phase.dropped known=true isHeld=false clock=0
+submittedRace=none keys=[]
+hubRefusals=[] localAborts=[Rd.Refusal.raceOverPolicy]
+
+== I4 the two sides of the ceiling ==
+--- repaired, race 7 (inside)
+events: [{ kind := Rd.EvKind.door, aid := 0, race := none, key := 3 },
+ { kind := Rd.EvKind.inspect, aid := 0, race := some 7, key := 0 },
+ { kind := Rd.EvKind.submit, aid := 0, race := none, key := 0 }]
+phase=Rd.Phase.submitted known=true isHeld=false clock=0
+submittedRace=some 7 keys=[3]
+hubRefusals=[] localAborts=[]
+--- repaired, race 8 (outside)
+events: [{ kind := Rd.EvKind.door, aid := 0, race := none, key := 3 },
+ { kind := Rd.EvKind.inspect, aid := 0, race := some 8, key := 0 },
+ { kind := Rd.EvKind.submit, aid := 0, race := none, key := 0 }]
+phase=Rd.Phase.dropped known=true isHeld=false clock=0
+submittedRace=none keys=[]
+hubRefusals=[] localAborts=[Rd.Refusal.raceOverPolicy]
+
+== I1 expired lease ==
+--- as run, 11 ticks then submit
+events: [{ kind := Rd.EvKind.door, aid := 0, race := none, key := 11 },
+ { kind := Rd.EvKind.tick, aid := 0, race := none, key := 0 },
+ { kind := Rd.EvKind.tick, aid := 0, race := none, key := 0 },
+ { kind := Rd.EvKind.tick, aid := 0, race := none, key := 0 },
+ { kind := Rd.EvKind.tick, aid := 0, race := none, key := 0 },
+ { kind := Rd.EvKind.tick, aid := 0, race := none, key := 0 },
+ { kind := Rd.EvKind.tick, aid := 0, race := none, key := 0 },
+ { kind := Rd.EvKind.tick, aid := 0, race := none, key := 0 },
+ { kind := Rd.EvKind.tick, aid := 0, race := none, key := 0 },
+ { kind := Rd.EvKind.tick, aid := 0, race := none, key := 0 },
+ { kind := Rd.EvKind.tick, aid := 0, race := none, key := 0 },
+ { kind := Rd.EvKind.tick, aid := 0, race := none, key := 0 },
+ { kind := Rd.EvKind.submit, aid := 0, race := none, key := 0 }]
+phase=Rd.Phase.expired known=false isHeld=false clock=11
+submittedRace=none keys=[]
+hubRefusals=[Rd.Refusal.noLiveLease] localAborts=[]

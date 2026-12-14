@@ -77,6 +77,48 @@ theorem normal_trace_is_booked_under_asRun :
     (run Policy.asRun (St.init 5) traceNormal).map
       (fun σ' => (σ'.phase, σ'.known, σ'.keys)) = some (.closed, true, [5]) := rfl
 
+/-- The instantaneous form of I3 is false on the operating trace, and only inside
+    the write window: two prefixes in, the lease is held and the book does not
+    know it yet.  Naming it here keeps the two forms apart — the prefix is what
+    `shadowFree` rejects, and it is not a shadow. -/
+theorem normal_trace_unbooked_window :
+    (run Policy.asRun (St.init 5) (traceNormal.take 2)).map
+      (fun σ' => (isHeld σ', σ'.known)) = some (true, false) := rfl
+
+/-- The trace-level form of I3 on the operating trace: no lease is abandoned
+    unbooked, `lost` stays false. -/
+theorem normal_trace_abandons_no_lease :
+    (run Policy.asRun (St.init 5) traceNormal).map (fun σ' => (σ'.lost, σ'.phase)) =
+      some (false, .closed) := rfl
+
+/-- A shadow lease that is then dropped is a lease abandoned unbooked: `lost`
+    turns true, and this is the state the replay counts. -/
+def traceShadowAbandoned : List Ev := traceShadow ++ [{ kind := .drop, aid := 0 }]
+
+theorem abandoned_shadow_lease_is_lost :
+    (run Policy.asRun (St.init 5) traceShadowAbandoned).map
+      (fun σ' => (σ'.lost, σ'.phase)) = some (true, .dropped) := rfl
+
+/-- Writing the lease at the door keeps the same trace clean. -/
+theorem abandoned_shadow_lease_clean_under_recordAtDoor :
+    (run Policy.repaired (St.init 5) traceShadowAbandoned).map (fun σ' => σ'.lost) =
+      some false := rfl
+
+/-- The write window is the whole of I3: a poller killed between the read and the
+    write, and then dropped, is a lost lease … -/
+def traceReadWindowAbandoned : List Ev :=
+  traceKilledAfterRead ++ [{ kind := .drop, aid := 0 }]
+
+theorem read_window_abandoned_is_lost :
+    (run Policy.asRun (St.init 5) traceReadWindowAbandoned).map (fun σ' => σ'.lost) =
+      some true := rfl
+
+/-- …and the ordinary write closes it: same kill, one `record` before the drop. -/
+theorem read_window_abandoned_clean_after_record :
+    (run Policy.asRun (St.init 5)
+      (traceKilledAfterRead ++ [{ kind := .record, aid := 0 }, { kind := .drop, aid := 0 }])).map
+      (fun σ' => σ'.lost) = some false := rfl
+
 /-! ### I2 — the same claim, counted once, refused twice
 
 Two shifts hold two different tasks that name the *same claim*.  Both submit.
