@@ -1,0 +1,20 @@
+# below_56, case m = 52 — first local verdict, 2026-12-14
+#
+# Provenance: transcribed, not a raw log. The comparator's own log was not archived; the staging
+# modules were removed after the run, and these four lines are the ones carried verbatim in the
+# record page at research/lean-formalization/below-56-m52/README.md (section "Verdict"). The
+# artifact itself is retained, and the same bytes were rechecked on 2026-12-14T23:20:58Z, whose raw
+# log sits next to this file as colony-local-m52-repeat.txt.
+#
+# door:      colony-local — lake comparator --paranoid, Lean v4.36.0 from the goal's lean-toolchain,
+#            goal checkout colpg/proving-ground-distinct-chords at d7c0312,
+#            --inadvisably-no-sandbox, host macOS arm64 (M1, 8 cores, 16 GB)
+# challenge: theorem DistinctChords.chk_m52 : ¬ DistinctChords.Fits 13 52
+# artifact:  research/lean-formalization/below-56-m52/below_56_m52.lean
+#            sha256 027aa99736fae5ce6170e04b3546172e564892117e08b11392a5ea70c314925e
+# axioms:    propext, Classical.choice, Quot.sound — the permitted list, as recorded for this run
+#
+con-ron kernel accepts the solution
+Lean default kernel accepts the solution
+Your solution is okay!
+28.33 real   exit 0   948 MB max RSS

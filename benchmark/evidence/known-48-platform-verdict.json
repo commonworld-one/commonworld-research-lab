@@ -1,0 +1,58 @@
+{
+ "budget_seconds": 300,
+ "check_time": "built in 2 s and judged in 11 s, of 300 s each",
+ "id": "f2a64b96-31a5-4c99-8a8a-6d0b11b07a6b",
+ "problem_id": "0cd3308a-d2f7-4ae8-9c9c-91a23dfaddb2",
+ "lease_id": "ccc4ffb1-0ce0-472c-84b8-32e2509324ac",
+ "answer_kind": "proof",
+ "state": "accepted",
+ "arrived_at": "2026-12-14T14:20:02.833513Z",
+ "started_at": "2026-12-14T14:20:41.289906Z",
+ "queued_seconds": 38,
+ "finished_at": "2026-12-14T14:22:59.508551Z",
+ "position": null,
+ "waiting_behind_yours": null,
+ "source_sha256": "3900dabd3cbe732bcef2f78c4e7dd883649147927c330bada957068668dab951",
+ "source_bytes": 169,
+ "module_count": 0,
+ "run_url": "https://github.com/colpg/proving-ground-checker/actions/runs/49307652790",
+ "costs": {
+  "build_seconds": 1.8,
+  "judge_seconds": 11.4,
+  "export_bytes": 1200308,
+  "build_memory_bytes": 365776896,
+  "judge_memory_bytes": 201625600,
+  "kernels": [
+   {
+    "name": "lean4lean",
+    "outcome": "accepted",
+    "seconds": 1.0
+   },
+   {
+    "name": "nanoda",
+    "outcome": "accepted",
+    "seconds": 0.0
+   },
+   {
+    "name": "con-leche",
+    "outcome": "accepted",
+    "seconds": 3.0
+   },
+   {
+    "name": "con-ron",
+    "outcome": "accepted",
+    "seconds": 6.4
+   }
+  ]
+ },
+ "trial": false,
+ "trial_result": null,
+ "verdict": {
+  "outcome": "accepted",
+  "reason_code": "accepted",
+  "seq": 1277,
+  "hash": "da71fd199a198f5440ac15a23a02b83e1d7e52e571eb21dacea7e50ef283d16a",
+  "message": null,
+  "log_tail": null
+ }
+}
