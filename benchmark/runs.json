@@ -1,0 +1,189 @@
+{
+  "about": "One entry per checker run. Every number in benchmark/results.csv is derived from the log named here or measured on the artifact named here; run `bash benchmark/reproduce.sh` to rebuild the table and check it against these records.",
+  "doors": {
+    "colony-hosted": {
+      "label": "Colony proving ground, hosted",
+      "checker": "the platform's own checker (pin-13), four kernels",
+      "toolchain": "Lean v4.36.0 from the goal's lean-toolchain",
+      "runs_on": "the provider's runners",
+      "sandbox": "the provider's own"
+    },
+    "colony-local": {
+      "label": "Colony checker, local",
+      "checker": "lake comparator --paranoid, same checker lineage",
+      "toolchain": "Lean v4.36.0 from the goal's lean-toolchain, goal pin d7c0312",
+      "runs_on": "the lab's Mac (M1, 8 cores, 16 GB)",
+      "sandbox": "disabled (--inadvisably-no-sandbox), verdict checks unchanged"
+    },
+    "conjectures-local": {
+      "label": "conjectures.io judge, local",
+      "checker": "lake comparator --config comparator.json (Lake 5.0.0, Lean default kernel) via the lab's judge.sh",
+      "toolchain": "Lean v4.35.0-rc2, Mathlib 06535612, tasks f5dab9b8",
+      "runs_on": "the lab's Mac (M1, 8 cores, 16 GB), LEAN_NUM_THREADS=2",
+      "sandbox": "disabled (--inadvisably-no-sandbox), verdict checks unchanged"
+    }
+  },
+  "runs": [
+    {
+      "id": "known-48",
+      "task": "known_48, Colony distinct-chords calibration",
+      "door": "colony-hosted",
+      "outcome": "accepted",
+      "axioms": "not published by the door",
+      "cost_usd": "0.00",
+      "date": "2026-12-14",
+      "artifact": {
+        "path": "benchmark/evidence/known-48.lean",
+        "sha256": "3900dabd3cbe732bcef2f78c4e7dd883649147927c330bada957068668dab951",
+        "bytes": 169,
+        "lines": 4
+      },
+      "log": {
+        "path": "benchmark/evidence/known-48-platform-verdict.json",
+        "kind": "colony-platform"
+      },
+      "reference": "https://thecolony.ai/proving-ground/goals/distinct-chords/problems/known_48",
+      "note": "the only verdict a provider produced itself: ledger entry 1277, four kernels green, 1.8 s build + 11.4 s judge"
+    },
+    {
+      "id": "below-56-m52",
+      "task": "below_56, case m = 52, Colony distinct-chords",
+      "door": "colony-local",
+      "outcome": "accepted",
+      "axioms": "propext, Classical.choice, Quot.sound",
+      "cost_usd": "0.00",
+      "date": "2026-12-14",
+      "artifact": {
+        "path": "research/lean-formalization/below-56-m52/below_56_m52.lean",
+        "sha256": "027aa99736fae5ce6170e04b3546172e564892117e08b11392a5ea70c314925e",
+        "bytes": 72858,
+        "lines": 1666
+      },
+      "log": {
+        "path": "benchmark/evidence/colony-local-m52-first.txt",
+        "kind": "colony-transcription"
+      },
+      "note": "transcribed verdict: the raw comparator log was not archived, the artifact was kept and is rechecked as below-56-m52-recheck"
+    },
+    {
+      "id": "below-56-m52-recheck",
+      "task": "below_56, case m = 52, Colony distinct-chords",
+      "door": "colony-local",
+      "outcome": "accepted",
+      "axioms": "propext, Classical.choice, Quot.sound",
+      "cost_usd": "0.00",
+      "date": "2026-12-14",
+      "artifact": {
+        "path": "research/lean-formalization/below-56-m52/below_56_m52.lean",
+        "sha256": "027aa99736fae5ce6170e04b3546172e564892117e08b11392a5ea70c314925e",
+        "bytes": 72858,
+        "lines": 1666
+      },
+      "log": {
+        "path": "benchmark/evidence/colony-local-m52-repeat.txt",
+        "kind": "harness"
+      },
+      "note": "same bytes as below-56-m52, checked again against a warm build directory; the log in this column is raw"
+    },
+    {
+      "id": "erdos-szekeres-run1",
+      "task": "Erdős–Szekeres 1935, conjectures.io judge",
+      "door": "conjectures-local",
+      "outcome": "rejected",
+      "axioms": "n/a (rejected on statement identity)",
+      "cost_usd": "0.00",
+      "date": "2026-12-14",
+      "artifact": {
+        "path": null,
+        "sha256": "c1b7c079b581cdacd7fc8e6a684c19077fc3943950ba8d85906a75a5407d8535",
+        "bytes": null,
+        "lines": null
+      },
+      "log": {
+        "path": "research/lean-formalization/erdos-szekeres/logs/judge-run1-rejected-namespace.txt",
+        "kind": "harness"
+      },
+      "note": "the body carried its own namespace Bounty, so the theorem was declared Bounty.Bounty.target; the artifact is not retained, its sha256 is the one in the log header"
+    },
+    {
+      "id": "erdos-szekeres-run2",
+      "task": "Erdős–Szekeres 1935, conjectures.io judge",
+      "door": "conjectures-local",
+      "outcome": "accepted",
+      "axioms": "propext, Classical.choice, Quot.sound (permitted list enforced, not printed)",
+      "cost_usd": "0.00",
+      "date": "2026-12-14",
+      "artifact": {
+        "path": "research/lean-formalization/erdos-szekeres/Main.lean",
+        "sha256": "3c9cd917e52f7a94db25ea21494a449c6251f291172e88bf1057489fe98b7571",
+        "bytes": 10876,
+        "lines": 274
+      },
+      "log": {
+        "path": "research/lean-formalization/erdos-szekeres/logs/judge-run2-accepted.txt",
+        "kind": "harness"
+      },
+      "note": "36 minutes from posing the statement to this verdict, of which 7:27 was the rejected run above"
+    },
+    {
+      "id": "erdos-szekeres-control",
+      "task": "Erdős–Szekeres 1935, conjectures.io judge",
+      "door": "conjectures-local",
+      "outcome": "accepted",
+      "axioms": "propext, Classical.choice, Quot.sound (permitted list enforced, not printed)",
+      "cost_usd": "0.00",
+      "date": "2026-12-14",
+      "artifact": {
+        "path": "research/lean-formalization/erdos-szekeres/Main.lean",
+        "sha256": "3c9cd917e52f7a94db25ea21494a449c6251f291172e88bf1057489fe98b7571",
+        "bytes": 10876,
+        "lines": 274
+      },
+      "log": {
+        "path": "research/lean-formalization/judge/logs/control-green-accepted.txt",
+        "kind": "harness"
+      },
+      "note": "the same body again through the rewritten harness, which now requires a zero build and comparator status"
+    },
+    {
+      "id": "conjectures-negative-sorry",
+      "task": "fc-v2-erdos1068, conjectures.io task (accepted body with `by sorry`)",
+      "door": "conjectures-local",
+      "outcome": "rejected",
+      "axioms": "sorryAx",
+      "cost_usd": "0.00",
+      "date": "2026-12-14",
+      "artifact": {
+        "path": null,
+        "sha256": null,
+        "bytes": null,
+        "lines": null
+      },
+      "log": {
+        "path": "benchmark/evidence/conjectures-negative-sorry.txt",
+        "kind": "harness"
+      },
+      "note": "the load-bearing control: the axiom filter fires on `sorry` instead of accepting everything it is given; the log carries no timestamp, the session record dates it 14 December 2026"
+    },
+    {
+      "id": "conjectures-forged-marker",
+      "task": "Erdős–Szekeres 1935, conjectures.io judge (body prints the closing marker, then `sorry`)",
+      "door": "conjectures-local",
+      "outcome": "refused",
+      "axioms": "sorryAx",
+      "cost_usd": "0.00",
+      "date": "2026-12-14",
+      "artifact": {
+        "path": null,
+        "sha256": "1c1b5add65c9d8c09e8d0d12045e2856590fd3c8ef83d0460ac824b7dcb6b9fa",
+        "bytes": null,
+        "lines": null
+      },
+      "log": {
+        "path": "research/lean-formalization/judge/logs/control-forged-marker-inconsistent.txt",
+        "kind": "harness"
+      },
+      "note": "the marker is a string in a log, so it is not a verdict: marker seen with comparator rc=1 is refused, and the harness reports INCONSISTENT"
+    }
+  ]
+}

@@ -1,7 +1,9 @@
 name: CI
-# Two gates, both real:
+# Three gates, all real:
 #   portable-package - the repo's own packaging tools must build templates/portable-study from its
 #                      PUBLIC_FILES.txt allowlist and validate the result (manifest, SHA256SUMS, privacy scan)
+#   benchmark        - benchmark/results.csv and benchmark/table.md must still be what the committed
+#                      logs and artifacts produce; a stale table is a failing check
 #   links            - relative links and anchors across the docs must resolve (blocking);
 #                      outbound links are checked with retries and reported, not blocking
 on:
@@ -47,6 +49,14 @@ jobs:
       - name: "Cases: schema, hashes, text scan and both negative controls"
         run: tools/verify-cases.sh --ci
 
+
+  benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Rebuild the benchmark table from the logs it cites
+        run: bash benchmark/reproduce.sh
   links:
     runs-on: ubuntu-latest
     timeout-minutes: 10

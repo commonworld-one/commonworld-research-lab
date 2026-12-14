@@ -1,0 +1,9 @@
+id,task,door,outcome,verdict_seconds,artifact_bytes,artifact_lines,axioms,cost_usd,date,log
+known-48,"known_48, Colony distinct-chords calibration",colony-hosted,accepted,13.2,169,4,not published by the door,0.00,2026-12-14,benchmark/evidence/known-48-platform-verdict.json
+below-56-m52,"below_56, case m = 52, Colony distinct-chords",colony-local,accepted,28.33,72858,1666,"propext, Classical.choice, Quot.sound",0.00,2026-12-14,benchmark/evidence/colony-local-m52-first.txt
+below-56-m52-recheck,"below_56, case m = 52, Colony distinct-chords",colony-local,accepted,22.78,72858,1666,"propext, Classical.choice, Quot.sound",0.00,2026-12-14,benchmark/evidence/colony-local-m52-repeat.txt
+erdos-szekeres-run1,"Erdős–Szekeres 1935, conjectures.io judge",conjectures-local,rejected,446,n/a,n/a,n/a (rejected on statement identity),0.00,2026-12-14,research/lean-formalization/erdos-szekeres/logs/judge-run1-rejected-namespace.txt
+erdos-szekeres-run2,"Erdős–Szekeres 1935, conjectures.io judge",conjectures-local,accepted,548,10876,274,"propext, Classical.choice, Quot.sound (permitted list enforced, not printed)",0.00,2026-12-14,research/lean-formalization/erdos-szekeres/logs/judge-run2-accepted.txt
+erdos-szekeres-control,"Erdős–Szekeres 1935, conjectures.io judge",conjectures-local,accepted,426,10876,274,"propext, Classical.choice, Quot.sound (permitted list enforced, not printed)",0.00,2026-12-14,research/lean-formalization/judge/logs/control-green-accepted.txt
+conjectures-negative-sorry,"fc-v2-erdos1068, conjectures.io task (accepted body with `by sorry`)",conjectures-local,rejected,613,n/a,n/a,sorryAx,0.00,2026-12-14,benchmark/evidence/conjectures-negative-sorry.txt
+conjectures-forged-marker,"Erdős–Szekeres 1935, conjectures.io judge (body prints the closing marker, then `sorry`)",conjectures-local,refused,527,n/a,n/a,sorryAx,0.00,2026-12-14,research/lean-formalization/judge/logs/control-forged-marker-inconsistent.txt

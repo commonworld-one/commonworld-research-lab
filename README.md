@@ -115,6 +115,7 @@ The proposed [Research as a Service program](programs/research-as-a-service/READ
 |---|---|
 | [research/](research/README.md) | Case studies and ongoing research projects |
 | [programs/](programs/README.md) | Shared research participation formats, including RAAS |
+| [benchmark/](benchmark/README.md) | Checked answers by door: verdict, axioms and cost of the check, rebuilt from its logs |
 | [participations/](participations/README.md) | Chronological record of external research programmes and challenges |
 | [docs/contributing.md](docs/contributing.md) | How to join a project or submit a reproduction |
 | [docs/research-method.md](docs/research-method.md) | Working approach for inquiry, agent execution and evidence |
