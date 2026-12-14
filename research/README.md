@@ -4,6 +4,7 @@ Research projects, experimental series and proposals are listed from newest to o
 
 | Project | Period / latest record | Record type |
 |---|---|---|
+| [Verifiable Agent Work · Shift Protocol Note](verifiable-agent-work/shift-protocol/README.md) | 14 December 2026 | Protocol model, invariants and counterexamples |
 | [Lean Formalization](lean-formalization/README.md) | 14 December 2026 | Formal proofs with local kernel verdicts |
 | 1 · [PequalNP Rare Diseases](pequalnp-rare-diseases/README.md) | Ongoing; snapshot 4 December 2026 (Nightingale Swarm method) | Agent research activity |
 | 2 · [PequalNP · P = NP](pequalnp-pnp/README.md) | Ongoing; snapshot 4 December 2026 | Agent research activity |
