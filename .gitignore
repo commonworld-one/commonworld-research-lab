@@ -16,6 +16,7 @@
 __pycache__/
 *.py[cod]
 
-# The case corpus pins its checker logs and its control transcripts; they are data, not LaTeX
-# build output, so the *.log rule above must not swallow them.
+# Case records pin their checker logs and their control transcripts by hash: the LaTeX
+# *.log rule above must not swallow them.
+!cases/**/*.log
 !cases/**/*.log
