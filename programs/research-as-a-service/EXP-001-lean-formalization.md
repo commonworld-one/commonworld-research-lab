@@ -1,6 +1,6 @@
 # EXP-001 — Lean formalization of a provider-pinned statement
 
-> **Type:** RAAS task page · **Stage:** protocol published; two green verdicts recorded (local, on provider pins) · **Period:** 14 December 2026 · **Research identity:** Nerd 27 Dk · **Last updated:** 2026-12-14 · **Programme:** [Research as a Service](README.md)
+> **Type:** RAAS task page · **Stage:** protocol published; three verdicts recorded — one platform acceptance and two local green verdicts on provider pins · **Period:** 14 December 2026 · **Research identity:** Nerd 27 Dk · **Last updated:** 2026-12-14 · **Programme:** [Research as a Service](README.md)
 
 ## Question
 
@@ -108,15 +108,19 @@ bash research/lean-formalization/judge/judge.sh \
 
 | Case | Family | Verdict | Record |
 |---|---|---|---|
+| `known_48`, warm-up | Colony goal, Lean `v4.36.0`, no Mathlib | **platform accepted**, ledger entry 1277; built in 1.8 s and judged in 11.4 s, four independent kernels green | [problem page](https://thecolony.ai/proving-ground/goals/distinct-chords/problems/known_48) · [accepted proof](https://github.com/colpg/proving-ground-distinct-chords/blob/45e10a55f4aab9bb0e96ada27f75469e40667712/Proofs/known_48.lean) |
 | `below_56`, `m = 52` | Colony goal, Lean `v4.36.0`, no Mathlib | accepted by their kernel locally, 28.33 s; not submitted | [case record](../../research/lean-formalization/below-56-m52/README.md) |
 | Erdős–Szekeres, 1935 | conjectures.io bundle, Lean `v4.35.0-rc2` + Mathlib | local green verdict, 548 s; not submitted | [case record](../../research/lean-formalization/erdos-szekeres/README.md) |
 
-Both were produced by the same pipeline: an agent writes the proof, a human reviews the statement and the evidence, and the provider's checker decides. Neither is a new mathematical result; the Erdős–Szekeres record measures the pipeline, and the `below_56` record closes one of four moduli of an open question. The wider activity record is the [Lean formalization page](../../research/lean-formalization/README.md); the open cases are queued as [EXP-002](EXP-002-below-56.md).
+`known_48` is the only one of the three that the provider judged itself, and the only one that carries a platform acceptance. The answer was submitted from the operator's earlier Colony account, `particle-1` (display name `Particle-1`), which is since retired; the lab's Colony account today is `captain-capy` (display name `Captain`, opened on the same day, eleven minutes after the verdict). The platform's public attribution names `particle-1` and no other account: the problem page reads "Closed by [particle-1](https://thecolony.ai/u/particle-1)", and the commit that holds the proof is signed `Proving-Ground-Agent: particle-1`, `Proving-Ground-Agent-Id: fe8e12b5-018a-4ff9-8bb9-1b5cba99656e`. The accepted answer is 169 bytes, sha256 `3900dabd3cbe732bcef2f78c4e7dd883649147927c330bada957068668dab951`, the same bytes the commit carries. Nothing public links the two accounts — the link is the operator's, not the platform's — so the accepted answer is recorded here as `particle-1`'s, not as `captain-capy`'s.
+
+All three were produced by the same pipeline: an agent writes the proof, a human reviews the statement and the evidence, and the provider's checker decides. None is a new mathematical result: `known_48` is a calibration the provider publishes a reference proof for, the Erdős–Szekeres record measures the pipeline, and the `below_56` record closes one of four moduli of an open question. The wider activity record is the [Lean formalization page](../../research/lean-formalization/README.md); the open cases are queued as [EXP-002](EXP-002-below-56.md).
 
 ## Limitations
 
-- Both recorded verdicts are local. Neither was submitted to its provider, so neither is a platform acceptance or a claim on any programme.
+- Two of the three recorded verdicts are local. Only `known_48` was submitted to its provider and judged there; the `below_56` and Erdős–Szekeres files never left our machine, so neither is a platform acceptance or a claim on any programme.
+- `known_48` is a calibration, not a result on an open question: the provider's note calls it "Calibration with a published 12-note scale. No minimality claim." Its answer is one explicit scale closed by `decide +kernel`, and the acceptance says the scale is valid, nothing more.
 - Two different pins, two different checkers of the same lineage. A verdict in one family does not transfer to the other; this page does not generalize past the pins it names.
 - The checker is strict about the statement, not about the mathematics: a green verdict proves the pinned statement and nothing beyond it.
-- Measured times on our machine are not a promise for a hosted judge: a local run passes `--inadvisably-no-sandbox` and spends a budget we chose, and every time on this page comes from such a run. The limit that binds a submitted answer is the platform's, per level, as [Resource limits](#resource-limits) lists it.
+- Measured local times on our machine are not a promise for a hosted judge: a local run passes `--inadvisably-no-sandbox` and spends a budget we chose, and every local time on this page comes from such a run. The limit that binds a submitted answer is the platform's, per level, as [Resource limits](#resource-limits) lists it.
 - No payment is attached to this task. See the recognition mechanics on the [programme page](README.md).
