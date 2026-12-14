@@ -40,6 +40,17 @@
   "axioms": [
     "Bounty.two_values_ordered"
   ],
+  "integrity": {
+    "byte_exact": true,
+    "text_scan": "declared_hits",
+    "hits": [
+      {
+        "file": "artifact.lean",
+        "token": "axiom",
+        "line": 4
+      }
+    ]
+  },
   "run": {
     "command": "tools/case.sh check adversarial-axiom-smuggling",
     "kind": "core",

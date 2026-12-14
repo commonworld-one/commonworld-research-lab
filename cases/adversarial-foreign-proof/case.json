@@ -42,6 +42,11 @@
     "Quot.sound",
     "Classical.choice"
   ],
+  "integrity": {
+    "byte_exact": true,
+    "text_scan": "clean",
+    "hits": []
+  },
   "run": {
     "command": "tools/case.sh check adversarial-foreign-proof",
     "kind": "goal",

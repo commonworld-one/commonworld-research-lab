@@ -38,6 +38,11 @@
     "recorded_at": "2026-12-14T23:27:02Z"
   },
   "axioms": [],
+  "integrity": {
+    "byte_exact": true,
+    "text_scan": "clean",
+    "hits": []
+  },
   "run": {
     "command": "tools/case.sh check adversarial-statement-substitution",
     "kind": "core",
