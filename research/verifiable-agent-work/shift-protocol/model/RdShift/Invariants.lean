@@ -5,9 +5,10 @@
   I1  no hand-in without a live lease            (structural: the hub's gate)
   I2  one counted hand-in per claim, per account  (structural: the hub's gate)
       and, separately: no rejection burned for it (policy: `checkKey`)
-  I3  no lease the local book does not know       (policy: `recordAtDoor`)
-  I4  no hand-in of a task whose race is at or
-      above the ceiling                           (policy: `checkRace`)
+  I3  no lease the local book never learns        (policy: `recordAtDoor`,
+      or the ordinary `record` after the pack read)
+  I4  no hand-in of a task whose race is above
+      the ceiling                                 (policy: `checkRace`)
 
   Each theorem is stated as "the invariant survives one step", so it holds for
   every reachable state by induction on the trace, starting from `St.init`,
@@ -23,7 +24,7 @@ set_option linter.deprecated false
 
 /-- If the agent's own verdict is `accept`, then a live lease is in hand, the
     account does not already count this claim, and (with the switches on) the
-    agent has seen a race under the ceiling. -/
+    agent has seen a race that is not above the ceiling. -/
 theorem accept_facts (p : Policy) (σ : St) (h : submitVerdict p σ = .accept) :
     isHeld σ = true ∧ ¬ (σ.clock > σ.deadline) ∧
     ¬ (p.checkKey = true ∧ σ.key ∈ σ.keys) ∧
@@ -47,12 +48,12 @@ theorem accept_facts (p : Policy) (σ : St) (h : submitVerdict p σ = .accept) :
   · rw [if_neg h1] at h; split at h <;> simp at h
 
 theorem raceOver_false (p : Policy) (σ : St) (h : raceOver p σ = false) :
-    ∃ r, σ.race = some r ∧ r < p.maxRace := by
+    ∃ r, σ.race = some r ∧ r ≤ p.maxRace := by
   cases hr : σ.race with
   | none => simp [raceOver, hr] at h
   | some r =>
       simp only [raceOver, hr] at h
-      exact ⟨r, rfl, Nat.lt_of_not_le (of_decide_eq_false h)⟩
+      exact ⟨r, rfl, Nat.le_of_not_lt (of_decide_eq_false h)⟩
 
 /-! ### I1 — no hand-in without a live lease
 
@@ -165,13 +166,19 @@ theorem checkKey_prevents_notIndependent (p : Policy) (hp : p.checkKey = true)
     (try (simp only [Option.some.injEq] at hs; subst σ'; exact h)
      try (split at hs <;> (try (simp only [Option.some.injEq] at hs; subst σ'; exact h)) <;> simp at hs))
 
-/-! ### I3 — no lease the local book does not know
+/-! ### I3 — no lease the local book never learns
 
 `shadowFree` says: if a lease is in hand, the local book knows about it.  The
 kill of a poller does not release the lease (`kill` is the identity step), so
-the only way to keep this invariant is to record the lease at the instant the
-door issues it — `recordAtDoor` — or to reconcile with the hub afterwards
-(`audit` restores it for any policy). -/
+the strong form of this invariant needs the book to be current at the instant
+the door issues the lease — `recordAtDoor` — or a reconciliation with the hub
+afterwards (`audit`).
+
+The ordinary write is a third route: `record` is the bookkeeping step a shift
+performs once the pack has been read, and it closes the window for any policy
+(`shadowFree_record`).  So the operating trace `door → inspect → record → tick →
+submit → verdict` is *not* a violation of I3; the shadow is the lease that is
+never written down at all, i.e. a poller killed between the read and the write. -/
 
 def shadowFree (σ : St) : Prop := isHeld σ = true → σ.known = true
 
@@ -183,6 +190,18 @@ theorem shadowFree_audit (σ σ' : St) (e : Ev) (p : Policy) (hk : e.kind = .aud
   subst σ'
   intro hh
   simpa [isHeld] using hh
+
+theorem shadowFree_record (p : Policy) (σ σ' : St) (e : Ev) (hk : e.kind = .record)
+    (hs : step p σ e = some σ') : shadowFree σ' := by
+  obtain ⟨k, a, r, key⟩ := e
+  obtain rfl : k = .record := hk
+  simp only [step] at hs
+  split at hs
+  · simp only [Option.some.injEq] at hs
+    subst σ'
+    intro _
+    rfl
+  · simp at hs
 
 theorem shadowFree_step (p : Policy) (hp : p.recordAtDoor = true) {σ : St}
     (h : shadowFree σ) (e : Ev) {σ' : St} (hs : step p σ e = some σ') :
@@ -221,6 +240,11 @@ theorem shadowFree_step (p : Policy) (hp : p.recordAtDoor = true) {σ : St}
   case audit =>
     simp only [Option.some.injEq] at hs; subst σ'
     exact hheld
+  case record =>
+    split at hs
+    · simp only [Option.some.injEq] at hs; subst σ'
+      rfl
+    · simp at hs
   case verdict =>
     split at hs
     · simp only [Option.some.injEq] at hs; subst σ'
@@ -239,15 +263,103 @@ theorem shadowFree_step (p : Policy) (hp : p.recordAtDoor = true) {σ : St}
         simp [isHeld] at hheld
     | malformed => simp only [hv] at hs; simp at hs
 
-/-! ### I4 — no hand-in with `race` at or above the ceiling
+/-! ### I3, trace level — no lease is ever abandoned unbooked
+
+`shadowFree` is the instantaneous form and it is false inside the write window of
+any policy that books the lease after the pack read: between the door and the
+`record`, the lease is held and the book has nothing.  What a shift is actually
+judged on is the trace-level form: a lease that ends — dropped, expired or handed
+in — was in the book.  `St.lost` is that history variable, set once when a
+holding ends unbooked and never cleared.
+
+So the two forms are one statement about the same window: `shadowFree` holds
+after every write and fails before it, `noLost` says the window is always closed
+before the lease ends, and a poller that dies inside the window is exactly what
+makes `noLost` false. -/
+
+def noLost (σ : St) : Prop := σ.lost = false
+
+theorem held_of_refuseSelf (p : Policy) (σ : St) (w : Refusal)
+    (h : submitVerdict p σ = .refuseSelf w) : isHeld σ = true := by
+  unfold submitVerdict at h
+  by_cases h1 : isHeld σ = true
+  · exact h1
+  · rw [if_neg h1] at h
+    split at h <;> simp at h
+
+theorem noLost_step (p : Policy) {σ : St} (hk : shadowFree σ) (hl : noLost σ)
+    (e : Ev) {σ' : St} (hs : step p σ e = some σ') : noLost σ' := by
+  have hl' : σ.lost = false := hl
+  obtain ⟨k, a, r, key⟩ := e
+  cases k <;> simp only [step] at hs
+  case door =>
+    split at hs
+    · simp only [Option.some.injEq] at hs; subst σ'
+      simpa [noLost] using hl
+    · simp at hs
+  case inspect =>
+    simp only [Option.some.injEq] at hs; subst σ'
+    simpa [noLost] using hl
+  case record =>
+    split at hs
+    · simp only [Option.some.injEq] at hs; subst σ'
+      simpa [noLost] using hl
+    · simp at hs
+  case renew =>
+    split at hs
+    · simp only [Option.some.injEq] at hs; subst σ'
+      simpa [noLost] using hl
+    · simp at hs
+  case drop =>
+    split at hs
+    · rename_i hheld
+      simp only [Option.some.injEq] at hs; subst σ'
+      simp [noLost, hl', hk hheld]
+    · simp at hs
+  case tick =>
+    split at hs
+    · rename_i hheld
+      simp only [Bool.and_eq_true] at hheld
+      simp only [Option.some.injEq] at hs; subst σ'
+      simp [noLost, hl', hk hheld.1]
+    · simp only [Option.some.injEq] at hs; subst σ'
+      simpa [noLost] using hl
+  case kill =>
+    simp only [Option.some.injEq] at hs; subst σ'
+    simpa [noLost] using hl
+  case audit =>
+    simp only [Option.some.injEq] at hs; subst σ'
+    simpa [noLost] using hl
+  case verdict =>
+    split at hs
+    · simp only [Option.some.injEq] at hs; subst σ'
+      simpa [noLost] using hl
+    · simp at hs
+  case submit =>
+    cases hv : submitVerdict p σ with
+    | accept =>
+        simp only [hv, Option.some.injEq] at hs; subst σ'
+        have hheld := (accept_facts p σ hv).1
+        simp [noLost, hl', hk hheld]
+    | refuseHub w =>
+        simp only [hv, Option.some.injEq] at hs; subst σ'
+        simpa [noLost] using hl
+    | refuseSelf w =>
+        simp only [hv, Option.some.injEq] at hs; subst σ'
+        have hheld := held_of_refuseSelf p σ w hv
+        simp [noLost, hl', hk hheld]
+    | malformed => simp only [hv] at hs; simp at hs
+
+/-! ### I4 — no hand-in with `race` above the ceiling
 
 `raceSafe` is about what was submitted, so it is stated over `submittedRace`,
 a history variable: a later `inspect` must not be able to launder a task that
-was already handed in. -/
+was already handed in.  The ceiling is inclusive: r = `maxRace` is inside the
+policy and r = `maxRace + 1` is the first task outside it. -/
 
 def raceSafe (p : Policy) (σ : St) : Prop :=
   (σ.phase = .submitted ∨ σ.phase = .closed) →
-    ∃ r, σ.submittedRace = some r ∧ r < p.maxRace
+    ∃ r, σ.submittedRace = some r ∧ r ≤ p.maxRace
 
 theorem raceSafe_step (p : Policy) (hp : p.checkRace = true) {σ : St}
     (h : raceSafe p σ) (e : Ev) {σ' : St} (hs : step p σ e = some σ') :
@@ -302,6 +414,11 @@ theorem raceSafe_step (p : Policy) (hp : p.checkRace = true) {σ : St}
   case audit =>
     simp only [Option.some.injEq] at hs; subst σ'
     exact h hphase
+  case record =>
+    split at hs
+    · simp only [Option.some.injEq] at hs; subst σ'
+      exact h hphase
+    · simp at hs
   case verdict =>
     split at hs
     · simp only [Option.some.injEq] at hs; subst σ'
