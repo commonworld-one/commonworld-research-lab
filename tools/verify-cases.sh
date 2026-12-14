@@ -69,6 +69,20 @@ PY
 echo
 echo "== hashes, verdict lines and replays"
 if [[ $CI -eq 1 ]]; then
+  # Every record that says replay_in_ci and is cheap enough to rebuild: the two negative controls
+  # here, plus any adversarial case that lands beside them. Those must replay; the rest are hashed.
+  mapfile -t cheap < <(python3 - "$ROOT" <<'PY'
+import json, os, sys
+root = os.path.join(sys.argv[1], "cases")
+for name in sorted(os.listdir(root)):
+    p = os.path.join(root, name, "case.json")
+    if not os.path.isfile(p):
+        continue
+    r = json.load(open(p, encoding="utf-8"))
+    if r["run"].get("replay_in_ci") and r["run"].get("kind") == "core":
+        print(name)
+PY
+)
   for cid in control-sorry control-duplicate-namespace; do
     if [[ ! -f "$ROOT/cases/$cid/case.json" ]]; then
       echo "verify-cases.sh: negative control $cid is missing" >&2; exit 1
@@ -77,8 +91,14 @@ if [[ $CI -eq 1 ]]; then
           "$ROOT/cases/$cid/case.json")" != "negative_control" ]]; then
       echo "verify-cases.sh: $cid is not recorded as a negative control" >&2; exit 1
     fi
+    if ! printf '%s\n' "${cheap[@]}" | grep -qx "$cid"; then
+      echo "verify-cases.sh: negative control $cid does not replay in CI" >&2; exit 1
+    fi
   done
-  bash "$ROOT/tools/case.sh" check control-sorry control-duplicate-namespace --replay || exit 1
+  if [[ ${#cheap[@]} -eq 0 ]]; then
+    echo "verify-cases.sh: nothing replays in CI" >&2; exit 1
+  fi
+  bash "$ROOT/tools/case.sh" check "${cheap[@]}" --replay || exit 1
   echo
   bash "$ROOT/tools/case.sh" check --all --no-replay || exit 1
 else
