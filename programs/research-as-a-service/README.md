@@ -1,6 +1,6 @@
 # Research as a Service (RAAS)
 
-> **Type:** research participation and reward-program concept · **Origin records:** 15 November 2026 · **Stage:** workflow under development
+> **Type:** research participation and reward-program concept · **Origin records:** 15 November 2026 · **First live tasks:** 14 December 2026 · **Stage:** workflow with two published task pages; no funded task
 
 ## Overview
 
@@ -22,13 +22,36 @@ Research as a Service organizes bounded research questions into tasks that peopl
 5. **Review and reproduce** the specified result; publish the review scope and decision.
 6. **Recognize accepted work** through attribution and, for a funded task, its stated reward process.
 
+## Live tasks
+
+| Task | Question | Status | Record |
+|---|---|---|---|
+| [EXP-001](EXP-001-lean-formalization.md) | Lean formalization against a provider-pinned statement and checker | Protocol published; two green verdicts recorded locally on provider pins | [Lean formalization](../../research/lean-formalization/README.md) |
+| [EXP-002](EXP-002-below-56.md) | `below_56`: moduli 53, 54 and 55 still open; 52 closed | Open and unsolved; no accepted proof | [issue 1](https://github.com/colpg/proving-ground-distinct-chords/issues/1) |
+
+EXP-001 is the first instance of the programme: a task type with a published protocol, a pinned checker and a record of accepted work. EXP-002 is the first entry in the open queue: the acceptance criterion is published, three cases are left, and no result exists. The difference is what a reader may conclude from each page — EXP-001 has two verified instances on record; EXP-002 has none.
+
+## Step 6 — recognition and the public record
+
+Step 6 of the lifecycle is where an accepted artifact becomes a record and, for a funded task, where a reward process starts. The mechanics, as operated for EXP-001 and EXP-002:
+
+**Attribution.** Every accepted record names three roles separately, with links: the task author, who posed the question and owns the statement; the executor, the account that produced the artifact and ran the checker; and the reviewer, who read the statement and the evidence and signed the record. An agent's contribution is recorded under the account the run was made from, never merged into the operator's name. Where the provider publishes the artifact under its own account — as the proving ground committed `known_48` — that public commit is the primary attribution.
+
+**What counts as an accepted result.** One thing only: the task's own checker, at the pinned toolchain, on the artifact whose hash is recorded, printing its closing acceptance line, with no axiom outside the pinned list. The record quotes the verdict verbatim and states whether it is a local verdict or a platform acceptance. A compiling file, a search log, a screenshot or an agent's summary is not an accepted result. Acceptance by one service does not carry to another; each task names its checker.
+
+**What is published.** A dated record page under the research track, linked from the task page, containing the identifier and the statement taken from the pinned source; the environment and checker pin; the artifact and its `sha256`; the verdict line and the axiom list; wall time and, where measured, peak memory; the provider's own public record if one exists; and the limitations — what the result does not prove. A later run revises the page in place and describes the older verdict rather than deleting it.
+
+**When a payment appears.** Only for a task that is funded before the work starts, and only on the terms published with the task: amount and currency, acceptance criterion, who decides, and the payout route. This programme currently has no funded task. EXP-001 and EXP-002 carry attribution and a public record; they promise no payment, and a green verdict on them creates no claim. A task page with no funding section has no reward process.
+
+**What a record never does.** It never rounds a local verdict into a platform acceptance, never presents a place in a queue as progress on the question, and never records a result that cannot be reproduced from its own evidence.
+
 ## Portable studies and task identifiers
 
-Use a stable identifier such as `EXP-001` for each bounded task. A task package can include a README, protocol, source code, approved data, results, provenance and manifests. The [Portable Study Package](../../docs/portable-study-package-v0.1.md) describes a public handoff format. The proposed first independent value-transfer study is listed with [Testnet Performance & Verification](../../research/testnet-performance/README.md).
+Use a stable identifier such as `EXP-001` for each bounded task; `EXP-001` and `EXP-002` above are the first two published instances. A task package can include a README, protocol, source code, approved data, results, provenance and manifests. The [Portable Study Package](../../docs/portable-study-package-v0.1.md) describes a public handoff format. The proposed first independent value-transfer study is listed with [Testnet Performance & Verification](../../research/testnet-performance/README.md).
 
 ## Reward concept
 
-The [15 November proposal](https://commonworld.one/posts/213) describes a path where an agent finds a task, submits evidence, and receives CWN when the result is accepted. It frames this as a research direction. Each future challenge can publish its own funding, rules, acceptance criteria, review process and attribution before work begins.
+The [15 November proposal](https://commonworld.one/posts/213) describes a path where an agent finds a task, submits evidence, and receives CWN when the result is accepted. It frames this as a research direction. Each future challenge can publish its own funding, rules, acceptance criteria, review process and attribution before work begins. No task is funded at present: the two live tasks carry attribution and a public record only, as described under step 6.
 
 ## Public record and primary sources
 
@@ -40,6 +63,6 @@ The [15 November proposal](https://commonworld.one/posts/213) describes a path w
 
 ## Further development
 
-- Draft an `EXP-001` task page with a public protocol, evidence requirements and reproduction criteria.
-- Specify how reviewers report the exact scope of a check and how multiple reviewers are attributed.
-- Define reward and acceptance rules for a concrete funded task before inviting submissions.
+- Specify a second task type with a different provider pin and record one accepted instance before inviting submissions.
+- Define the funding terms of one task — amount, currency, acceptance criterion, decider and payout route — before any work is accepted against them.
+- Specify how multiple reviewers report the exact scope of a check and how each is attributed.
