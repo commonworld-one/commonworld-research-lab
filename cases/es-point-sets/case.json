@@ -1,0 +1,80 @@
+{
+  "id": "es-point-sets",
+  "family": "erdos-szekeres",
+  "title": "Erdos-Szekeres in its geometric form: r points increasing in both coordinates or s falling",
+  "verdict_kind": "independent_local_checker",
+  "verdict": "accepted",
+  "statement": {
+    "path": "statement.lean",
+    "sha256": "8c996c7b69376b84f46f341f03e4ec1bdc84ba95164eee05c2fd58eb81b48c7a",
+    "claim": "theorem target : ∀ (n : ℕ) (px py : Fin n → ℝ), Function.Injective px → Function.Injective py → ∀ r s : ℕ, 2 ≤ r → 2 ≤ s → (r - 1) * (s - 1) < n → (∃ S : Finset (Fin n), S.card = r ∧ ∀ i ∈ S, ∀ j ∈ S, px i < px j → py i < py j) ∨ (∃ S : Finset (Fin n), S.card = s ∧ ∀ i ∈ S, ∀ j ∈ S, px i < px j → py j < py i)"
+  },
+  "toolchain": {
+    "lean": "leanprover/lean4:v4.35.0-rc2",
+    "lean_commit": "11acb17ec6b07a8f9e9173e6845197929540936b",
+    "mathlib": "065356127b1dc0016f66b7283ce0ce2c4055aa55",
+    "comparator": "lake comparator (Lake 5.0.0, --paranoid --inadvisably-no-sandbox)"
+  },
+  "checker": {
+    "name": "lake comparator",
+    "what": "The in-toolchain judge (`lake comparator --paranoid --inadvisably-no-sandbox`) on the conjectures.io pins: it glued the trusted header and footer around the body, required `Bounty.target` of the solution to be the same statement as the challenge's, filtered the axiom closure against propext, Quot.sound and Classical.choice, and replayed the export through con-leche and con-ron and then the Lean default kernel. All three accepted; the run is local, the judge is the validator's own.",
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ]
+  },
+  "artifact": {
+    "path": "artifact.lean",
+    "sha256": "73c80cf2a20b87d711923d603b0bcce38b688336231bb4d8bb6443bf91aacc90",
+    "lines": 292,
+    "bytes": 12855
+  },
+  "log": {
+    "path": "check.log",
+    "sha256": "c6c8061db223c5c2d807cf452f761dfb29bc0529d7169f661ba6522fe69153aa",
+    "verdict_line": "Your solution is okay!",
+    "seconds": 108,
+    "recorded_at": "2026-12-14T23:36:15Z"
+  },
+  "integrity": {
+    "byte_exact": true,
+    "text_scan": "clean",
+    "hits": []
+  },
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "run": {
+    "command": "tools/case.sh check es-point-sets",
+    "kind": "conjectures",
+    "expect": {
+      "log_line": "Your solution is okay!",
+      "exit": 0
+    },
+    "params": {
+      "theorem": "Bounty.target",
+      "permitted_axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "judge": "research/lean-formalization/judge/judge.sh"
+    },
+    "replay_in_ci": false
+  },
+  "date": "2026-12-14",
+  "evidence_links": [
+    {
+      "what": "the family baseline: the same theorem on a line",
+      "url": "https://github.com/commonworld-one/commonworld-research-lab/tree/main/research/lean-formalization/erdos-szekeres"
+    },
+    {
+      "what": "this record and its checker log",
+      "url": "https://github.com/commonworld-one/commonworld-research-lab/tree/main/cases/es-point-sets"
+    }
+  ],
+  "notes": "The geometric form of the 1935 theorem, which is how Erdős and Szekeres stated it: `(r-1)*(s-1)+1` points with pairwise distinct x and pairwise distinct y contain r points increasing in both coordinates or s points with x rising and y falling. The index type carries no order here — the proof never sorts the points and never compares one index with another; it compares two points with each other, so the same counting argument runs in the plane instead of on a line. Local verdict; no outside party has seen it."
+}

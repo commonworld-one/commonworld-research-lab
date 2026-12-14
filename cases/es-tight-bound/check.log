@@ -1,0 +1,55 @@
+# case.sh run 2026-12-14T23:36:16Z
+# kind:      conjectures
+# statement: es-tight-bound.statement.lean  sha256 5463ea3d16bc4fac631dcb6871fb799627aaa37b2a7d7deaa9bc616f2d546aff
+# body:      ESTight.lean  sha256 07ca65b5f99caab638c54195fcc9e888c0d56b945ecc83edff18a51aa6c07753
+# theorem:   Bounty.target
+# lean:      Lean (version 4.35.0-rc2, arm64-apple-darwin24.6.0, commit 11acb17ec6b07a8f9e9173e6845197929540936b, Release)
+
+# judge.sh run 2026-12-14T23:36:17Z
+# challenge: /Users/michaelshapkin/.capy/work/cases/src/es-tight-bound.statement.lean  sha256 5463ea3d16bc4fac631dcb6871fb799627aaa37b2a7d7deaa9bc616f2d546aff
+# main:      /Users/michaelshapkin/.capy/work/cases/es-dev/ESTight.lean  sha256 07ca65b5f99caab638c54195fcc9e888c0d56b945ecc83edff18a51aa6c07753
+# theorem:   Bounty.target
+⚠ [8931/8932] Built Challenge (21s)
+warning: Challenge.lean:8:8: declaration uses `sorry`
+Build completed successfully (8932 jobs).
+WARNING: Sandbox disabled, this run is not trustworthy.
+Resolving dependencies
+Building Challenge
+⚠ [8931/8932] Replayed Challenge
+warning: Challenge.lean:8:8: declaration uses `sorry`
+Build completed successfully (8932 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, Bounty.target, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Challenge
+Building Solution
+⚠ [8931/8932] Built Solution (19s)
+warning: Solution.lean:19:24: Variable name `hs` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hs
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Solution.lean:50:44: Variable name `hs` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hs
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Solution.lean:60:31: Variable name `hr` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hr
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Solution.lean:112:25: Variable name `hr` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hr
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Build completed successfully (8932 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, Bounty.target, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Solution
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Your solution is okay!
+SECONDS=105 BUILD_RC=0 COMPARATOR_RC=0
+
+SECONDS=106 BUILD_RC=0 COMPARATOR_RC=0

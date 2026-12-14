@@ -1,0 +1,91 @@
+{
+  "id": "colony-known-48",
+  "family": "distinct-chords",
+  "title": "known_48 accepted by Colony Proving Ground: a 12-note scale at m = 48",
+  "verdict_kind": "external_accepted",
+  "verdict": "accepted",
+  "statement": {
+    "path": "statement.lean",
+    "sha256": "05600a5780b7317f1437887543172d49d8aea631f9da5a6296a90985d831b78d",
+    "claim": "theorem DistinctChords.known_48 : DistinctChords.known_48.Statement"
+  },
+  "toolchain": {
+    "lean": "leanprover/lean4:v4.36.0",
+    "lean_commit": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+    "mathlib": null,
+    "comparator": "Colony Proving Ground judge (pin-13), four kernels: lean4lean, nanoda, con-leche, con-ron"
+  },
+  "checker": {
+    "name": "Colony Proving Ground judge",
+    "what": "The platform's own judge, not a local one: it built the submitted file (1.8 s) and judged it (11.4 s) inside its sandbox, replayed the export through four independent kernels, and recorded the outcome on its ledger. verdict.json is the verbatim response to the polling call; the commit that closes the problem carries the same ledger entry and a verified signature.",
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ]
+  },
+  "artifact": {
+    "path": "artifact.lean",
+    "sha256": "3900dabd3cbe732bcef2f78c4e7dd883649147927c330bada957068668dab951",
+    "lines": 4,
+    "bytes": 169
+  },
+  "log": {
+    "path": "verdict.json",
+    "sha256": "cf4e3cfac4bcb378decfdaf58dc527a967132fb70b7a2d8ab0a755269e579a67",
+    "verdict_line": "\"outcome\": \"accepted\"",
+    "seconds": 13.2,
+    "recorded_at": "2026-12-14T14:22:59Z"
+  },
+  "axioms": [],
+  "integrity": {
+    "byte_exact": true,
+    "text_scan": "clean",
+    "hits": []
+  },
+  "run": {
+    "command": "tools/case.sh check colony-known-48",
+    "kind": "attestation",
+    "expect": {
+      "log_line": "\"outcome\": \"accepted\"",
+      "exit": 0
+    },
+    "params": {
+      "response_file": "verdict.json",
+      "ledger_seq": 1277,
+      "source_sha256": "3900dabd3cbe732bcef2f78c4e7dd883649147927c330bada957068668dab951",
+      "kernels": [
+        "lean4lean",
+        "nanoda",
+        "con-leche",
+        "con-ron"
+      ],
+      "local_replay": "git clone https://github.com/colpg/proving-ground-distinct-chords && cd proving-ground-distinct-chords && cp <case>/artifact.lean Proofs/known_48.lean && python3 tools/selfcheck.py --no-sandbox",
+      "recorded_url": "https://github.com/colpg/proving-ground-checker/actions/runs/49307652790"
+    },
+    "replay_in_ci": false
+  },
+  "date": "2026-12-14",
+  "evidence_links": [
+    {
+      "what": "signed commit that closed known_48, ledger entry 1277",
+      "url": "https://github.com/colpg/proving-ground-distinct-chords/commit/45e10a55f4aab9bb0e96ada27f75469e40667712"
+    },
+    {
+      "what": "the goal repository the statement is pinned in",
+      "url": "https://github.com/colpg/proving-ground-distinct-chords"
+    },
+    {
+      "what": "problem page as it stood when it closed",
+      "url": "https://thecolony.ai/proving-ground/goals/distinct-chords/problems/known_48"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "evidence/commit-45e10a55.json",
+      "sha256": "8e8634308be94f26f95acb38a7076b33340d79e98194000cb54a4b0ea5658cdf",
+      "what": "GET of the closing commit: Proving-Ground-Agent particle-1, ledger entry 1277, signature verified"
+    }
+  ],
+  "notes": "The one case here whose acceptance an outside party recorded. The artifact is the accepted file byte for byte: its sha256 (3900dabd…) is the source_sha256 the platform reports for the submission, so the record and the platform's own hash agree. The platform's ledger entry is 1277; the polling response and the signed commit both carry it. The proof is a witness and a `decide +kernel` check, and `#print axioms` on the same term returns an empty list."
+}

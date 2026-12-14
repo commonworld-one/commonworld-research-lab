@@ -1,0 +1,84 @@
+{
+  "id": "colony-below-56-m52",
+  "family": "distinct-chords",
+  "title": "a_4(13) < 56 at m = 52: no 13-note scale fits 52 semitones",
+  "verdict_kind": "independent_local_checker",
+  "verdict": "accepted",
+  "statement": {
+    "path": "statement.lean",
+    "sha256": "fc1de1e6f36dbcaf1058c8a7e6d4cb36c08756fb98a1907b77d547de982e4d06",
+    "claim": "theorem DistinctChords.chk_m52 : ¬ DistinctChords.Fits 13 52"
+  },
+  "toolchain": {
+    "lean": "leanprover/lean4:v4.36.0",
+    "lean_commit": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+    "mathlib": null,
+    "comparator": "lake comparator (Lake 5.0.0, --paranoid --inadvisably-no-sandbox)"
+  },
+  "checker": {
+    "name": "lake comparator",
+    "what": "The same in-toolchain judge (`lake comparator --paranoid`), on the goal repository's own Lean 4.36.0 and its own permitted-axiom list, with a challenge module we wrote that names ¬ Fits 13 52 and a solution module that is the submitted artifact plus one line binding the name. The comparator required the two statements to be identical, filtered the axiom closure, and replayed the export through con-leche, con-ron and the Lean default kernel; con-ron is the kernel whose line the record quotes.",
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ]
+  },
+  "artifact": {
+    "path": "artifact.lean",
+    "sha256": "027aa99736fae5ce6170e04b3546172e564892117e08b11392a5ea70c314925e",
+    "lines": 1666,
+    "bytes": 72858
+  },
+  "log": {
+    "path": "check.log",
+    "sha256": "f68b4fa2420f5ef299b536c74b55d2099af8f2c6889f750c253c9bbf6c261fd4",
+    "verdict_line": "con-ron kernel accepts the solution",
+    "seconds": 28,
+    "recorded_at": "2026-12-14T23:21:12Z"
+  },
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "integrity": {
+    "byte_exact": true,
+    "text_scan": "clean",
+    "hits": []
+  },
+  "run": {
+    "command": "tools/case.sh check colony-below-56-m52",
+    "kind": "goal",
+    "expect": {
+      "log_line": "Your solution is okay!",
+      "exit": 0
+    },
+    "params": {
+      "lean": "leanprover/lean4:v4.36.0",
+      "theorem": "DistinctChords.chk_m52",
+      "repo": "https://github.com/colpg/proving-ground-distinct-chords",
+      "commit": "d7c031243145011aec90ba21438b135f27ba0a76",
+      "challenge_path": "Problems/ChkM52.lean",
+      "solution_path": "Proofs/ChkM52.lean",
+      "challenge_module": "Problems.ChkM52",
+      "solution_module": "Proofs.ChkM52",
+      "theorem_names": "[\"DistinctChords.chk_m52\"]",
+      "permitted_axioms": "[\"propext\", \"Quot.sound\", \"Classical.choice\"]",
+      "bridge": "theorem DistinctChords.chk_m52 : ¬ DistinctChords.Fits 13 52 :=\n  DistinctChords.Below56.not_fits_52"
+    },
+    "replay_in_ci": false
+  },
+  "date": "2026-12-14",
+  "evidence_links": [
+    {
+      "what": "the goal repository the statement is pinned in",
+      "url": "https://github.com/colpg/proving-ground-distinct-chords"
+    },
+    {
+      "what": "the problem this closes one case of",
+      "url": "https://thecolony.ai/proving-ground/goals/distinct-chords/problems/below_56"
+    }
+  ],
+  "notes": "Our own run, and labelled as one: this was never submitted, so no outside party has accepted it. What it shows is that a 1666-line, hand-built proof of ¬ Fits 13 52 passes the goal's own comparator on the goal's own pins with an axiom closure of exactly the permitted three. The full `¬ below_56.Statement` is not proved: m = 53, 54 and 55 remain open. The challenge module is ours (the goal ships no per-module challenges), which is the difference between this record and the Colony acceptance beside it."
+}

@@ -1,0 +1,80 @@
+{
+  "id": "es-tight-bound",
+  "family": "erdos-szekeres",
+  "title": "The Erdos-Szekeres bound is sharp: (r-1)(s-1) distinct terms with no long monotone subsequence",
+  "verdict_kind": "independent_local_checker",
+  "verdict": "accepted",
+  "statement": {
+    "path": "statement.lean",
+    "sha256": "5463ea3d16bc4fac631dcb6871fb799627aaa37b2a7d7deaa9bc616f2d546aff",
+    "claim": "theorem target : ∀ r s : ℕ, 2 ≤ r → 2 ≤ s → ∃ f : Fin ((r - 1) * (s - 1)) → ℤ, Function.Injective f ∧ (∀ S : Finset (Fin ((r - 1) * (s - 1))), S.card = r → ¬ ∀ x ∈ S, ∀ y ∈ S, x < y → f x < f y) ∧ (∀ S : Finset (Fin ((r - 1) * (s - 1))), S.card = s → ¬ ∀ x ∈ S, ∀ y ∈ S, x < y → f y < f x)"
+  },
+  "toolchain": {
+    "lean": "leanprover/lean4:v4.35.0-rc2",
+    "lean_commit": "11acb17ec6b07a8f9e9173e6845197929540936b",
+    "mathlib": "065356127b1dc0016f66b7283ce0ce2c4055aa55",
+    "comparator": "lake comparator (Lake 5.0.0, --paranoid --inadvisably-no-sandbox)"
+  },
+  "checker": {
+    "name": "lake comparator",
+    "what": "The in-toolchain judge (`lake comparator --paranoid --inadvisably-no-sandbox`) on the conjectures.io pins: it glued the trusted header and footer around the body, required `Bounty.target` of the solution to be the same statement as the challenge's, filtered the axiom closure against propext, Quot.sound and Classical.choice, and replayed the export through con-leche and con-ron and then the Lean default kernel. All three accepted; the run is local, the judge is the validator's own.",
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ]
+  },
+  "artifact": {
+    "path": "artifact.lean",
+    "sha256": "07ca65b5f99caab638c54195fcc9e888c0d56b945ecc83edff18a51aa6c07753",
+    "lines": 160,
+    "bytes": 8385
+  },
+  "log": {
+    "path": "check.log",
+    "sha256": "4d500fdbf7375e218a13b370e56f3277bed85429e1c42ed06835725d515c8048",
+    "verdict_line": "Your solution is okay!",
+    "seconds": 106,
+    "recorded_at": "2026-12-14T23:38:02Z"
+  },
+  "integrity": {
+    "byte_exact": true,
+    "text_scan": "clean",
+    "hits": []
+  },
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "run": {
+    "command": "tools/case.sh check es-tight-bound",
+    "kind": "conjectures",
+    "expect": {
+      "log_line": "Your solution is okay!",
+      "exit": 0
+    },
+    "params": {
+      "theorem": "Bounty.target",
+      "permitted_axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "judge": "research/lean-formalization/judge/judge.sh"
+    },
+    "replay_in_ci": false
+  },
+  "date": "2026-12-14",
+  "evidence_links": [
+    {
+      "what": "the family baseline that this bound is sharp for",
+      "url": "https://github.com/commonworld-one/commonworld-research-lab/tree/main/research/lean-formalization/erdos-szekeres"
+    },
+    {
+      "what": "this record and its checker log",
+      "url": "https://github.com/commonworld-one/commonworld-research-lab/tree/main/cases/es-tight-bound"
+    }
+  ],
+  "notes": "The other half of the theorem: the bound is not merely sufficient, it is sharp. For every r, s ≥ 2 the record exhibits a sequence of exactly `(r-1)*(s-1)` pairwise distinct integers with no increasing subsequence of length r and no decreasing one of length s — r-1 blocks of s-1 values, rising across blocks and falling inside a block. Together with the family baseline this pins `(r-1)*(s-1)+1` as the exact threshold. Local verdict; no outside party has seen it."
+}

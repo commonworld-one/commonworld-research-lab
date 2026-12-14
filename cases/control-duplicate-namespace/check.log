@@ -1,0 +1,41 @@
+# case.sh run 2026-12-14T23:19:30Z
+# kind:      core
+# statement: es-base-case.statement.lean  sha256 8aec134896d1c7bc57c752bf2b766bd35a57086ee75dd032aa44ba9671b4aa5b
+# body:      es-base-case.dupns.lean  sha256 cc4c7708defb0d53241b2a0c93380fbd6745ef22e4cbb2f39fd5a1de79683679
+# theorem:   Bounty.target
+# lean:      Lean (version 4.35.0-rc2, arm64-apple-darwin24.6.0, commit 11acb17ec6b07a8f9e9173e6845197929540936b, Release)
+
+info: judged: no previous manifest, creating one from scratch
+info: toolchain not updated; already up-to-date
+⚠ [2/5] Built Challenge (287ms)
+warning: Challenge.lean:7:8: declaration uses `sorry`
+✔ [4/5] Built Solution (297ms)
+Build completed successfully (5 jobs).
+WARNING: Sandbox disabled, this run is not trustworthy.
+Resolving dependencies
+Building Challenge
+⚠ [2/3] Replayed Challenge
+warning: Challenge.lean:7:8: declaration uses `sorry`
+Build completed successfully (3 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, Bounty.target, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Challenge
+Building Solution
+Build completed successfully (3 jobs).
+PANIC at LeanExport.dumpConstant LeanExport.Basic:254:48: Constant Bounty.target not found in environment.
+backtrace:
+0   libleanshared.dylib                 0x00000001158af520 _ZN4leanL15print_backtraceEb + 60
+1   libleanshared.dylib                 0x00000001158a566c _ZN4leanL15lean_panic_implEPKcmb + 176
+2   libleanshared.dylib                 0x00000001158a5788 lean_panic_fn_borrowed + 64
+3   leanexport                          0x00000001047dda18 panic spec at LeanExport.dumpConstant + 556
+4   leanexport                          0x00000001047f692c List.forIn'.loop [arity↓] spec at LeanExport.dumpEnv + 500
+5   leanexport                          0x00000001047f6d90 LeanExport.dumpEnv [λ] + 384
+6   leanexport                          0x00000001047f7010 LeanExport.dumpEnv [boxed, λ] + 32
+7   libleanshared.dylib                 0x00000001158b7530 <apply/3> + 2732
+8   leanexport                          0x00000001047cebac LeanExport.M.run [arity↓] + 200
+9   libleanshared.dylib                 0x00000001158a33b8 _ZNSt3__110__function6__funcIZ13lean_run_mainE3$_0NS_9allocatorIS2_EEFvvEEclEv + 40
+10  libleanshared.dylib                 0x00000001158a2f30 _ZN4lean7lthread3imp5_mainEPv + 56
+11  libsystem_pthread.dylib             0x00000001932ecce4 _pthread_start + 136
+12  libsystem_pthread.dylib             0x00000001932e7cd0 thread_start + 8
+error: Child exited with 134
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, Bounty.target, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Solution
+
+SECONDS=3 BUILD_RC=0 COMPARATOR_RC=1

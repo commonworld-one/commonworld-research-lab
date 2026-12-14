@@ -1,0 +1,86 @@
+#!/usr/bin/env bash
+# verify-cases.sh [--ci] — the corpus gate.
+#
+#   tools/verify-cases.sh          validate, check every hash, replay where the toolchain is present
+#   tools/verify-cases.sh --ci     the same, but only replay the two negative controls, which are
+#                                  the cases cheap enough and public enough to rebuild in CI
+#
+# Three gates, all blocking:
+#   1. every cases/<id>/case.json validates against cases/schema.json
+#   2. cases/index.json is exactly what the records on disk generate
+#   3. tools/case.sh check --all: statement, artifact and log hashes, artifact line and byte
+#      counts, the verdict line in the log, archived external responses, and a fresh checker run
+#      for every case whose toolchain is on this machine (under --ci: both negative controls).
+#
+# A negative control is a case whose recorded outcome is a refusal: if the checker starts accepting
+# it, this script fails. Both controls must be present and must actually replay under --ci; a corpus
+# that silently stops testing them is not a corpus.
+set -uo pipefail
+
+ROOT=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
+CI=0
+[[ "${1:-}" == "--ci" ]] && CI=1
+
+echo "== schema and index"
+python3 - "$ROOT" <<'PY' || exit 1
+import json, os, sys
+root = sys.argv[1]
+try:
+    import jsonschema
+except ImportError:
+    sys.exit("verify-cases.sh: needs the jsonschema module "
+             "(python3 -m pip install jsonschema)")
+schema = json.load(open(os.path.join(root, "cases", "schema.json"), encoding="utf-8"))
+validator = jsonschema.Draft202012Validator(schema)
+cases_dir = os.path.join(root, "cases")
+ids = sorted(d for d in os.listdir(cases_dir)
+             if os.path.isfile(os.path.join(cases_dir, d, "case.json")))
+if not ids:
+    sys.exit("verify-cases.sh: no case records found under cases/")
+bad = 0
+for cid in ids:
+    rec = json.load(open(os.path.join(cases_dir, cid, "case.json"), encoding="utf-8"))
+    for err in sorted(validator.iter_errors(rec), key=lambda e: list(e.path)):
+        print("  %s: %s (%s)" % (cid, err.message, "/".join(map(str, err.path)) or "record"))
+        bad += 1
+    if rec["id"] != cid:
+        print("  %s: record id is %r, directory name is %r" % (cid, rec["id"], cid)); bad += 1
+if bad:
+    sys.exit("verify-cases.sh: %d schema problem(s)" % bad)
+print("  %d records valid against cases/schema.json" % len(ids))
+
+index = json.load(open(os.path.join(cases_dir, "index.json"), encoding="utf-8"))
+if index["count"] != len(ids):
+    sys.exit("verify-cases.sh: index.json says %d cases, disk has %d"
+             % (index["count"], len(ids)))
+for row in index["cases"]:
+    rec = json.load(open(os.path.join(cases_dir, row["id"], "case.json"), encoding="utf-8"))
+    for key, path in (("statement_sha256", ("statement", "sha256")),
+                      ("log_verdict_line", ("log", "verdict_line"))):
+        want = rec[path[0]][path[1]]
+        if row[key] != want:
+            sys.exit("verify-cases.sh: index.json drifted for %s: %s" % (row["id"], key))
+    if row["artifact"]["sha256"] != rec["artifact"]["sha256"]:
+        sys.exit("verify-cases.sh: index.json drifted for %s: artifact sha256" % row["id"])
+print("  index.json agrees with the %d records" % len(ids))
+PY
+[[ $? -eq 0 ]] || exit 1
+
+echo
+echo "== hashes, verdict lines and replays"
+if [[ $CI -eq 1 ]]; then
+  for cid in control-sorry control-duplicate-namespace; do
+    if [[ ! -f "$ROOT/cases/$cid/case.json" ]]; then
+      echo "verify-cases.sh: negative control $cid is missing" >&2; exit 1
+    fi
+    if [[ "$(python3 -c "import json,sys;print(json.load(open(sys.argv[1]))['verdict_kind'])" \
+          "$ROOT/cases/$cid/case.json")" != "negative_control" ]]; then
+      echo "verify-cases.sh: $cid is not recorded as a negative control" >&2; exit 1
+    fi
+  done
+  bash "$ROOT/tools/case.sh" check control-sorry control-duplicate-namespace --replay || exit 1
+  echo
+  bash "$ROOT/tools/case.sh" check --all --no-replay || exit 1
+else
+  bash "$ROOT/tools/case.sh" check --all || exit 1
+fi

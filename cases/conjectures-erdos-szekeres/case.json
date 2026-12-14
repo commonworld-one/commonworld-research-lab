@@ -1,0 +1,79 @@
+{
+  "id": "conjectures-erdos-szekeres",
+  "family": "erdos-szekeres",
+  "title": "Erdos-Szekeres (1935) formalized from scratch and accepted by the validator's own kernel",
+  "verdict_kind": "independent_local_checker",
+  "verdict": "accepted",
+  "statement": {
+    "path": "statement.lean",
+    "sha256": "fb910ea90f6d46ef5611b7465b2b309d4a4fe9cab5a3addb60b47c451e689edc",
+    "claim": "theorem target : ∀ (n : ℕ) (f : Fin n → ℤ), Function.Injective f → ∀ r s : ℕ, 2 ≤ r → 2 ≤ s → (r - 1) * (s - 1) < n → (∃ S : Finset (Fin n), S.card = r ∧ ∀ x ∈ S, ∀ y ∈ S, x < y → f x < f y) ∨ (∃ S : Finset (Fin n), S.card = s ∧ ∀ x ∈ S, ∀ y ∈ S, x < y → f y < f x)"
+  },
+  "toolchain": {
+    "lean": "leanprover/lean4:v4.35.0-rc2",
+    "lean_commit": "11acb17ec6b07a8f9e9173e6845197929540936b",
+    "mathlib": "065356127b1dc0016f66b7283ce0ce2c4055aa55",
+    "comparator": "lake comparator (Lake 5.0.0, conjectures.io validator pins, --inadvisably-no-sandbox)"
+  },
+  "checker": {
+    "name": "lake comparator",
+    "what": "The in-toolchain judge that conjectures.io's validator runs, on its pins: it glued the validator's trusted header and footer around the submitted body, required Bounty.target of the solution to be the challenge's statement, filtered the axiom closure against propext, Quot.sound and Classical.choice, and replayed the export through the Lean default kernel. The run was ours; the judge was theirs.",
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ]
+  },
+  "artifact": {
+    "path": "artifact.lean",
+    "sha256": "3c9cd917e52f7a94db25ea21494a449c6251f291172e88bf1057489fe98b7571",
+    "lines": 274,
+    "bytes": 10876
+  },
+  "log": {
+    "path": "check.log",
+    "sha256": "22d3d2d564f421de163ec2c18aaacaddfecbd74119136ef7ec5da02c77bfc49c",
+    "verdict_line": "Your solution is okay!",
+    "seconds": 548,
+    "recorded_at": "2026-12-14T20:14:21Z"
+  },
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "integrity": {
+    "byte_exact": true,
+    "text_scan": "clean",
+    "hits": []
+  },
+  "run": {
+    "command": "tools/case.sh check conjectures-erdos-szekeres",
+    "kind": "conjectures",
+    "expect": {
+      "log_line": "Your solution is okay!",
+      "exit": 0
+    },
+    "params": {
+      "theorem": "Bounty.target",
+      "permitted_axioms": "[\"propext\", \"Quot.sound\", \"Classical.choice\"]",
+      "judge": "research/lean-formalization/judge/judge.sh"
+    },
+    "replay_in_ci": false
+  },
+  "date": "2026-12-14",
+  "evidence_links": [
+    {
+      "what": "the statement and the body, with both judge logs",
+      "url": "https://github.com/commonworld-one/commonworld-research-lab/tree/main/research/lean-formalization/erdos-szekeres"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "evidence/judge-run1-rejected-namespace.txt",
+      "sha256": "7a75fb9c1e555ca53ab4375ccdbb078204f616234a9152a022716ad7a192efb3",
+      "what": "the first run: right proof, duplicate namespace Bounty, PANIC on the missing constant"
+    }
+  ],
+  "notes": "Recorded as a local check, not an external acceptance: the judge is the external validator's own comparator on its pins, but the run was ours and no outside party ever recorded this statement — the session it came from submitted nothing and spent no credit. Calling it external would put a claim in the corpus that no log supports. The 548 s is the comparator replaying the pinned graph; the proof itself elaborates in about two minutes. The axiom list is the comparator's permitted set, not a captured `#print axioms` line: the transcript shows the export filter but not the axiom query."
+}

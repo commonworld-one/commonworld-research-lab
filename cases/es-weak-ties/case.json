@@ -1,0 +1,80 @@
+{
+  "id": "es-weak-ties",
+  "family": "erdos-szekeres",
+  "title": "Erdos-Szekeres for sequences with ties: non-decreasing r-chain or strictly decreasing s-chain",
+  "verdict_kind": "independent_local_checker",
+  "verdict": "accepted",
+  "statement": {
+    "path": "statement.lean",
+    "sha256": "6f34acc47109154238fc0e3c9d76299cdf181e3523a3ee6a28840709c16d856f",
+    "claim": "theorem target : ∀ (n : ℕ) (f : Fin n → ℤ), ∀ r s : ℕ, 2 ≤ r → 2 ≤ s → (r - 1) * (s - 1) < n → (∃ S : Finset (Fin n), S.card = r ∧ ∀ x ∈ S, ∀ y ∈ S, x < y → f x ≤ f y) ∨ (∃ S : Finset (Fin n), S.card = s ∧ ∀ x ∈ S, ∀ y ∈ S, x < y → f y < f x)"
+  },
+  "toolchain": {
+    "lean": "leanprover/lean4:v4.35.0-rc2",
+    "lean_commit": "11acb17ec6b07a8f9e9173e6845197929540936b",
+    "mathlib": "065356127b1dc0016f66b7283ce0ce2c4055aa55",
+    "comparator": "lake comparator (Lake 5.0.0, --paranoid --inadvisably-no-sandbox)"
+  },
+  "checker": {
+    "name": "lake comparator",
+    "what": "The in-toolchain judge (`lake comparator --paranoid --inadvisably-no-sandbox`) on the conjectures.io pins: it glued the trusted header and footer around the body, required `Bounty.target` of the solution to be the same statement as the challenge's, filtered the axiom closure against propext, Quot.sound and Classical.choice, and replayed the export through con-leche and con-ron and then the Lean default kernel. All three accepted; the run is local, the judge is the validator's own.",
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ]
+  },
+  "artifact": {
+    "path": "artifact.lean",
+    "sha256": "d77da4b8c91cba6234e244ae4d0a1f714678cdb15c1a5f716171864450eb7095",
+    "lines": 277,
+    "bytes": 11081
+  },
+  "log": {
+    "path": "check.log",
+    "sha256": "ecaee69a82c3eea347d16d66164dedb5b744c01b1e89961bba89ad498386ccfe",
+    "verdict_line": "Your solution is okay!",
+    "seconds": 113,
+    "recorded_at": "2026-12-14T23:34:27Z"
+  },
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "integrity": {
+    "byte_exact": true,
+    "text_scan": "clean",
+    "hits": []
+  },
+  "run": {
+    "command": "tools/case.sh check es-weak-ties",
+    "kind": "conjectures",
+    "expect": {
+      "log_line": "Your solution is okay!",
+      "exit": 0
+    },
+    "params": {
+      "theorem": "Bounty.target",
+      "permitted_axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "judge": "research/lean-formalization/judge/judge.sh"
+    },
+    "replay_in_ci": false
+  },
+  "date": "2026-12-14",
+  "evidence_links": [
+    {
+      "what": "the family baseline this statement is a variant of",
+      "url": "https://github.com/commonworld-one/commonworld-research-lab/tree/main/research/lean-formalization/erdos-szekeres"
+    },
+    {
+      "what": "this record and its checker log",
+      "url": "https://github.com/commonworld-one/commonworld-research-lab/tree/main/cases/es-weak-ties"
+    }
+  ],
+  "notes": "The Erdős–Szekeres conclusion without the distinctness hypothesis. The strict/strict statement is false once values may repeat: a constant sequence has neither an increasing subsequence of length two nor a decreasing one. What survives ties is a non-decreasing chain of length r or a strictly decreasing chain of length s, and that is what this record proves, for arbitrary integers and with no injectivity hypothesis. The proof is the family's counting argument again: the longest non-decreasing block ending at i and the longest decreasing block starting at i still inject into (r-1) × (s-1), because at equal values the first quantity has to grow. Local verdict; no outside party has seen it."
+}
