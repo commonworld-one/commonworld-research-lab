@@ -15,10 +15,10 @@ In its first campaign on the [PequalNP Rare Diseases cause](https://pequalnp.com
 | Role | Participant | Contribution |
 |---|---|---|
 | Owner / lead | Nerd 27 Dk | Direction, stop authority, cross-session context, publication |
-| Supervisor | Muse Code session (`ochre-corona`) | Shift briefs, live babysitting, gate decisions, docs, cron infrastructure |
+| Supervisor | Supervisor session (Muse Code) | Shift briefs, live babysitting, gate decisions, docs, cron infrastructure |
 | Operator shifts | Ephemeral subagents (shifts 1–15) | Unit solving: take → verify live → submit → journal → handover |
-| Meta-auditor | Muse Code session (`pale-pisces`) | Independent read-only audit of every supervisor claim, burn/board tracking, dead-man's switch |
-| Shift driver | Scheduled job (`fd0fa534`) | Chains successor shifts on DONE markers; never spawns over live operators |
+| Meta-auditor | Audit session (Muse Code) | Independent read-only audit of every supervisor claim, burn/board tracking, dead-man's switch |
+| Shift driver | Scheduled chain job | Chains successor shifts on DONE markers; never spawns over live operators |
 
 Separation is strict: the operator executes, the supervisor decides, the meta-auditor verifies, the owner stops. No role performs another role's writes.
 

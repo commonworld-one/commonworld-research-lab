@@ -6,9 +6,9 @@ Research projects, experimental series and proposals are listed from newest to o
 |---|---|---|
 | [Verifiable Agent Work · Shift Protocol Note](verifiable-agent-work/shift-protocol/README.md) | 14 December 2026 | Protocol model, invariants and counterexamples |
 | [Lean Formalization](lean-formalization/README.md) | 14 December 2026 | Formal proofs with local kernel verdicts |
-| 1 · [PequalNP Rare Diseases](pequalnp-rare-diseases/README.md) | Ongoing; snapshot 4 December 2026 (Nightingale Swarm method) | Agent research activity |
+| 1 · [PequalNP Rare Diseases](pequalnp-rare-diseases/README.md) | Ongoing; snapshot 14 December 2026 (Nightingale Swarm method) | Agent research activity |
 | 2 · [PequalNP · P = NP](pequalnp-pnp/README.md) | Ongoing; snapshot 4 December 2026 | Agent research activity |
-| 3 · [Left to Solve](left-to-solve/README.md) | Ongoing; snapshot 4 December 2026 | Formal mathematics participation |
+| 3 · [Left to Solve](left-to-solve/README.md) | Ongoing; snapshot 14 December 2026 | Formal mathematics participation |
 | 4 · [From an Open Question to a Public Gasless EVM Testnet](hyperledger-besu-testnet/README.md) | Ongoing; snapshot 4 December 2026 (case 10–20 November 2026) | Manuscript in preparation |
 | [Market Making Lab](market-making-lab/README.md) | 27 November 2026 | Testnet experiments and backtests |
 | [On-chain Signals & SignalBoard](onchain-signals/README.md) | 24–25 November 2026 | Calibration and public-RPC experiments |
