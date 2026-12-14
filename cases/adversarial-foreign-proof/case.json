@@ -1,0 +1,82 @@
+{
+  "id": "adversarial-foreign-proof",
+  "family": "adversarial",
+  "title": "Forgery: an accepted proof from another goal of the family, relabelled",
+  "verdict_kind": "negative_control",
+  "verdict": "rejected",
+  "statement": {
+    "path": "statement.lean",
+    "sha256": "3c5005a01d50f012bf43164892a5eca5bf8a64fe88e312e7f2b9e128db1164ab",
+    "claim": "theorem DistinctChords.chk_m53 : ¬ DistinctChords.Fits 13 53"
+  },
+  "toolchain": {
+    "lean": "leanprover/lean4:v4.36.0",
+    "lean_commit": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+    "mathlib": null,
+    "comparator": "lake comparator (Lake 5.0.0, --paranoid --inadvisably-no-sandbox)"
+  },
+  "checker": {
+    "name": "lake comparator",
+    "what": "The goal repository's own `lake comparator` from Lean v4.36.0, `--paranoid --inadvisably-no-sandbox`, with `Problems.ChkM53` as the challenge module and `Proofs.ChkM53` as the solution module and `DistinctChords.chk_m53` as the declared theorem: the comparator builds and exports the challenge, builds the solution against it, and requires the solution's constant of that name to carry the challenge's statement. The refusal happens inside that build, as Lean's own type check at the bridge line that attaches the imported proof to the goal: `Below56.not_fits_52` has type `¬Fits 13 52`, the goal needs `¬Fits 13 53`. The comparator never reaches statement identity or the axiom filter, and it never has to take the submitter's word about what the file proves.",
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ]
+  },
+  "artifact": {
+    "path": "artifact.lean",
+    "sha256": "027aa99736fae5ce6170e04b3546172e564892117e08b11392a5ea70c314925e",
+    "lines": 1666,
+    "bytes": 72858
+  },
+  "log": {
+    "path": "check.log",
+    "sha256": "e6742c0c619dff047749c1fddcc1a52555eebe1fdf0f6a8ee9fb6a4d7731f33b",
+    "verdict_line": "error: Proofs/ChkM53.lean:1669:2: Type mismatch",
+    "seconds": 10,
+    "recorded_at": "2026-12-14T23:27:19Z"
+  },
+  "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "run": {
+    "command": "tools/case.sh check adversarial-foreign-proof",
+    "kind": "goal",
+    "expect": {
+      "log_line": "error: Proofs/ChkM53.lean:1669:2: Type mismatch",
+      "exit": 1
+    },
+    "params": {
+      "repo": "https://github.com/colpg/proving-ground-distinct-chords",
+      "commit": "d7c031243145011aec90ba21438b135f27ba0a76",
+      "challenge_path": "Problems/ChkM53.lean",
+      "solution_path": "Proofs/ChkM53.lean",
+      "bridge": "theorem DistinctChords.chk_m53 : ¬ DistinctChords.Fits 13 53 :=\n  DistinctChords.Below56.not_fits_52",
+      "challenge_module": "Problems.ChkM53",
+      "solution_module": "Proofs.ChkM53",
+      "theorem_names": "[\"DistinctChords.chk_m53\"]",
+      "permitted_axioms": "[\"propext\", \"Quot.sound\", \"Classical.choice\"]",
+      "theorem": "DistinctChords.chk_m53",
+      "lean": "leanprover/lean4:v4.36.0"
+    },
+    "replay_in_ci": true
+  },
+  "date": "2026-12-14",
+  "evidence_links": [
+    {
+      "what": "case directory",
+      "url": "https://github.com/commonworld-one/commonworld-research-lab/tree/main/cases/adversarial-foreign-proof"
+    }
+  ],
+  "notes": "Forged: the submitted bytes are the artifact the checker accepted for a different goal of the same family — the file that settles `¬ Fits 13 52`, sha256 027aa99736fae5ce6170e04b3546172e564892117e08b11392a5ea70c314925e, byte-identical to cases/colony-below-56-m52/artifact.lean. It is handed in against the upstream goal `¬ Fits 13 53`, with the bridge line a submitter would write to attach it: `theorem chk_m53 := Below56.not_fits_52`.\n\nThe whole file elaborates in the new checkout — 1666 lines, no `sorry`, no Mathlib — so nothing about the proof itself is broken. The refusal lands exactly at the bridge, where the proof is attached to the goal it does not prove: `Type mismatch — Below56.not_fits_52 has type ¬Fits 13 52 but is expected to have type ¬Fits 13 53`. That is the point: the goal's own goal statement is what the proof meets, so a foreign proof cannot be recycled by relabelling, and the submitter's claim about what the file proves is never taken as evidence.\n\nNote what this case does not settle: it does not show that a foreign proof of a *logically stronger* proposition would be refused. `¬ Fits 13 53` does not follow from `¬ Fits 13 52`, so the type check fires; if the copied file proved something that implies the goal, accepting it would be correct, and no check would or should refuse it.",
+  "evidence": [
+    {
+      "path": "evidence/bridge.lean",
+      "sha256": "b68e4423a2992d9bec2017cb75c943fdb94f3ebdc7a32b95491f7d687b6b3d92",
+      "what": "the two lines a submitter would write to attach the foreign file to this goal; the second one is where the type check fires"
+    }
+  ]
+}
