@@ -7,6 +7,11 @@
 # Prints the verdict on stdout and writes the full log to <run-dir>/judge.log.
 # Exit 0 = kernel accepts the solution, 1 = rejected, 2 = setup problem.
 #
+# ACCEPTED needs both halves of the comparator's answer: the success marker in its output AND
+# exit status 0. The marker alone is not evidence -- a submitted body can print that string
+# itself (e.g. via #eval IO.println) and then fail. A marker seen with a non-zero comparator
+# status is reported as INCONSISTENT and is not an acceptance.
+#
 # Environment:
 #   FC         formal-conjectures checkout on the pins   (default ~/.capy/work/cj/fc)
 #   VALIDATOR  conjectures-validator checkout (for lean/TaskSupport.lean)
@@ -126,12 +131,16 @@ fi
 cd "$run" || exit 2
 start=$(date +%s)
 lake build Challenge >> judge.log 2>&1
+build_rc=$?
 lake comparator --config comparator.json --inadvisably-no-sandbox >> judge.log 2>&1
 rc=$?
-echo "SECONDS=$(( $(date +%s) - start )) COMPARATOR_RC=$rc" >> judge.log
+echo "SECONDS=$(( $(date +%s) - start )) BUILD_RC=$build_rc COMPARATOR_RC=$rc" >> judge.log
 
-if grep -q 'Your solution is okay!' judge.log; then
+if grep -q 'Your solution is okay!' judge.log && [[ $rc -eq 0 && $build_rc -eq 0 ]]; then
   verdict=ACCEPTED
+elif grep -q 'Your solution is okay!' judge.log; then
+  verdict="INCONSISTENT (marker seen, comparator rc=$rc)"
+  [[ $build_rc -ne 0 ]] && verdict="INCONSISTENT (marker seen, comparator rc=$rc, build rc=$build_rc)"
 elif grep -q "Illegal axiom detected" judge.log; then
   verdict="REJECTED (axiom)"
 elif grep -q 'error' judge.log; then

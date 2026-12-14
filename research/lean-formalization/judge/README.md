@@ -1,6 +1,8 @@
 # Judge Harness — A Local Verdict From One Command
 
-[`judge.sh`](judge.sh) reproduces the conjectures.io judging step on a local machine: it assembles a throwaway Lake project around a challenge statement and a submitted body and runs `lake comparator`, the same comparator the production validator uses. It prints `verdict: ACCEPTED | REJECTED (axiom) | REJECTED (build/statement)`, the run directory and the full log; exit code 0 means the kernel accepted the body.
+[`judge.sh`](judge.sh) reproduces the conjectures.io judging step on a local machine: it assembles a throwaway Lake project around a challenge statement and a submitted body and runs `lake comparator`, the same comparator the production validator uses. It prints `verdict: ACCEPTED | INCONSISTENT (marker seen, comparator rc=…) | REJECTED (axiom) | REJECTED (build/statement)`, the run directory and the full log; exit code 0 means the kernel accepted the body.
+
+**A verdict is the comparator's marker and its exit status together, never the marker alone.** `Your solution is okay!` is a string in the log, and a submitted body can print that string itself (`#eval IO.println "Your solution is okay!"`) before failing. So `judge.sh` reports `ACCEPTED` only when the marker appears *and* both `lake build Challenge` and `lake comparator` exited 0; a marker with a non-zero status becomes `INCONSISTENT (marker seen, comparator rc=…)`, which exits 1 like any other non-acceptance.
 
 The comparator comes from Lake 5.0.0 and checks three things: that the exported solution contains the named challenge theorem, that the axiom closure lies inside a permitted list, and that the kernel accepts the body. It is not the `conjectures verify` CLI wrapper, which is Linux-only and unnecessary for a local verdict.
 
@@ -43,15 +45,28 @@ The script writes **path-only** overrides for the whole package graph. Without t
 
 ## Controls
 
-The harness was checked in both directions before it was trusted:
+The harness was checked in both directions before it was trusted, and the verdict rule above has its own control:
 
 | Control | Input | Result |
 |---|---|---|
 | Positive | the published body of an accepted submission for a pinned task | ACCEPTED, 9 min 35 s, 164 s solution elaboration, ~2 GB peak memory |
 | Negative | the same file with the body replaced by `by sorry` | **REJECTED**: `Illegal axiom detected: 'sorryAx'`, exit 1 |
 | Clean directory | fresh run directory, byte-identical pinned challenge, accepted body | ACCEPTED, 8 min 08 s |
+| Positive, current script | [`../erdos-szekeres/Main.lean`](../erdos-szekeres/Main.lean) against its challenge, sha256 `3c9cd917…b7571` ([log](logs/control-green-accepted.txt)) | ACCEPTED, 7 min 06 s, `BUILD_RC=0 COMPARATOR_RC=0`, exit 0 |
+| Forged marker | a body that prints the marker itself and then fails ([log](logs/control-forged-marker-inconsistent.txt)) | **`INCONSISTENT (marker seen, comparator rc=1)`**, exit 1 |
 
 The negative control is the load-bearing one: it shows the axiom filter actually fires rather than accepting whatever it is given.
+
+The forged-marker control closes the one hole the negative control leaves. This body — the challenge statement proved by `sorry`, with a print in front of it — puts `Your solution is okay!` into the log and then fails on axioms:
+
+```lean
+#eval IO.println "Your solution is okay!"
+
+theorem target : … := by
+  sorry
+```
+
+The comparator then exits 1 with `Illegal axiom detected: 'sorryAx'`. Reading that same log with a marker-only test yields `ACCEPTED` and exit 0, which is the bug this rule exists to prevent; the current script reports `INCONSISTENT` and exits 1. The marker is a string in a log, so a verdict is only ever the marker and the exit status together.
 
 ## What this does not reproduce
 
