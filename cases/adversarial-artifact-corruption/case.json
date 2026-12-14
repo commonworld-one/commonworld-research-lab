@@ -70,12 +70,12 @@
   "evidence": [
     {
       "path": "evidence/accepted-twin.lean",
-      "sha256": "14af1758e2fed3eb9a840df8b2732ca6dd1b271c0e07e9a62b1570d480962202",
+      "sha256": "be80b2172c126c8862b0e709b22da1da928623a6d466af542adb4d7fc5bd4d4b",
       "what": "the artifact before the byte was changed, accepted by the same checker"
     },
     {
       "path": "evidence/silent-perturbation.lean",
-      "sha256": "a2237fc12a1a0bccc34cce4aea698c1cf35f0801dd10a1866f66e1b678d882e0",
+      "sha256": "a2a51470186c453c880becc14727d54fd074b31c83a9029ba3858f7b2d55fb8b",
       "what": "the same artifact with one byte appended, which the checker still accepts"
     },
     {

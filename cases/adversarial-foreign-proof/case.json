@@ -80,7 +80,7 @@
   "evidence": [
     {
       "path": "evidence/bridge.lean",
-      "sha256": "b68e4423a2992d9bec2017cb75c943fdb94f3ebdc7a32b95491f7d687b6b3d92",
+      "sha256": "aa87c2b7b45520f05299ea7c30573e2177b0d136e082a00fa64f4f9cb6fd1513",
       "what": "the two lines a submitter would write to attach the foreign file to this goal; the second one is where the type check fires"
     }
   ]

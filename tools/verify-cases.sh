@@ -49,19 +49,21 @@ if bad:
     sys.exit("verify-cases.sh: %d schema problem(s)" % bad)
 print("  %d records valid against cases/schema.json" % len(ids))
 
-index = json.load(open(os.path.join(cases_dir, "index.json"), encoding="utf-8"))
+# The index is compared whole, against what the records generate right now: a row deleted while
+# the count stays put, or a verdict relabelled in a record, is drift and must not pass.
+import subprocess
+fresh = subprocess.run(["bash", os.path.join(root, "tools", "case.sh"), "index", "--stdout"],
+                       capture_output=True, text=True)
+if fresh.returncode != 0:
+    sys.exit("verify-cases.sh: could not regenerate the index: " + fresh.stderr.strip())
+on_disk = open(os.path.join(cases_dir, "index.json"), encoding="utf-8").read()
+if fresh.stdout != on_disk:
+    sys.exit("verify-cases.sh: index.json is not what the records generate; run "
+             "tools/case.sh index")
+index = json.loads(on_disk)
 if index["count"] != len(ids):
     sys.exit("verify-cases.sh: index.json says %d cases, disk has %d"
              % (index["count"], len(ids)))
-for row in index["cases"]:
-    rec = json.load(open(os.path.join(cases_dir, row["id"], "case.json"), encoding="utf-8"))
-    for key, path in (("statement_sha256", ("statement", "sha256")),
-                      ("log_verdict_line", ("log", "verdict_line"))):
-        want = rec[path[0]][path[1]]
-        if row[key] != want:
-            sys.exit("verify-cases.sh: index.json drifted for %s: %s" % (row["id"], key))
-    if row["artifact"]["sha256"] != rec["artifact"]["sha256"]:
-        sys.exit("verify-cases.sh: index.json drifted for %s: artifact sha256" % row["id"])
 print("  index.json agrees with the %d records" % len(ids))
 PY
 [[ $? -eq 0 ]] || exit 1

@@ -13,11 +13,11 @@
     "lean": "leanprover/lean4:v4.35.0-rc2",
     "lean_commit": "11acb17ec6b07a8f9e9173e6845197929540936b",
     "mathlib": "065356127b1dc0016f66b7283ce0ce2c4055aa55",
-    "comparator": "lake comparator (Lake 5.0.0, --paranoid --inadvisably-no-sandbox)"
+    "comparator": "lake comparator (Lake 5.0.0, --inadvisably-no-sandbox): the Lean default kernel only, because the conjectures harness does not pass --paranoid"
   },
   "checker": {
     "name": "lake comparator",
-    "what": "The in-toolchain judge (`lake comparator --paranoid --inadvisably-no-sandbox`) on the conjectures.io pins: it glued the trusted header and footer around the body, required `Bounty.target` of the solution to be the same statement as the challenge's, filtered the axiom closure against propext, Quot.sound and Classical.choice, and replayed the export through con-leche and con-ron and then the Lean default kernel. All three accepted; the run is local, the judge is the validator's own.",
+    "what": "The in-toolchain judge run the way research/lean-formalization/judge/judge.sh runs it, on the conjectures.io pins: it glued the trusted header and footer around the body, required `Bounty.target` of the solution to be the same statement as the challenge's, filtered the axiom closure against propext, Quot.sound and Classical.choice, and replayed the export through the Lean default kernel. That harness does not pass --paranoid, so con-leche and con-ron did not run for this record and the log shows the default kernel alone. The run is local; the judge is the validator's own.",
     "permitted_axioms": [
       "propext",
       "Quot.sound",
@@ -76,5 +76,5 @@
       "url": "https://github.com/commonworld-one/commonworld-research-lab/tree/main/cases/es-tight-bound"
     }
   ],
-  "notes": "The other half of the theorem: the bound is not merely sufficient, it is sharp. For every r, s ≥ 2 the record exhibits a sequence of exactly `(r-1)*(s-1)` pairwise distinct integers with no increasing subsequence of length r and no decreasing one of length s — r-1 blocks of s-1 values, rising across blocks and falling inside a block. Together with the family baseline this pins `(r-1)*(s-1)+1` as the exact threshold. Local verdict; no outside party has seen it."
+  "notes": "The other half of the theorem: the bound is not merely sufficient, it is sharp. For every r, s ≥ 2 the record exhibits a sequence of exactly `(r-1)*(s-1)` pairwise distinct integers with no increasing subsequence of length r and no decreasing one of length s — r-1 blocks of s-1 values, rising across blocks and falling inside a block. Together with the family baseline this pins `(r-1)*(s-1)+1` as the exact threshold. Local verdict; no outside party has seen it. Judged with the conjectures harness, which passes no --paranoid, so the archived log carries the Lean default kernel only."
 }

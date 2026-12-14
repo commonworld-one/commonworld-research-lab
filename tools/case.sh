@@ -486,7 +486,8 @@ bad = []
 
 def meta(p):
     data = open(p, 'rb').read()
-    return hashlib.sha256(data).hexdigest(), data.count(b'\n'), len(data), data.decode('utf-8', 'replace')
+    lines = data.count(b'\n') + (0 if data.endswith(b'\n') else 1)
+    return hashlib.sha256(data).hexdigest(), lines, len(data), data.decode('utf-8', 'replace')
 
 for field in ("statement", "artifact"):
     e = rec[field]; p = os.path.join(d, e["path"])
@@ -587,6 +588,22 @@ cmd_check() {
     fi
 
     if [[ "$do_replay" == 1 && "$kind" != attestation ]]; then
+      # A verdict on a different toolchain is a different verdict, so the pins in the record are
+      # checked before the replay is allowed to count as a reproduction.
+      want_ml=$(jget "$dir/case.json" toolchain.mathlib)
+      if [[ -n "$want_ml" ]]; then
+        have_ml=$(git -C "$FC/.lake/packages/mathlib" rev-parse HEAD 2>/dev/null)
+        if [[ "$have_ml" != "$want_ml" ]]; then
+          echo "FAIL $id: Mathlib is ${have_ml:-absent}, the record pins $want_ml"
+          failures=$((failures+1)); continue
+        fi
+      fi
+      want_lc=$(jget "$dir/case.json" toolchain.lean_commit)
+      have_lc=$(lean_commit "$(jget "$dir/case.json" toolchain.lean)")
+      if [[ -n "$want_lc" && "$have_lc" != "$want_lc" ]]; then
+        echo "FAIL $id: Lean commit is ${have_lc:-unknown}, the record pins $want_lc"
+        failures=$((failures+1)); continue
+      fi
       tmp=$(mktemp -d "${TMPDIR:-/tmp}/case-check-XXXXXX")
       log="$tmp/check.log"
       params=$(jget "$dir/case.json" run.params)
@@ -618,7 +635,9 @@ cmd_check() {
 }
 
 cmd_index() {
-  python3 - "$CASES" <<'PY'
+  local mode="write"
+  [[ "${1:-}" == "--stdout" ]] && mode="stdout"
+  python3 - "$CASES" "$mode" <<'PY'
 import json, os, sys
 root = sys.argv[1]
 rows = []
@@ -637,11 +656,14 @@ for name in sorted(os.listdir(root)):
 counts = {}
 for r in rows:
     counts[r["verdict_kind"]] = counts.get(r["verdict_kind"], 0) + 1
-path = os.path.join(root, "index.json")
-with open(path, "w", encoding="utf-8") as f:
-    json.dump({"count": len(rows), "by_verdict_kind": counts, "cases": rows}, f, indent=2)
-    f.write("\n")
-print("case.sh: index.json holds %d cases" % len(rows))
+text = json.dumps({"count": len(rows), "by_verdict_kind": counts, "cases": rows},
+                  indent=2) + "\n"
+if sys.argv[2] == "stdout":
+    sys.stdout.write(text)
+else:
+    with open(os.path.join(root, "index.json"), "w", encoding="utf-8") as f:
+        f.write(text)
+    print("case.sh: index.json holds %d cases" % len(rows))
 PY
 }
 
