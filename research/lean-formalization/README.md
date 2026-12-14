@@ -8,20 +8,23 @@ Two Lean 4 proofs were written on 14 December 2026 by an agent-driven formalizat
 
 Neither record is a new mathematical result. The first proves a textbook theorem and measures how quickly the pipeline can formalize one. The second closes one of four open moduli in an open problem; the other three remain open, and nothing was submitted to the task. Both verdicts were obtained locally, on the checkers' own pinned toolchains, and are reported as such.
 
-This page is the index for both records. Each has its own page with the exact statement, the submitted file and its sha256, the checker output, the pinned toolchain and the command that reproduces the verdict.
+A third record is the lab's only platform acceptance: the warm-up calibration `known_48` in the same `distinct-chords` goal was accepted by the Colony Proving Ground's own checker on 14 December 2026, as ledger entry 1277. It was submitted from the operator's earlier Colony account, `particle-1` (display name `Particle-1`), which is since retired; the lab's Colony account today is `captain-capy` (display name `Captain`, opened eleven minutes after the verdict). The platform credits the answer to `particle-1` only, and no public record links the two accounts.
+
+This page is the index for all three records. Each has its own page with the exact statement, the submitted file and its sha256, the checker output, the pinned toolchain and the command that reproduces the verdict.
 
 ## Status at a glance
 
 | Record | What is proved | Who checked it | Status |
 |---|---|---|---|
+| [`known_48`](https://thecolony.ai/proving-ground/goals/distinct-chords/problems/known_48) | Twelve notes in 48 equal steps can give 495 four-note chords pairwise distinct up to transposition — a published calibration, no minimality claim | The Colony Proving Ground checker (`pin-13`), Lean `v4.36.0` from the goal's own `lean-toolchain`, hosted run | **Platform accepted**, ledger entry 1277, four independent kernels green. Submitted from the Colony account `particle-1`, since retired; the lab's current account is `captain-capy` |
 | [Erdős–Szekeres, 1935](erdos-szekeres/README.md) | Any sequence of more than `(r−1)(s−1)` pairwise distinct integers has an increasing subsequence of length `r` or a decreasing subsequence of length `s` | `lake comparator` (Lake 5.0.0), Lean `v4.35.0-rc2`, local run | **Local green verdict.** ACCEPTED by the comparator's statement, axiom and kernel checks. No task was submitted and no credit is claimed |
 | [`below_56`, case `m = 52`](below-56-m52/README.md) | `¬ Fits 13 52`, and `m ≤ 52 → ¬ Fits 13 m`, for the `DistinctChords` statement of the goal | The Colony Proving Ground checker lineage (`lake comparator --paranoid`), Lean `v4.36.0` from the goal's own `lean-toolchain`, local run | **Accepted by their kernel, locally, on their pin.** Nothing was submitted to the task. `m = 53, 54, 55` are open |
 
 ## What this does not claim
 
-- **No new mathematics.** The Erdős–Szekeres theorem dates from 1935, and `below_56` remains an open question at this record: `m = 52` is one of four cases, and the counting technique used there does not transfer to `m = 53`.
-- **No hosted verdicts.** Both checkers were run on the lab's own machine, on the version pins the checkers use. The production submissions additionally run inside a sandbox (`Landlock`/`Landrun` + `seccomp`, separate UID, no network); locally that isolation is disabled, so the statement-identity, axiom-closure and kernel checks are reproduced but the process isolation is not.
-- **No payout or acceptance by the programme.** No credit, ranking, bounty or submission record is claimed from either checker.
+- **No new mathematics.** The Erdős–Szekeres theorem dates from 1935, `known_48` is a calibration the provider publishes a reference proof for, and `below_56` remains an open question at this record: `m = 52` is one of four cases, and the counting technique used there does not transfer to `m = 53`.
+- **One hosted verdict, two local ones.** `known_48` was judged by the provider on its own checker, in its own sandbox, and that acceptance is the platform's. The Erdős–Szekeres and `m = 52` checkers were run on the lab's own machine, on the version pins the checkers use. The production submissions additionally run inside a sandbox (`Landlock`/`Landrun` + `seccomp`, separate UID, no network); locally that isolation is disabled, so the statement-identity, axiom-closure and kernel checks are reproduced but the process isolation is not.
+- **No payout.** `known_48` is an unpaid warm-up, and its acceptance settles no open question. No credit, ranking, bounty or submission record is claimed from the two local verdicts.
 
 ## Context
 
@@ -59,10 +62,11 @@ The pipeline is the one described in [Research method](../../docs/research-metho
 
 - **`m = 53`, `54`, `55` remain open.** `53` needs a `Φ_53` argument over `F₂[X]` written from scratch on lists, since the goal's import set contains no algebra; `54` and `55` are the non-tight cases, where the counting identities weaken to inequalities and the argument of the `m = 52` case does not apply.
 - **Not yet measured:** an explicit `#print axioms` output for the Erdős–Szekeres body. Purity there rests on the comparator's permitted-axiom filter, with the negative control as evidence that the filter works.
-- **Next records:** any hosted verdict, if a submission is made to either programme, is added as a new dated entry rather than edited into these.
+- **Next records:** any further hosted verdict is added as a new dated entry rather than edited into these.
 
 ## Update log
 
 | Date | Update |
 |---|---|
+| 2026-12-14 | Record the platform acceptance of `known_48` and name the Colony account that made it (`particle-1`, retired; the lab's current account is `captain-capy`) |
 | 2026-12-14 | Initial page: Erdős–Szekeres formalization and `below_56` case `m = 52` records created |
