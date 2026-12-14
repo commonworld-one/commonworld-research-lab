@@ -1,0 +1,5 @@
+name = "rdshift"
+defaultTargets = ["RdShift"]
+
+[[lean_lib]]
+name = "RdShift"

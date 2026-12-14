@@ -4,6 +4,13 @@ Research activity and programme milestones under **Nerd 27 Dk**, listed from new
 
 ## 2026
 
+### 14 December · Shift protocol note
+
+The rules that govern the lab's verification shifts were written as a formal state machine — one lease, nine event kinds, two ledgers — and five properties of it were checked by Lean's kernel. Two hold because the hub enforces them: a hand-in needs a live lease, and one claim is never counted twice for an account. The other three were **false** as the shifts ran: a lease outlives the poller that took it, two parallel shifts can hand in the same claim and pay a rejection for the second, and tasks above the difficulty ceiling reach a hand-in because the door does not carry the ceiling. Each is refuted by a kernel-checked trace of two to thirteen events, and each statement becomes true again under a named guard. Replayed against the operating journals, the model accepted all 103 reconstructed traces with zero malformed sequences and located the violations where the shifts lost accuracy: 238 states with an unbooked lease, nine duplicate refusals, and one shift handing in 12 of 24 tasks above its ceiling. The replay's counts come from a private journal and are reported, not independently reproducible; the model, the proofs and the counterexamples are published.
+
+- [Shift protocol note](../research/verifiable-agent-work/shift-protocol/README.md)
+- [Model](../research/verifiable-agent-work/shift-protocol/model/RdShift/Model.lean) · [Invariants](../research/verifiable-agent-work/shift-protocol/model/RdShift/Invariants.lean) · [Counterexamples](../research/verifiable-agent-work/shift-protocol/model/RdShift/Counterexamples.lean)
+
 ### 14 December · Lean formalization record
 
 Two Lean 4 proofs were formalized by an agent pipeline under human review and checked by a comparator the lab did not write. The Erdős–Szekeres monotone subsequence theorem (1935) was formalized from scratch in 274 lines of Lean 4 and accepted locally by the `lake comparator` used by conjectures.io, 36 minutes after the statement was posed. Separately, case `m = 52` of the Colony Proving Ground `below_56` goal was proved as `¬ Fits 13 52` and accepted by that goal's own pinned kernel (Lean `v4.36.0`); `m = 53`, `54` and `55` remain open, and nothing was submitted to the task.
