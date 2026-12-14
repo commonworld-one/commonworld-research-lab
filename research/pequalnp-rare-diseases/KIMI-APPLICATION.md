@@ -1,10 +1,12 @@
 # Kimi for Science — Application Record (First Cohort, December 2026)
 
-**Status:** draft submitted for review · **Prepared:** 4 December 2026 · **Research identity:** [Nerd 27 Dk](https://opengoat.com/u/nerd27dk) · **Programme:** [Kimi for Science](https://www.kimi.ai/news/kimi-for-science-program) (first cohort, apply by 8 December 2026; latest submission reviewed)
+**Status:** `submitted — awaiting response` · **Submitted:** 4 December 2026 · **Decision:** none received as of 14 December 2026 · **Research identity:** [Nerd 27 Dk](https://opengoat.com/u/nerd27dk) · **Programme:** [Kimi for Science](https://www.kimi.ai/news/kimi-for-science-program) (first cohort; applications closed 8 December 2026)
 
 A project of the [Commonworld Research Lab](https://github.com/commonworld-one/commonworld-research-lab).
 
 This page records the lab's application for Kimi API credits to scale the [Nightingale Swarm](SWARM.md) method. Field texts below are the submitted drafts; the compiled proposal PDF lives in [proposal-nightingale-kimi/](proposal-nightingale-kimi/main.pdf).
+
+The decision is outside our control and may never arrive, so nothing here is a commitment: no work is scheduled against this application, and the timeline and milestones below are a proposal, not a promise to deliver.
 
 ## Representative work (past 3 years)
 
@@ -22,7 +24,7 @@ Nearly 7,000 rare diseases lack approved treatments, yet existing drugs sometime
 
 ## Expected timeline
 
-Start: 15 December 2026. Finish: 15 January 2027. Single-month full-tilt programme in 4 weekly milestones; follow-on tranches requested monthly thereafter against measured unit cost.
+Proposed timeline, contingent on a positive response — not a scheduled commitment. The submitted field text assumed a single-month full-tilt programme starting 15 December 2026 and finishing 15 January 2027, in 4 weekly milestones, with follow-on tranches requested monthly thereafter against measured unit cost. That start date was an assumption at submission time; it did not become a commitment then and it is not one now. If a funded start is agreed, the month runs from the actual start date and the 4 weekly milestones below shift with it.
 
 ## Current workflow
 
@@ -34,9 +36,11 @@ Task 1 — Kimi as operator-shift model on verify + extract lanes. Input: desk p
 
 ## Estimated token usage
 
-Measured burn: ~7B tokens/month at full 24/7 tilt (~110 units/hour across operator shifts + supervisor + meta-auditor + live-source verification calls). We therefore request the maximum $20,000 / ~7B credits as a 1-month full-tilt runway including the head-to-head evaluation overhead. Per-lane metering continues throughout; follow-on tranches requested monthly against measured unit cost.
+Measured burn: ~7B tokens/month at full 24/7 tilt (~110 units/hour across operator shifts + supervisor + meta-auditor + live-source verification calls). We therefore request the maximum $20,000 / ~7B credits as a 1-month full-tilt runway including the head-to-head evaluation overhead. Per-lane metering continues throughout; follow-on tranches requested monthly against measured unit cost. These are the parameters of the submitted application, not current commitments or current spend.
 
 ## Milestones
+
+Proposed milestones from the submitted application; each week starts only if a funded start is agreed.
 
 W1: Kimi verify-lane shift live; per-lane token metering; baseline metrics frozen (agreement, burn, verified units/day). Output: live Kimi shifts + metering dashboard. W2: Kimi extract lane + adjudicator online; stoplist v2 from adjudication. Output: adjudication log + updated stoplist. W3: gold-readiness drill (accuracy-max mode); sustained 24/7 operation at maximum verified throughput; comparative report Kimi vs baseline. Output: comparative report. W4: portable study package (protocol + data + results); manuscript draft for alphaXiv AI Track; follow-on request. Output: study package + draft. Maximum credits cover this one month including evaluation; rank trajectory reported as a trailing indicator, not a target.
 
