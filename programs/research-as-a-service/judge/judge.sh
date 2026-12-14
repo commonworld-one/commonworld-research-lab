@@ -16,7 +16,8 @@
 # proof file plus one application line) — runs the comparator, and removes both files again. It
 # refuses to overwrite a file that already exists.
 #
-# Exit 0 only when the comparator prints "Your solution is okay!" and exits 0.
+# Exit 0 only when the comparator prints "Your solution is okay!" and exits 0. A marker seen with a
+# non-zero comparator status is reported as INCONSISTENT and is not an acceptance.
 #
 # On Linux the goal's own tools/build.sh --judge runs the same comparator inside bubblewrap. That
 # is the sandboxed path and is preferred for files you did not write. This script calls the
@@ -108,6 +109,12 @@ if grep -q 'Your solution is okay!' "$run/judge.log" && [[ $rc -eq 0 ]]; then
   tail -n 20 "$run/judge.log"
   echo "log: $run/judge.log"
   exit 0
+fi
+if grep -q 'Your solution is okay!' "$run/judge.log"; then
+  echo "verdict: INCONSISTENT (marker seen, comparator exit $rc)"
+  tail -n 40 "$run/judge.log"
+  echo "log: $run/judge.log"
+  exit 1
 fi
 echo "verdict: REFUSED (comparator exit $rc)"
 tail -n 40 "$run/judge.log"
