@@ -52,7 +52,8 @@ answer="$goal/Proofs/$name.lean"
 [[ -e "$answer" ]] && { echo "$answer already exists; choose another --name" >&2; exit 2; }
 
 run="$(mktemp -d "${TMPDIR:-/tmp}/raas-judge-XXXXXX")"
-cleanup() { rm -f "$challenge" "$answer"; }
+mkdir -p "$goal/Problems" "$goal/Proofs"
+cleanup() { rm -f "$challenge" "$answer"; rmdir "$goal/Proofs" 2>/dev/null; }
 trap cleanup EXIT
 
 cat > "$challenge" <<EOF
@@ -71,6 +72,7 @@ if [[ -n "$apply_theorem" ]]; then
 else
   cat "$proof" > "$answer"
 fi
+[[ -f "$answer" ]] || { echo "could not write $answer" >&2; exit 2; }
 
 cat > "$run/judge.json" <<EOF
 {

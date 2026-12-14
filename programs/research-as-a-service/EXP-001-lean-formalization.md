@@ -58,27 +58,28 @@ The statement is pinned from the provider's file. In the colony family the proof
 
 ## How to reproduce
 
-The colony family, from a checkout of this repository with the goal cloned at its pin:
+The colony family. All commands below run from the repository root. The provider checkout stays outside this repository; the proof file is the one committed here.
 
 ```sh
-git clone https://github.com/colpg/proving-ground-distinct-chords goal
-git -C goal checkout d7c031243145011aec90ba21438b135f27ba0a76
+git clone https://github.com/colpg/proving-ground-distinct-chords "${TMPDIR:-/tmp}/goal"
+git -C "${TMPDIR:-/tmp}/goal" checkout d7c031243145011aec90ba21438b135f27ba0a76
 
 bash programs/research-as-a-service/judge/judge.sh \
-  --goal goal --name chk_m52 \
+  --goal "${TMPDIR:-/tmp}/goal" --name chk_m52 \
   --statement "¬ DistinctChords.Fits 13 52" \
-  --proof below_56_m52.lean \
+  --proof research/lean-formalization/below-56-m52/below_56_m52.lean \
   --apply DistinctChords.Below56.not_fits_52
 ```
 
 The conjectures family, with the pins installed as the [harness page](../../research/lean-formalization/judge/README.md) describes:
 
 ```sh
-cd research/lean-formalization/judge
-./judge.sh --challenge ../erdos-szekeres/Challenge.lean --main ../erdos-szekeres/Main.lean
+bash research/lean-formalization/judge/judge.sh \
+  --challenge research/lean-formalization/erdos-szekeres/Challenge.lean \
+  --main research/lean-formalization/erdos-szekeres/Main.lean
 ```
 
-[`judge/judge.sh`](judge/judge.sh) writes a challenge with `sorry` and the answer into the goal checkout, runs the goal's comparator, removes both files again and exits 0 only on the closing line; it was run on 14 December 2026 and printed `Your solution is okay!` for the `m = 52` case in 22 s. On Linux the goal's own `tools/build.sh --judge` runs the same comparator inside bubblewrap and is preferred for files you did not write. The conjectures harness reproduces the recorded Erdős–Szekeres verdict in about nine minutes, most of it the pinned graph replay.
+[`judge/judge.sh`](judge/judge.sh) writes a challenge with `sorry` and the answer into the goal checkout, runs the goal's comparator, removes both files again and exits 0 only on the closing line; the exact command above was run on 14 December 2026 from a fresh clone at the pin and printed `verdict: ACCEPTED` / `Your solution is okay!` for the `m = 52` case in 24 s. On Linux the goal's own `tools/build.sh --judge` runs the same comparator inside bubblewrap and is preferred for files you did not write. The conjectures harness reproduces the recorded Erdős–Szekeres verdict in about nine minutes, most of it the pinned graph replay.
 
 ## Record of accepted work
 
