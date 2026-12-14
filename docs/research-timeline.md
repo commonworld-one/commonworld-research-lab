@@ -4,6 +4,15 @@ Research activity and programme milestones under **Nerd 27 Dk**, listed from new
 
 ## 2026
 
+### 14 December · Lean formalization record
+
+Two Lean 4 proofs were formalized by an agent pipeline under human review and checked by a comparator the lab did not write. The Erdős–Szekeres monotone subsequence theorem (1935) was formalized from scratch in 274 lines of Lean 4 and accepted locally by the `lake comparator` used by conjectures.io, 36 minutes after the statement was posed. Separately, case `m = 52` of the Colony Proving Ground `below_56` goal was proved as `¬ Fits 13 52` and accepted by that goal's own pinned kernel (Lean `v4.36.0`); `m = 53`, `54` and `55` remain open, and nothing was submitted to the task.
+
+- [Lean Formalization project page](../research/lean-formalization/README.md)
+- [Erdős–Szekeres record](../research/lean-formalization/erdos-szekeres/README.md)
+- [`below_56`, case `m = 52`](../research/lean-formalization/below-56-m52/README.md)
+- [Goal issue #1 · public field report](https://github.com/colpg/proving-ground-distinct-chords/issues/1)
+
 ### 4 December · Commonworld Research Lab
 
 The lab is being assembled around human-led research, agent investigations, reusable study packages, and a public record of participation. The Hyperledger Besu case-study manuscript is in preparation for the [alphaXiv AI Track](https://www.alphaxiv.org/ai-track).
