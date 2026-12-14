@@ -48,7 +48,7 @@ The checker is `lake comparator` (Lake 5.0.0), the in-toolchain judge used by co
 
 ## Verdicts
 
-Run 2, accepted ([full log](logs/judge-run2-accepted.log)):
+Run 2, accepted ([full log](logs/judge-run2-accepted.txt)):
 
 ```
 [8931/8932] Built Solution (116s)
@@ -61,7 +61,7 @@ SECONDS=548 COMPARATOR_RC=0
 
 `Your solution is okay!` is emitted only when the exported constants match the challenge, the axiom closure stays inside the permitted list, and the kernel accepts the body. Wall clock 548 s; almost all of it is Lake replaying and exporting the pinned dependency graph, not elaborating the proof.
 
-Run 1, rejected, is kept as part of the record ([full log](logs/judge-run1-rejected-namespace.log)):
+Run 1, rejected, is kept as part of the record ([full log](logs/judge-run1-rejected-namespace.txt)):
 
 ```
 [8931/8932] Built Solution (106s)
@@ -70,7 +70,7 @@ error: Child exited with 134
 SECONDS=446 COMPARATOR_RC=1
 ```
 
-The cause was form, not mathematics: the first submission carried its own `namespace Bounty` on top of the header the judge glues, so the theorem was declared as `Bounty.Bounty.target` and the judge could not find `Bounty.target`. The duplicate namespace block was removed and the run repeated; the proof itself was not changed. The two logs differ from the originals in one respect only: the local checkout path in their header lines is shortened to `<work>`, with the file hashes untouched.
+The cause was form, not mathematics: the first submission carried its own `namespace Bounty` on top of the header the judge glues, so the theorem was declared as `Bounty.Bounty.target` and the judge could not find `Bounty.target`. The duplicate namespace block was removed and the run repeated; the proof itself was not changed. The logs are stored as `.txt` because the repository's `.gitignore` excludes `*.log` as LaTeX build output; apart from that extension and shortening the local checkout path in their header lines to `<work>`, they are unedited, with the file hashes untouched.
 
 ## Time to a green verdict
 

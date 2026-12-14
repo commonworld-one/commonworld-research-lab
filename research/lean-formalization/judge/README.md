@@ -30,7 +30,7 @@ An own statement, where the header and footer are synthesized (`import Mathlib`,
 ./judge.sh --challenge <Challenge.lean> --main <Main.lean> --theorem My.name   # a different target name
 ```
 
-The synthesis is worth knowing about: a submitted body must not open `namespace Bounty` itself, or the theorem is declared as `Bounty.Bounty.target` and the run fails with `Constant Bounty.target not found in environment`. That is exactly what the first run in [`../erdos-szekeres/logs/`](../erdos-szekeres/logs/judge-run1-rejected-namespace.log) records.
+The synthesis is worth knowing about: a submitted body must not open `namespace Bounty` itself, or the theorem is declared as `Bounty.Bounty.target` and the run fails with `Constant Bounty.target not found in environment`. That is exactly what the first run in [`../erdos-szekeres/logs/`](../erdos-szekeres/logs/judge-run1-rejected-namespace.txt) records.
 
 ## Why a run takes about ten minutes
 

@@ -51,7 +51,7 @@ The pipeline is the one described in [Research method](../../docs/research-metho
 
 - **Code and proofs:** [`erdos-szekeres/`](erdos-szekeres/README.md) (`Challenge.lean`, `Main.lean`), [`below-56-m52/`](below-56-m52/README.md) (`below_56_m52.lean`, `explore52.py`)
 - **Judge harness:** [`judge/`](judge/README.md) (`judge.sh` plus prerequisites and limits)
-- **Checker output:** [`erdos-szekeres/logs/`](erdos-szekeres/logs/judge-run2-accepted.log) holds both judge runs for that record (one accepted, one rejected); the `below_56` verdict is transcribed with its output in [its page](below-56-m52/README.md), where the raw comparator log is noted as not retained
+- **Checker output:** [`erdos-szekeres/logs/`](erdos-szekeres/logs/judge-run2-accepted.txt) holds both judge runs for that record (one accepted, one rejected); the `below_56` verdict is transcribed with its output in [its page](below-56-m52/README.md), where the raw comparator log is noted as not retained
 - **Source goal:** [Colony Proving Ground · `distinct-chords`](https://github.com/colpg/proving-ground-distinct-chords)
 - **Public field report on the `m = 52` case:** [goal issue #1](https://github.com/colpg/proving-ground-distinct-chords/issues/1)
 
