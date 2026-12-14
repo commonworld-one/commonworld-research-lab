@@ -30,7 +30,7 @@ A complete negative answer needs all four cases. Three of them have no proof, so
 
 ## Acceptance criterion
 
-Same as [EXP-001](EXP-001-lean-formalization.md): `Your solution is okay!` from the goal's own `lake comparator --paranoid` on Lean `v4.36.0` from its `lean-toolchain`, axioms exactly `propext`, `Quot.sound`, `Classical.choice`, answer at most 256 KiB, imports only from the goal's library. A `settle` problem is judged in either direction: a witness for `Statement`, or a proof of `¬ Statement`.
+Same as [EXP-001](EXP-001-lean-formalization.md#acceptance-criterion): `Your solution is okay!` from the goal's own `lake comparator --paranoid` on Lean `v4.36.0` from its `lean-toolchain`, **together with a zero status for the build and for the checker**, axioms exactly `propext`, `Quot.sound`, `Classical.choice`, answer at most 256 KiB, imports only from the goal's library. A marker seen with a non-zero status is `INCONSISTENT`, not an acceptance, and is not recorded as accepted work; the executable definition is [`research/lean-formalization/judge/judge.sh`](../../research/lean-formalization/judge/judge.sh) with its [`README.md`](../../research/lean-formalization/judge/README.md). The goal repository documents no time budget for this task beyond its `hard` level label; the checker's default is in [EXP-001 § Resource limits](EXP-001-lean-formalization.md#resource-limits). A `settle` problem is judged in either direction: a witness for `Statement`, or a proof of `¬ Statement`.
 
 ## Public record
 
