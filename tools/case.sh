@@ -548,7 +548,9 @@ cmd_check() {
   local replay=auto
   while [[ $# -gt 0 ]]; do
     case "$1" in
-      --all) mapfile -t ids < <(ls -1 "$CASES" | grep -v -E '^(README\.md|index\.json|schema\.json)$'); shift ;;
+      --all) mapfile -t ids < <(for d in "$CASES"/*/; do
+               [[ -f "$d/case.json" ]] && basename "$d"
+             done); shift ;;
       --replay) replay=1; shift ;;
       --no-replay) replay=0; shift ;;
       -*) die "check: unknown option $1" ;;
