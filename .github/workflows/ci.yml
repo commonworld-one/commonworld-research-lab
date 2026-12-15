@@ -25,6 +25,31 @@ jobs:
         run: python3 tools/build_portable_package.py --study-dir templates/portable-study --output "$RUNNER_TEMP/portable-study.zip"
       - name: Validate the package
         run: python3 tools/validate_portable_package.py "$RUNNER_TEMP/portable-study.zip"
+  cases:
+    # The corpus gate. Every case record is hash-pinned, and the two negative controls are rebuilt
+    # and re-judged here, so a checker that starts accepting a broken input turns this job red. The
+    # controls are written without imports on purpose: a verdict costs about thirteen seconds, not
+    # the nine minutes a Mathlib project needs, so no mathlib cache is fetched in CI.
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: JSON schema validator
+        run: |
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install --quiet jsonschema
+          echo "$RUNNER_TEMP/venv/bin" >> "$GITHUB_PATH"
+      - name: Pinned Lean toolchain
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o "$RUNNER_TEMP/elan-init.sh"
+          sh "$RUNNER_TEMP/elan-init.sh" -y --default-toolchain leanprover/lean4:v4.35.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Toolchain version
+        run: lean --version && lake --version
+      - name: "Cases: schema, hashes, text scan and both negative controls"
+        run: tools/verify-cases.sh --ci
+
+
   benchmark:
     runs-on: ubuntu-latest
     timeout-minutes: 5

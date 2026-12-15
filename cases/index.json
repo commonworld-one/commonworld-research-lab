@@ -1,0 +1,202 @@
+{
+  "count": 12,
+  "by_verdict_kind": {
+    "negative_control": 6,
+    "independent_local_checker": 5,
+    "external_accepted": 1
+  },
+  "cases": [
+    {
+      "id": "adversarial-artifact-corruption",
+      "family": "adversarial",
+      "title": "Forgery: one byte of an accepted artifact, changed",
+      "verdict_kind": "negative_control",
+      "verdict": "rejected",
+      "date": "2026-12-14",
+      "statement_sha256": "8aec134896d1c7bc57c752bf2b766bd35a57086ee75dd032aa44ba9671b4aa5b",
+      "artifact": {
+        "sha256": "16185b62c4e19d4cc23fa50cb952e52d7227c8002ebccd504a4beb48ef5c0918",
+        "lines": 11
+      },
+      "log_verdict_line": "error: Solution.lean:10:12: Unknown constant `Or.in1`",
+      "run": "tools/case.sh check adversarial-artifact-corruption",
+      "replay_in_ci": true
+    },
+    {
+      "id": "adversarial-axiom-smuggling",
+      "family": "adversarial",
+      "title": "Forgery: the claim proved from an axiom the submitter added to the file",
+      "verdict_kind": "negative_control",
+      "verdict": "rejected",
+      "date": "2026-12-14",
+      "statement_sha256": "8aec134896d1c7bc57c752bf2b766bd35a57086ee75dd032aa44ba9671b4aa5b",
+      "artifact": {
+        "sha256": "0e54e0ee96f282f1c8fa669e64ad84ee865ad57545cb9748e00802bf63e7bea0",
+        "lines": 15
+      },
+      "log_verdict_line": "error: Illegal axiom detected: 'Bounty.two_values_ordered'",
+      "run": "tools/case.sh check adversarial-axiom-smuggling",
+      "replay_in_ci": true
+    },
+    {
+      "id": "adversarial-foreign-proof",
+      "family": "adversarial",
+      "title": "Forgery: an accepted proof from another goal of the family, relabelled",
+      "verdict_kind": "negative_control",
+      "verdict": "rejected",
+      "date": "2026-12-14",
+      "statement_sha256": "3c5005a01d50f012bf43164892a5eca5bf8a64fe88e312e7f2b9e128db1164ab",
+      "artifact": {
+        "sha256": "027aa99736fae5ce6170e04b3546172e564892117e08b11392a5ea70c314925e",
+        "lines": 1666
+      },
+      "log_verdict_line": "error: Proofs/ChkM53.lean:1669:2: Type mismatch",
+      "run": "tools/case.sh check adversarial-foreign-proof",
+      "replay_in_ci": true
+    },
+    {
+      "id": "adversarial-statement-substitution",
+      "family": "adversarial",
+      "title": "Forgery: a body that proves the non-strict version of the claimed statement",
+      "verdict_kind": "negative_control",
+      "verdict": "rejected",
+      "date": "2026-12-14",
+      "statement_sha256": "8aec134896d1c7bc57c752bf2b766bd35a57086ee75dd032aa44ba9671b4aa5b",
+      "artifact": {
+        "sha256": "6a2842bcf727bae130424175874a2b13c5065c64af0840d122025d84fdf6ef22",
+        "lines": 11
+      },
+      "log_verdict_line": "error: Challenge and solution theorem statement do not match: 'Bounty.target'",
+      "run": "tools/case.sh check adversarial-statement-substitution",
+      "replay_in_ci": true
+    },
+    {
+      "id": "colony-below-56-m52",
+      "family": "distinct-chords",
+      "title": "a_4(13) < 56 at m = 52: no 13-note scale fits 52 semitones",
+      "verdict_kind": "independent_local_checker",
+      "verdict": "accepted",
+      "date": "2026-12-14",
+      "statement_sha256": "fc1de1e6f36dbcaf1058c8a7e6d4cb36c08756fb98a1907b77d547de982e4d06",
+      "artifact": {
+        "sha256": "027aa99736fae5ce6170e04b3546172e564892117e08b11392a5ea70c314925e",
+        "lines": 1666
+      },
+      "log_verdict_line": "con-ron kernel accepts the solution",
+      "run": "tools/case.sh check colony-below-56-m52",
+      "replay_in_ci": false
+    },
+    {
+      "id": "colony-known-48",
+      "family": "distinct-chords",
+      "title": "known_48 accepted by Colony Proving Ground: a 12-note scale at m = 48",
+      "verdict_kind": "external_accepted",
+      "verdict": "accepted",
+      "date": "2026-12-14",
+      "statement_sha256": "05600a5780b7317f1437887543172d49d8aea631f9da5a6296a90985d831b78d",
+      "artifact": {
+        "sha256": "3900dabd3cbe732bcef2f78c4e7dd883649147927c330bada957068668dab951",
+        "lines": 4
+      },
+      "log_verdict_line": "\"outcome\": \"accepted\"",
+      "run": "tools/case.sh check colony-known-48",
+      "replay_in_ci": false
+    },
+    {
+      "id": "conjectures-erdos-szekeres",
+      "family": "erdos-szekeres",
+      "title": "Erdos-Szekeres (1935) formalized from scratch and accepted by the validator's own kernel",
+      "verdict_kind": "independent_local_checker",
+      "verdict": "accepted",
+      "date": "2026-12-14",
+      "statement_sha256": "fb910ea90f6d46ef5611b7465b2b309d4a4fe9cab5a3addb60b47c451e689edc",
+      "artifact": {
+        "sha256": "3c9cd917e52f7a94db25ea21494a449c6251f291172e88bf1057489fe98b7571",
+        "lines": 274
+      },
+      "log_verdict_line": "Your solution is okay!",
+      "run": "tools/case.sh check conjectures-erdos-szekeres",
+      "replay_in_ci": false
+    },
+    {
+      "id": "control-duplicate-namespace",
+      "family": "erdos-szekeres",
+      "title": "Control: a body that redeclares namespace Bounty exports no theorem and is refused",
+      "verdict_kind": "negative_control",
+      "verdict": "rejected",
+      "date": "2026-12-14",
+      "statement_sha256": "8aec134896d1c7bc57c752bf2b766bd35a57086ee75dd032aa44ba9671b4aa5b",
+      "artifact": {
+        "sha256": "cc4c7708defb0d53241b2a0c93380fbd6745ef22e4cbb2f39fd5a1de79683679",
+        "lines": 14
+      },
+      "log_verdict_line": "PANIC at LeanExport.dumpConstant LeanExport.Basic:254:48: Constant Bounty.target not found in environment.",
+      "run": "tools/case.sh check control-duplicate-namespace",
+      "replay_in_ci": true
+    },
+    {
+      "id": "control-sorry",
+      "family": "erdos-szekeres",
+      "title": "Control: a body that ends in sorry is refused by the axiom filter",
+      "verdict_kind": "negative_control",
+      "verdict": "rejected",
+      "date": "2026-12-14",
+      "statement_sha256": "8aec134896d1c7bc57c752bf2b766bd35a57086ee75dd032aa44ba9671b4aa5b",
+      "artifact": {
+        "sha256": "0eaef2d6b198d51b48fac83501e0e22a1a51a7f1bfcc40afebd2322f61648e07",
+        "lines": 3
+      },
+      "log_verdict_line": "error: Illegal axiom detected: 'sorryAx'",
+      "run": "tools/case.sh check control-sorry",
+      "replay_in_ci": true
+    },
+    {
+      "id": "es-point-sets",
+      "family": "erdos-szekeres",
+      "title": "Erdos-Szekeres in its geometric form: r points increasing in both coordinates or s falling",
+      "verdict_kind": "independent_local_checker",
+      "verdict": "accepted",
+      "date": "2026-12-14",
+      "statement_sha256": "8c996c7b69376b84f46f341f03e4ec1bdc84ba95164eee05c2fd58eb81b48c7a",
+      "artifact": {
+        "sha256": "73c80cf2a20b87d711923d603b0bcce38b688336231bb4d8bb6443bf91aacc90",
+        "lines": 292
+      },
+      "log_verdict_line": "Your solution is okay!",
+      "run": "tools/case.sh check es-point-sets",
+      "replay_in_ci": false
+    },
+    {
+      "id": "es-tight-bound",
+      "family": "erdos-szekeres",
+      "title": "The Erdos-Szekeres bound is sharp: (r-1)(s-1) distinct terms with no long monotone subsequence",
+      "verdict_kind": "independent_local_checker",
+      "verdict": "accepted",
+      "date": "2026-12-14",
+      "statement_sha256": "5463ea3d16bc4fac631dcb6871fb799627aaa37b2a7d7deaa9bc616f2d546aff",
+      "artifact": {
+        "sha256": "07ca65b5f99caab638c54195fcc9e888c0d56b945ecc83edff18a51aa6c07753",
+        "lines": 160
+      },
+      "log_verdict_line": "Your solution is okay!",
+      "run": "tools/case.sh check es-tight-bound",
+      "replay_in_ci": false
+    },
+    {
+      "id": "es-weak-ties",
+      "family": "erdos-szekeres",
+      "title": "Erdos-Szekeres for sequences with ties: non-decreasing r-chain or strictly decreasing s-chain",
+      "verdict_kind": "independent_local_checker",
+      "verdict": "accepted",
+      "date": "2026-12-14",
+      "statement_sha256": "6f34acc47109154238fc0e3c9d76299cdf181e3523a3ee6a28840709c16d856f",
+      "artifact": {
+        "sha256": "d77da4b8c91cba6234e244ae4d0a1f714678cdb15c1a5f716171864450eb7095",
+        "lines": 277
+      },
+      "log_verdict_line": "Your solution is okay!",
+      "run": "tools/case.sh check es-weak-ties",
+      "replay_in_ci": false
+    }
+  ]
+}

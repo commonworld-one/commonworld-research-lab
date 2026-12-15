@@ -1,0 +1,77 @@
+{
+  "id": "control-duplicate-namespace",
+  "family": "erdos-szekeres",
+  "title": "Control: a body that redeclares namespace Bounty exports no theorem and is refused",
+  "verdict_kind": "negative_control",
+  "verdict": "rejected",
+  "statement": {
+    "path": "statement.lean",
+    "sha256": "8aec134896d1c7bc57c752bf2b766bd35a57086ee75dd032aa44ba9671b4aa5b",
+    "claim": "theorem target : ∀ (l : List Nat), l.length = 2 → l.Nodup → (∃ a b, l = [a, b] ∧ a < b) ∨ (∃ a b, l = [a, b] ∧ b < a)"
+  },
+  "toolchain": {
+    "lean": "leanprover/lean4:v4.35.0-rc2",
+    "lean_commit": "11acb17ec6b07a8f9e9173e6845197929540936b",
+    "mathlib": null,
+    "comparator": "lake comparator (Lake 5.0.0, --paranoid --inadvisably-no-sandbox)"
+  },
+  "checker": {
+    "name": "lake comparator",
+    "what": "The same judge and the same axiom list as the accepted twin. This control fails one step earlier: the project's trusted header already opens `namespace Bounty`, so a body that opens it again declares `Bounty.Bounty.target`, and the export step cannot find the constant the challenge names. The run panics with `Constant Bounty.target not found in environment` and exits non-zero, which the record's harness reports as a refusal, never as an acceptance.",
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ]
+  },
+  "artifact": {
+    "path": "artifact.lean",
+    "sha256": "cc4c7708defb0d53241b2a0c93380fbd6745ef22e4cbb2f39fd5a1de79683679",
+    "lines": 14,
+    "bytes": 386
+  },
+  "log": {
+    "path": "check.log",
+    "sha256": "7eb8d8d189189d9e37f007acc022ee03c154237f6d80d5f905051ab5fb260efd",
+    "verdict_line": "PANIC at LeanExport.dumpConstant LeanExport.Basic:254:48: Constant Bounty.target not found in environment.",
+    "seconds": 3,
+    "recorded_at": "2026-12-14T23:19:33Z"
+  },
+  "axioms": [],
+  "integrity": {
+    "byte_exact": true,
+    "text_scan": "clean",
+    "hits": []
+  },
+  "run": {
+    "command": "tools/case.sh check control-duplicate-namespace",
+    "kind": "core",
+    "expect": {
+      "log_line": "PANIC at LeanExport.dumpConstant LeanExport.Basic:254:48: Constant Bounty.target not found in environment.",
+      "exit": 1
+    },
+    "params": {
+      "lean": "leanprover/lean4:v4.35.0-rc2",
+      "glue_header": "namespace Bounty",
+      "glue_footer": "end Bounty",
+      "permitted_axioms": "[\"propext\", \"Quot.sound\", \"Classical.choice\"]",
+      "theorem": "Bounty.target"
+    },
+    "replay_in_ci": true
+  },
+  "date": "2026-12-14",
+  "evidence_links": [
+    {
+      "what": "case directory",
+      "url": "https://github.com/commonworld-one/commonworld-research-lab/tree/main/cases/control-duplicate-namespace"
+    }
+  ],
+  "notes": "The pipeline's second control, and the defect that cost the first Erdős–Szekeres submission a judge run: the mathematics was right, the name was wrong. The body here is the accepted twin's, wrapped in a second `namespace Bounty`. A verdict of `accepted` here would mean the corpus had stopped checking statement identity.",
+  "evidence": [
+    {
+      "path": "evidence/positive-twin.log",
+      "what": "the same body without the duplicate namespace, accepted",
+      "sha256": "c30e35ff2da2dde4810043810adb584be5410e674c0d469ca0fc281c1d6b8f1b"
+    }
+  ]
+}

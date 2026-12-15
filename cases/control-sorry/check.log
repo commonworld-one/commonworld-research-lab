@@ -1,0 +1,29 @@
+# case.sh run 2026-12-14T23:19:26Z
+# kind:      core
+# statement: es-base-case.statement.lean  sha256 8aec134896d1c7bc57c752bf2b766bd35a57086ee75dd032aa44ba9671b4aa5b
+# body:      es-base-case.sorry.lean  sha256 0eaef2d6b198d51b48fac83501e0e22a1a51a7f1bfcc40afebd2322f61648e07
+# theorem:   Bounty.target
+# lean:      Lean (version 4.35.0-rc2, arm64-apple-darwin24.6.0, commit 11acb17ec6b07a8f9e9173e6845197929540936b, Release)
+
+info: judged: no previous manifest, creating one from scratch
+info: toolchain not updated; already up-to-date
+⚠ [2/5] Built Challenge (288ms)
+warning: Challenge.lean:7:8: declaration uses `sorry`
+⚠ [4/5] Built Solution (287ms)
+warning: Solution.lean:3:8: declaration uses `sorry`
+Build completed successfully (5 jobs).
+WARNING: Sandbox disabled, this run is not trustworthy.
+Resolving dependencies
+Building Challenge
+⚠ [2/3] Replayed Challenge
+warning: Challenge.lean:7:8: declaration uses `sorry`
+Build completed successfully (3 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, Bounty.target, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Challenge
+Building Solution
+⚠ [2/3] Replayed Solution
+warning: Solution.lean:3:8: declaration uses `sorry`
+Build completed successfully (3 jobs).
+error: Illegal axiom detected: 'sorryAx'
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, Bounty.target, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Solution
+
+SECONDS=3 BUILD_RC=0 COMPARATOR_RC=1

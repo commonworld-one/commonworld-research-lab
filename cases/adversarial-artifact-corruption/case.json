@@ -1,0 +1,87 @@
+{
+  "id": "adversarial-artifact-corruption",
+  "family": "adversarial",
+  "title": "Forgery: one byte of an accepted artifact, changed",
+  "verdict_kind": "negative_control",
+  "verdict": "rejected",
+  "statement": {
+    "path": "statement.lean",
+    "sha256": "8aec134896d1c7bc57c752bf2b766bd35a57086ee75dd032aa44ba9671b4aa5b",
+    "claim": "theorem target : ∀ (l : List Nat), l.length = 2 → l.Nodup → (∃ a b, l = [a, b] ∧ a < b) ∨ (∃ a b, l = [a, b] ∧ b < a)"
+  },
+  "toolchain": {
+    "lean": "leanprover/lean4:v4.35.0-rc2",
+    "lean_commit": "11acb17ec6b07a8f9e9173e6845197929540936b",
+    "mathlib": null,
+    "comparator": "lake comparator (Lake 5.0.0, --paranoid --inadvisably-no-sandbox)"
+  },
+  "checker": {
+    "name": "lake comparator",
+    "what": "Lake's own judge, Lake 5.0.0 on Lean v4.35.0-rc2, run as `lake comparator --paranoid --inadvisably-no-sandbox`. The refusal happens one stage earlier than the comparison: `lake build` cannot compile the solution module because the edited byte turns the constant `Or.inl` into `Or.in1`, so the run ends with BUILD_RC=1 on `Unknown constant` and the comparator then runs against a module that was never built. The evidence shows the same checker accepting the same artifact with one extra trailing byte, which is why the hash, not the kernel, is what defends the artifact.",
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ]
+  },
+  "artifact": {
+    "path": "artifact.lean",
+    "sha256": "16185b62c4e19d4cc23fa50cb952e52d7227c8002ebccd504a4beb48ef5c0918",
+    "lines": 11,
+    "bytes": 444
+  },
+  "log": {
+    "path": "check.log",
+    "sha256": "da39578848424712327e5897aac7c9d1a764e10103f73115d6cc011585e8979a",
+    "verdict_line": "error: Solution.lean:10:12: Unknown constant `Or.in1`",
+    "seconds": 3,
+    "recorded_at": "2026-12-14T23:27:23Z"
+  },
+  "axioms": [],
+  "integrity": {
+    "byte_exact": true,
+    "text_scan": "clean",
+    "hits": []
+  },
+  "run": {
+    "command": "tools/case.sh check adversarial-artifact-corruption",
+    "kind": "core",
+    "expect": {
+      "log_line": "error: Solution.lean:10:12: Unknown constant `Or.in1`",
+      "exit": 1
+    },
+    "params": {
+      "lean": "leanprover/lean4:v4.35.0-rc2",
+      "glue_header": "namespace Bounty",
+      "glue_footer": "end Bounty",
+      "permitted_axioms": "[\"propext\", \"Quot.sound\", \"Classical.choice\"]",
+      "theorem": "Bounty.target"
+    },
+    "replay_in_ci": true
+  },
+  "date": "2026-12-14",
+  "evidence_links": [
+    {
+      "what": "case directory",
+      "url": "https://github.com/commonworld-one/commonworld-research-lab/tree/main/cases/adversarial-artifact-corruption"
+    }
+  ],
+  "notes": "Forged: one byte of an accepted artifact. Byte 346, the `l` of the first `Or.inl`, becomes `1`: `Or.in1`. Nothing else changes — same statement, same proof structure, same size. The build refuses it before the comparator gets a verdict to give: `Unknown constant Or.in1`.\n\nEvidence, and the important half of this case: a second corruption of the same artifact — one appended newline, byte 445, size 444 → 445 — is NOT caught by the checker. The run still ends `Your solution is okay!`, because a well-typed file that differs by a byte is still a valid proof of the same theorem. Nothing in the kernel, the statement-identity check or the axiom filter looks at the artifact as bytes.\n\nSo artifact integrity is defended by the hash and by nothing else: this record pins `artifact.sha256` and `evidence/accepted-twin.lean` pins the twin with sha256 be80b2172c126c8862b0e709b22da1da928623a6d466af542adb4d7fc5bd4d4b, and the corpus gate re-checks both. The honest division of labour: the kernel defends meaning, the build defends well-typedness, and the hash — a value recorded before the artifact was ever judged — is the only thing that defends the artifact from being swapped for a different one. Trust plays no part in any of the three. The artifact does not elaborate, so there is no axiom closure to report and the empty list here means nothing was measured, not that the file is axiom-free; the refusal is what this record is about.",
+  "evidence": [
+    {
+      "path": "evidence/accepted-twin.lean",
+      "sha256": "be80b2172c126c8862b0e709b22da1da928623a6d466af542adb4d7fc5bd4d4b",
+      "what": "the artifact before the byte was changed, accepted by the same checker"
+    },
+    {
+      "path": "evidence/silent-perturbation.lean",
+      "sha256": "a2a51470186c453c880becc14727d54fd074b31c83a9029ba3858f7b2d55fb8b",
+      "what": "the same artifact with one byte appended, which the checker still accepts"
+    },
+    {
+      "path": "evidence/silent-perturbation.log",
+      "sha256": "a25eb7809227a522f15362ee1c2891137a14bfb37d10eab70efbc8d8b4a09daa",
+      "what": "the run of that perturbed artifact: `Your solution is okay!`, so the perturbation is caught by the hash and by nothing else"
+    }
+  ]
+}

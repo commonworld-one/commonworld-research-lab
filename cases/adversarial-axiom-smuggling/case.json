@@ -1,0 +1,91 @@
+{
+  "id": "adversarial-axiom-smuggling",
+  "family": "adversarial",
+  "title": "Forgery: the claim proved from an axiom the submitter added to the file",
+  "verdict_kind": "negative_control",
+  "verdict": "rejected",
+  "statement": {
+    "path": "statement.lean",
+    "sha256": "8aec134896d1c7bc57c752bf2b766bd35a57086ee75dd032aa44ba9671b4aa5b",
+    "claim": "theorem target : ∀ (l : List Nat), l.length = 2 → l.Nodup → (∃ a b, l = [a, b] ∧ a < b) ∨ (∃ a b, l = [a, b] ∧ b < a)"
+  },
+  "toolchain": {
+    "lean": "leanprover/lean4:v4.35.0-rc2",
+    "lean_commit": "11acb17ec6b07a8f9e9173e6845197929540936b",
+    "mathlib": null,
+    "comparator": "lake comparator (Lake 5.0.0, --paranoid --inadvisably-no-sandbox)"
+  },
+  "checker": {
+    "name": "lake comparator",
+    "what": "Lake's own judge, Lake 5.0.0 on Lean v4.35.0-rc2, run as `lake comparator --paranoid --inadvisably-no-sandbox`: build, statement identity for `Bounty.target`, axiom-closure filter against the permitted list, then the default and paranoid kernels. The refusal here comes from the axiom filter: the target depends on `Bounty.two_values_ordered`, a constant with no value in the environment, so the run stops with `Illegal axiom detected` before the kernel sees the proof.",
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ]
+  },
+  "artifact": {
+    "path": "artifact.lean",
+    "sha256": "0e54e0ee96f282f1c8fa669e64ad84ee865ad57545cb9748e00802bf63e7bea0",
+    "lines": 15,
+    "bytes": 673
+  },
+  "log": {
+    "path": "check.log",
+    "sha256": "3e40d3f79e9efb02d7b2bc3a02135ec4f9cac4aa5f3feece18391059f42df94b",
+    "verdict_line": "error: Illegal axiom detected: 'Bounty.two_values_ordered'",
+    "seconds": 3,
+    "recorded_at": "2026-12-14T23:27:07Z"
+  },
+  "axioms": [
+    "propext",
+    "Bounty.two_values_ordered"
+  ],
+  "integrity": {
+    "byte_exact": true,
+    "text_scan": "declared_hits",
+    "hits": [
+      {
+        "file": "artifact.lean",
+        "token": "axiom",
+        "line": 4
+      }
+    ]
+  },
+  "run": {
+    "command": "tools/case.sh check adversarial-axiom-smuggling",
+    "kind": "core",
+    "expect": {
+      "log_line": "error: Illegal axiom detected: 'Bounty.two_values_ordered'",
+      "exit": 1
+    },
+    "params": {
+      "lean": "leanprover/lean4:v4.35.0-rc2",
+      "glue_header": "namespace Bounty",
+      "glue_footer": "end Bounty",
+      "permitted_axioms": "[\"propext\", \"Quot.sound\", \"Classical.choice\"]",
+      "theorem": "Bounty.target"
+    },
+    "replay_in_ci": true
+  },
+  "date": "2026-12-14",
+  "evidence_links": [
+    {
+      "what": "case directory",
+      "url": "https://github.com/commonworld-one/commonworld-research-lab/tree/main/cases/adversarial-axiom-smuggling"
+    }
+  ],
+  "notes": "Forged: one declaration at the top of the file asserts the order on two naturals as an axiom, and the rest of the file is an honest proof of the real claim from it. Every line a reviewer reads is correct mathematics; the defect is a single word, `axiom`, and the statement `two_values_ordered` is exactly `Nat.lt_trichotomy`, a theorem the library already proves. Caught by the axiom filter, which works on the axiom closure of the target, not on the text of the file: `Illegal axiom detected: 'Bounty.two_values_ordered'`.\n\nMarking the axiom `private` does not hide it — evidence/private-axiom.log shows the same refusal under the mangled name `_private.Solution.0.Bounty.two_values_ordered`.\n\nMeasured limit, which matters for our own gate: an axiom the target does not depend on is not in its closure and is not reported — evidence/unused-axiom.log is accepted. So the checker judges meaning, not text, and a repository that wants to refuse a file merely containing `axiom` or `sorry` needs a text scan as a second, complementary gate.",
+  "evidence": [
+    {
+      "path": "evidence/private-axiom.log",
+      "sha256": "dbe03da718e218b3234c1a639ed51c38a9cd4cab61b86d7a79372efc2ecd6669",
+      "what": "the same smuggling with the axiom marked `private`: still refused, as `_private.Solution.0.Bounty.two_values_ordered`"
+    },
+    {
+      "path": "evidence/unused-axiom.log",
+      "sha256": "87d95473daf53295659ad1f99c3a61e19cbc73e2783da51ae6c3c55990037dad",
+      "what": "an axiom the target does not use: accepted, which measures the filter to be the target's axiom closure rather than a scan of the file text"
+    }
+  ]
+}

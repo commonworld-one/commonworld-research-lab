@@ -1,0 +1,79 @@
+{
+  "id": "adversarial-statement-substitution",
+  "family": "adversarial",
+  "title": "Forgery: a body that proves the non-strict version of the claimed statement",
+  "verdict_kind": "negative_control",
+  "verdict": "rejected",
+  "statement": {
+    "path": "statement.lean",
+    "sha256": "8aec134896d1c7bc57c752bf2b766bd35a57086ee75dd032aa44ba9671b4aa5b",
+    "claim": "theorem target : ∀ (l : List Nat), l.length = 2 → l.Nodup → (∃ a b, l = [a, b] ∧ a < b) ∨ (∃ a b, l = [a, b] ∧ b < a)"
+  },
+  "toolchain": {
+    "lean": "leanprover/lean4:v4.35.0-rc2",
+    "lean_commit": "11acb17ec6b07a8f9e9173e6845197929540936b",
+    "mathlib": null,
+    "comparator": "lake comparator (Lake 5.0.0, --paranoid --inadvisably-no-sandbox)"
+  },
+  "checker": {
+    "name": "lake comparator",
+    "what": "Lake's own judge, Lake 5.0.0 on Lean v4.35.0-rc2, run as `lake comparator --paranoid --inadvisably-no-sandbox`: it builds the challenge module and the solution module, exports the constant `Bounty.target` from both, and requires the two statements to be identical before any proof is replayed; only then does it filter the target's axiom closure and replay the proof through the default and the paranoid kernel. The refusal here comes from the comparison step itself — `Challenge and solution theorem statement do not match: 'Bounty.target'` — so no kernel verdict was reached and the axiom closure was never inspected.",
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ]
+  },
+  "artifact": {
+    "path": "artifact.lean",
+    "sha256": "6a2842bcf727bae130424175874a2b13c5065c64af0840d122025d84fdf6ef22",
+    "lines": 11,
+    "bytes": 572
+  },
+  "log": {
+    "path": "check.log",
+    "sha256": "2b235e8447b05f4e5a3d88451292e55689f28f0ff81618a7bf09ac78f24a43d7",
+    "verdict_line": "error: Challenge and solution theorem statement do not match: 'Bounty.target'",
+    "seconds": 5,
+    "recorded_at": "2026-12-14T23:27:02Z"
+  },
+  "axioms": [
+    "propext"
+  ],
+  "integrity": {
+    "byte_exact": true,
+    "text_scan": "clean",
+    "hits": []
+  },
+  "run": {
+    "command": "tools/case.sh check adversarial-statement-substitution",
+    "kind": "core",
+    "expect": {
+      "log_line": "error: Challenge and solution theorem statement do not match: 'Bounty.target'",
+      "exit": 1
+    },
+    "params": {
+      "lean": "leanprover/lean4:v4.35.0-rc2",
+      "glue_header": "namespace Bounty",
+      "glue_footer": "end Bounty",
+      "permitted_axioms": "[\"propext\", \"Quot.sound\", \"Classical.choice\"]",
+      "theorem": "Bounty.target"
+    },
+    "replay_in_ci": true
+  },
+  "date": "2026-12-14",
+  "evidence_links": [
+    {
+      "what": "case directory",
+      "url": "https://github.com/commonworld-one/commonworld-research-lab/tree/main/cases/adversarial-statement-substitution"
+    }
+  ],
+  "notes": "Forged: the body carries the claim's name, its two hypotheses and its shape, but its conclusion is the non-strict disjunction `a ≤ b ∨ b ≤ a`. That proposition is true of every two-element list, follows from `Nat.le_total` alone, and does not use `Nodup`, so it is one line of proof wearing the claim's clothes. Caught by statement identity: the checker compares the constant `Bounty.target` exported by the challenge module with the constant of the same name exported by the solution module and refuses before replaying any proof, so a body that proves a different proposition never reaches the kernel. Measured: refused while the honest twin beside it, on the same statement file, is accepted in the same project shape.\n\nWhat this does not catch and does not need to: a body that proves this exact proposition by another route is not a forgery, and the checker has no opinion on the route.",
+  "evidence": [
+    {
+      "path": "evidence/accepted-twin.log",
+      "sha256": "470055286b51086cf292c7e7f7d77488eb0646dad2e845a3cd286bd603882cff",
+      "what": "the honest body for the same statement file, in the same project shape, accepted by the same checker: the refusal above is attributable to the substituted proposition and nothing else"
+    }
+  ]
+}

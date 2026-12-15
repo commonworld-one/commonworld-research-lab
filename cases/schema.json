@@ -1,0 +1,369 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/commonworld-one/commonworld-research-lab/blob/main/cases/schema.json",
+  "title": "Formal verification case record",
+  "description": "One verifiable case: a pinned claim, the toolchain that judged it, the artifact that was judged, the raw log of the verdict, and the command that reproduces it.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "family",
+    "title",
+    "verdict_kind",
+    "verdict",
+    "statement",
+    "toolchain",
+    "checker",
+    "artifact",
+    "log",
+    "axioms",
+    "integrity",
+    "run",
+    "date",
+    "evidence_links"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "description": "Case id; the record lives in cases/<id>/."
+    },
+    "family": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "description": "Mathematical family the claim belongs to, e.g. erdos-szekeres."
+    },
+    "title": {
+      "type": "string",
+      "minLength": 8,
+      "description": "One line: what was settled."
+    },
+    "verdict_kind": {
+      "enum": [
+        "external_accepted",
+        "independent_local_checker",
+        "negative_control"
+      ],
+      "description": "external_accepted: an outside judge recorded the acceptance. independent_local_checker: our own run of a checker, no external acceptance claimed. negative_control: a deliberately broken input that the checker must refuse."
+    },
+    "verdict": {
+      "enum": [
+        "accepted",
+        "rejected"
+      ],
+      "description": "What the checker said about the artifact. A negative control carries rejected."
+    },
+    "statement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "sha256",
+        "claim"
+      ],
+      "properties": {
+        "path": {
+          "type": "string",
+          "description": "File in the case directory holding the pinned claim."
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "claim": {
+          "type": "string",
+          "minLength": 8,
+          "description": "The claim in one line, as Lean declares it."
+        }
+      }
+    },
+    "toolchain": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "lean",
+        "lean_commit",
+        "mathlib",
+        "comparator"
+      ],
+      "properties": {
+        "lean": {
+          "type": "string",
+          "minLength": 3,
+          "description": "elan toolchain string, e.g. leanprover/lean4:v4.36.0."
+        },
+        "lean_commit": {
+          "$ref": "#/$defs/sha1"
+        },
+        "mathlib": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Mathlib commit, or null when the case imports no Mathlib."
+        },
+        "comparator": {
+          "type": "string",
+          "minLength": 3,
+          "description": "The checker binary and flags, e.g. lake comparator (Lake 5.0.0, --paranoid)."
+        }
+      }
+    },
+    "checker": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "what",
+        "permitted_axioms"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 3
+        },
+        "what": {
+          "type": "string",
+          "minLength": 20,
+          "description": "Exactly what produced the verdict: kernel name(s), statement-identity check, axiom filter."
+        },
+        "permitted_axioms": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "artifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "sha256",
+        "lines"
+      ],
+      "properties": {
+        "path": {
+          "type": "string"
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "lines": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "bytes": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "log": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "sha256",
+        "verdict_line"
+      ],
+      "properties": {
+        "path": {
+          "type": "string"
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "verdict_line": {
+          "type": "string",
+          "minLength": 5,
+          "description": "The exact line in the log that carries the verdict."
+        },
+        "seconds": {
+          "type": "number",
+          "minimum": 0
+        },
+        "recorded_at": {
+          "type": "string",
+          "description": "UTC timestamp of the run that wrote the log."
+        }
+      }
+    },
+    "axioms": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Axioms the artifact depends on, as the checker or #print axioms reports them."
+    },
+    "run": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "command",
+        "kind",
+        "expect"
+      ],
+      "properties": {
+        "command": {
+          "type": "string",
+          "minLength": 8,
+          "description": "The exact command that reproduces the verdict from a checkout of this repository."
+        },
+        "kind": {
+          "enum": [
+            "core",
+            "conjectures",
+            "goal",
+            "attestation"
+          ],
+          "description": "core: self-contained Lean project, no imports. conjectures: Lean + Mathlib with the Bounty header/footer. goal: an upstream goal repository with its own comparator setup. attestation: re-check the archived external response; nothing to re-run."
+        },
+        "expect": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "log_line",
+            "exit"
+          ],
+          "properties": {
+            "log_line": {
+              "type": "string",
+              "minLength": 5
+            },
+            "exit": {
+              "type": "integer"
+            }
+          }
+        },
+        "params": {
+          "type": "object",
+          "description": "Inputs the kind needs: theorem names, header/footer, upstream repository and commit, bridge line.",
+          "additionalProperties": true
+        },
+        "replay_in_ci": {
+          "type": "boolean",
+          "description": "True when the case can be rebuilt from public inputs in a few seconds, so CI re-runs the checker instead of only checking hashes."
+        }
+      }
+    },
+    "date": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "description": "Date of the verdict."
+    },
+    "evidence_links": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "what",
+          "url"
+        ],
+        "properties": {
+          "what": {
+            "type": "string",
+            "minLength": 3
+          },
+          "url": {
+            "type": "string",
+            "pattern": "^https://"
+          }
+        }
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "description": "Extra files in the case directory that support the record, each hashed.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "path",
+          "sha256",
+          "what"
+        ],
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "sha256": {
+            "$ref": "#/$defs/sha256"
+          },
+          "what": {
+            "type": "string",
+            "minLength": 3
+          }
+        }
+      }
+    },
+    "notes": {
+      "type": "string",
+      "description": "What this case does and does not establish."
+    },
+    "integrity": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "What the record pins beyond the verdict. Two measured gaps make this necessary: the checker accepts a file with an added newline (statement identity is compared as Lean terms, not bytes), and it accepts a file carrying an unused `axiom` (the axiom filter judges the closure of the named theorem, not the text). So the record pins bytes and scans the artifact for proof escapes itself.",
+      "required": [
+        "byte_exact",
+        "text_scan"
+      ],
+      "properties": {
+        "byte_exact": {
+          "const": true,
+          "description": "sha256 and byte count of the artifact are recorded and re-checked; a one-byte edit is a different artifact even when the kernel still accepts it."
+        },
+        "text_scan": {
+          "enum": [
+            "clean",
+            "declared_hits"
+          ],
+          "description": "clean: no proof escape in the artifact. declared_hits: the artifact contains one and the record says exactly where."
+        },
+        "hits": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "file",
+              "token",
+              "line"
+            ],
+            "properties": {
+              "file": {
+                "type": "string"
+              },
+              "token": {
+                "enum": [
+                  "sorry",
+                  "admit",
+                  "axiom",
+                  "native_decide",
+                  "unsafe"
+                ]
+              },
+              "line": {
+                "type": "integer",
+                "minimum": 1
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "sha1": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    }
+  }
+}

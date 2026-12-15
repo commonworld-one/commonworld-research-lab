@@ -1,0 +1,26 @@
+name: Adversarial cases
+
+# Four classes of forgery, each refused by the local judge exactly as recorded in cases/. A case
+# that starts being accepted, that starts failing for another reason, or that stops failing at all
+# turns this job red — which is the only way these records mean anything a year from now.
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  adversarial:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install the Lean toolchains the records pin
+        run: |
+          curl -sSfL https://elan.lean-lang.org/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Install the schema validator
+        run: python3 -m pip install --quiet jsonschema
+      - name: The four forgery classes are refused exactly as recorded
+        run: bash tools/verify-adversarial.sh

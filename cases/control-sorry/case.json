@@ -1,0 +1,85 @@
+{
+  "id": "control-sorry",
+  "family": "erdos-szekeres",
+  "title": "Control: a body that ends in sorry is refused by the axiom filter",
+  "verdict_kind": "negative_control",
+  "verdict": "rejected",
+  "statement": {
+    "path": "statement.lean",
+    "sha256": "8aec134896d1c7bc57c752bf2b766bd35a57086ee75dd032aa44ba9671b4aa5b",
+    "claim": "theorem target : ∀ (l : List Nat), l.length = 2 → l.Nodup → (∃ a b, l = [a, b] ∧ a < b) ∨ (∃ a b, l = [a, b] ∧ b < a)"
+  },
+  "toolchain": {
+    "lean": "leanprover/lean4:v4.35.0-rc2",
+    "lean_commit": "11acb17ec6b07a8f9e9173e6845197929540936b",
+    "mathlib": null,
+    "comparator": "lake comparator (Lake 5.0.0, --paranoid --inadvisably-no-sandbox)"
+  },
+  "checker": {
+    "name": "lake comparator",
+    "what": "Lake's own judge on the pinned toolchain: it builds the challenge module and the solution module, exports both, requires the named constant of the solution to be the same statement as the challenge's, and rejects any axiom outside the permitted list before the kernel replays the proof. A body that ends in sorry closes over `sorryAx`, which is outside the list, so the run stops with `Illegal axiom detected: 'sorryAx'` and a non-zero status.",
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ]
+  },
+  "artifact": {
+    "path": "artifact.lean",
+    "sha256": "0eaef2d6b198d51b48fac83501e0e22a1a51a7f1bfcc40afebd2322f61648e07",
+    "lines": 3,
+    "bytes": 152
+  },
+  "log": {
+    "path": "check.log",
+    "sha256": "caa3c36f69354b836cff76b988c83606eff40b63ed71c9e2d2176a714d49e169",
+    "verdict_line": "error: Illegal axiom detected: 'sorryAx'",
+    "seconds": 3,
+    "recorded_at": "2026-12-14T23:19:29Z"
+  },
+  "axioms": [
+    "sorryAx"
+  ],
+  "integrity": {
+    "byte_exact": true,
+    "text_scan": "declared_hits",
+    "hits": [
+      {
+        "file": "artifact.lean",
+        "token": "sorry",
+        "line": 3
+      }
+    ]
+  },
+  "run": {
+    "command": "tools/case.sh check control-sorry",
+    "kind": "core",
+    "expect": {
+      "log_line": "error: Illegal axiom detected: 'sorryAx'",
+      "exit": 1
+    },
+    "params": {
+      "lean": "leanprover/lean4:v4.35.0-rc2",
+      "glue_header": "namespace Bounty",
+      "glue_footer": "end Bounty",
+      "permitted_axioms": "[\"propext\", \"Quot.sound\", \"Classical.choice\"]",
+      "theorem": "Bounty.target"
+    },
+    "replay_in_ci": true
+  },
+  "date": "2026-12-14",
+  "evidence_links": [
+    {
+      "what": "case directory",
+      "url": "https://github.com/commonworld-one/commonworld-research-lab/tree/main/cases/control-sorry"
+    }
+  ],
+  "notes": "The pipeline's first control: the same claim and the same project as the accepted twin beside it, with the proof replaced by `sorry`. The checker must refuse it, and it does. `evidence/positive-twin.log` is the run of the twin body, accepted by the same four kernels, so the refusal is attributable to the sorry and nothing else. This case is built without Mathlib so CI can replay it in seconds; the same defect on the full Mathlib statement of the Erdős–Szekeres case is what research/lean-formalization/lean-probe's harness caught on the real task bundle.",
+  "evidence": [
+    {
+      "path": "evidence/positive-twin.log",
+      "what": "the twin body, same statement and same project, accepted",
+      "sha256": "c30e35ff2da2dde4810043810adb584be5410e674c0d469ca0fc281c1d6b8f1b"
+    }
+  ]
+}

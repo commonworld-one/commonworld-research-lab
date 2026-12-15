@@ -15,3 +15,7 @@
 # Python local artifacts
 __pycache__/
 *.py[cod]
+
+# Case records pin their checker logs and their control transcripts by hash: the LaTeX
+# *.log rule above must not swallow them.
+!cases/**/*.log
