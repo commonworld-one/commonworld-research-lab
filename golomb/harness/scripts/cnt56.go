@@ -56,7 +56,8 @@ func checkLeaf(S []int) bool {
 		if c == g+1 && soft {
 			good := true
 			for _, x := range src {
-				if !in[(x+t)%m] {
+				// x+t is a source only if its own successor is also a note.
+				if !in[(x+2*t)%m] {
 					good = false
 					break
 				}

@@ -38,21 +38,21 @@ def forces_difference_set(g, b, m):
     return total, capacity, total == capacity
 
 
-def no_solution_of_brc_equation(limit):
-    """z^2 = 10 x^2 + 3 y^2 with x, y in [-limit, limit], not both zero."""
+def bounded_solutions(limit, a=10, b=3):
+    """Solutions to z² = a x² + b y² with nonnegative coordinates up to limit, not all zero."""
     squares = {}
     for z in range(limit + 1):
         squares[z * z] = z
     hits = []
     for x in range(0, limit + 1):
-        ax = 10 * x * x
+        ax = a * x * x
         if ax > limit * limit:
             break
         for y in range(0, limit + 1):
-            val = ax + 3 * y * y
+            val = ax + b * y * y
             if val > limit * limit:
                 break
-            if val in squares:
+            if val and val in squares:
                 hits.append((x, y, squares[val]))
     return hits
 
@@ -87,7 +87,13 @@ def main():
                 if (5 * z * z - (2 * x * x + 15 * y * y)) % 5 == 0 and x != 0:
                     step_ok = False
     print(f"    second step: 5 z'^2 ≡ 2x^2 (mod 5) forces x ≡ 0 (mod 5): {step_ok}")
-    hits = no_solution_of_brc_equation(a.range)
+    control = bounded_solutions(5, 9, 4)
+    if not (eq and ok and step_ok and (1, 2, 5) in control):
+        raise SystemExit("BRC arithmetic or positive control did not pass")
+    print("[control] z^2 = 9 x^2 + 4 y^2 admits (1, 2, 5): 25 = 9 + 16")
+    hits = bounded_solutions(a.range)
+    if hits:
+        raise SystemExit(f"unexpected solution(s) contradict the obstruction: {hits}")
     print(f"[4] brute force on z^2 = 10x^2 + 3y^2 for 0 <= x,y <= {a.range}: solutions {hits}")
     print()
     print("VERDICT: m = 53 carries no 13-note 3-Golomb ruler, under the strict rule and (since "

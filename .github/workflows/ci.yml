@@ -57,6 +57,25 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Rebuild the benchmark table from the logs it cites
         run: bash benchmark/reproduce.sh
+  golomb:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Validate the table, decisions, and known witnesses
+        working-directory: golomb/harness/scripts
+        run: |
+          python3 -m venv "$RUNNER_TEMP/golomb-venv"
+          source "$RUNNER_TEMP/golomb-venv/bin/activate"
+          python -m pip install python-sat==1.9.dev27
+          python make_table_cards02.py --check
+          ./run_all.sh build
+          python test_harness.py
+          python brc_53.py --range 25
+          ./run_all.sh check
+      - name: Check the independent Go leaf predicate
+        working-directory: golomb/harness/scripts
+        run: go test cnt56.go cnt56_test.go
   links:
     runs-on: ubuntu-latest
     timeout-minutes: 10

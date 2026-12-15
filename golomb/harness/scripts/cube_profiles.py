@@ -48,7 +48,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("g", type=int); ap.add_argument("b", type=int); ap.add_argument("m", type=int)
     ap.add_argument("--rule", default="strict")
-    ap.add_argument("--order", type=int, default=0, help="subgroup order (default: largest proper)")
+    ap.add_argument("--order", type=int, help="subgroup order (default: largest proper)")
     ap.add_argument("--jobs", type=int, default=3)
     ap.add_argument("--solver", default="kissat404")
     ap.add_argument("--timeout", type=int, default=0, help="per-branch seconds (0 = none)")
@@ -56,8 +56,11 @@ def main():
     a = ap.parse_args()
     n = a.g + a.b
     m = a.m
-    divs = [d for d in range(1, m) if m % d == 0]
-    order = a.order or max(divs)
+    if m <= 0 or a.g <= 0 or a.b < 0:
+        ap.error("need positive modulus and g, and nonnegative b")
+    order = a.order if a.order is not None else max((d for d in range(1, m) if m % d == 0), default=1)
+    if order <= 0 or m % order:
+        ap.error("subgroup order must be a positive divisor of the modulus")
     q = m // order
     cand = [p for p in all_profiles(n, q, order) if profile_ok(m, n, a.g, p, a.rule)]
     print(f"cell ({a.g},{a.b}) m={m} rule={a.rule}: subgroup of order {order} (q={q} cosets), "

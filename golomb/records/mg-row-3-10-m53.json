@@ -31,8 +31,9 @@
   "reason": "156 = 3*52 forces every nonzero shift to carry exactly three pairs, i.e. a cyclic (53,13,3) difference set; the associated symmetric 2-(53,13,3) design is excluded by Bruck-Ryser-Chowla because z^2 = 10x^2 + 3y^2 has no nontrivial integer solution"
  },
  "negative_control": {
-  "what": "the same equation with lambda = 2, z^2 = 11x^2 + 2y^2, is satisfiable (x=1,y=1,z=13) — so the test is not vacuous",
-  "result": "the script prints the equation it tests; running it on a parameter set that passes is a one-line change"
+  "what": "the positive control z^2 = 9x^2 + 4y^2 is satisfied by (x,y,z) = (1,2,5): 25 = 9 + 16",
+  "result": "brc_53.py --range 25: the shared bounded search found (1, 2, 5) in the positive control and found no solution to the obstruction equation in the sampled range. The proof is the descent, not the sampled range.",
+  "control_script_sha256": "69ab80c3c49d5715e02f16f95eb47bcf851635e53d5f22828ed0f599dbb47df1"
  },
  "verdict": "B correct — m = 53 is impossible; it rests on a published theorem (BRC) whose hypothesis is checked mechanically here, not on a search",
  "limits": [

@@ -54,7 +54,7 @@
    "reflection_orbits": 6,
    "affine_orbits": 1,
    "statement": "all 672 are one affine orbit of the pinned witness {0,1,2,4,8,9,13,19,21,24,31,34,40} under x -> u x + v with u a unit of Z/56; the orbit has 672 elements, so the stabiliser has order 2",
-   "relations": "no 13-set is invariant under a nonzero shift (13 is prime and does not divide 56) and none is invariant under a reflection (a reflection of Z/56 has 0 or 2 fixed points, so an invariant set has even size); hence all = 56*translation = 13*contains_0 = 112*reflection, and each of the three equalities was checked on the found solutions",
+   "relations": "Every translation orbit has 56 sets and 13 sets containing zero. Direct comparison of the enumerated translation classes with their mirrors finds no reflection stabilisers. Thus all = 56*translation = 112*reflection and 13*all = 56*contains_0.",
    "profile": "every one of the 672 rulers has multiplicity profile {0: 3, 3: 52}: 52 shifts carry exactly three sources, three carry none"
   }
  },

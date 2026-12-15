@@ -77,15 +77,13 @@ def run_cell(g, b, rule, solver="kissat404", max_moduli=8, dfs_for_unsat=True):
         r = decide(g, b, m, rule, solver)
         row = dict(m=m, verdict=r["verdict"], seconds=r["seconds"], set=r["set"],
                    vars=r["vars"], clauses=r["clauses"], solver=solver)
-        if r["verdict"] == "SAT":
-            row["dfs"] = dfs(g, b, m, soft) if dfs_for_unsat else None
-        else:
-            if dfs_for_unsat:
-                d = dfs(g, b, m, soft)
-                row["dfs"] = d
-                if d["found"]:
-                    row["verdict"] = "CONFLICT"
-                    row["set"] = d["set"]
+        if r["verdict"] not in ("SAT", "UNSAT"):
+            raise ValueError(f"unrecognized solver verdict: {r['verdict']}")
+        if dfs_for_unsat:
+            d = dfs(g, b, m, soft)
+            row["dfs"] = d
+            if (r["verdict"] == "SAT") != d["found"]:
+                row["verdict"] = "CONFLICT"
         rows.append(row)
         if row["verdict"] != "UNSAT":
             break
@@ -114,7 +112,8 @@ def main():
                   f"{[(x['m'], x['verdict']) for x in r['rows']]}", flush=True)
             (HERE / a.out).write_text(json.dumps(res, indent=1))
     print("wrote", HERE / a.out)
+    return int(any(row["verdict"] == "CONFLICT" for result in res for row in result["rows"]))
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
