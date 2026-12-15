@@ -1,0 +1,64 @@
+{
+ "family": "modular-golomb",
+ "source": {
+  "paper": "https://arxiv.org/abs/2605.14229",
+  "problem": 6,
+  "quote": "Given g and b, what is the smallest m such that Z/mZ contains g + b elements making a g-Golomb ruler? (Gupta-O'Bryant, arXiv:2605.14229v2)",
+  "note": "This record is about the row (3,10) at m = 55: Z/55 carries no 13-note 3-Golomb ruler. The previous pass established it by an exhaustive walk in C++; this record carries what Lean accepts of it and measures what it does not."
+ },
+ "pins": {
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "commit": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+  "mathlib": null,
+  "machine": "arm64 Darwin 27.2.0",
+  "lean_files": {
+   "ModularGolomb/Walk.lean": "487 lines: multiplicities, the cut, soundness, the covering lemma, translation invariance, the deciding theorem",
+   "ModularGolomb/Cards03.lean": "52 lines: (2,3) at m = 8, 9 decided in the kernel; m = 53, 54, 55 of row (3,10) stated as equivalences"
+  },
+  "build": {
+   "command": "rm -rf .lake && lake build",
+   "wall_seconds": 6.7,
+   "jobs": 16
+  }
+ },
+ "date": "2026-12-15",
+ "id": "mg-lean-m55",
+ "title": "row (3,10) at m = 55: the walk is formalized and proved to decide the cell; the kernel cannot evaluate it",
+ "criterion": "lake build && lake env lean AxCheck.lean — every listed theorem must elaborate with axiom closure exactly [propext, Classical.choice, Quot.sound], and grep -rn -E '\\bsorry\\b|\\bnative_decide\\b|^\\s*axiom\\b' over ModularGolomb must be empty",
+ "run": {
+  "command": "./run_all.sh lean",
+  "axioms": "every theorem of the development, including not_fitsStrict_iff_noRuler, no_fitsStrict_2_3_8/9 and row_3_10_at_53/54/55, depends on [propext, Classical.choice, Quot.sound] and nothing else",
+  "audit": "grep over ModularGolomb/*.lean: no sorry, no native_decide, no axiom, no admit",
+  "proved": [
+   "r_le_cons, r_le_of_subset — adding a note never lowers a multiplicity, which is the prune's justification",
+   "prefixOk_of_subset — every sub-multiset of a ruler's prefix is admissible, the covering lemma",
+   "step_sound — a leaf of the walk is a strict ruler",
+   "step_complete — a strict ruler of length n containing 0 is reached by the walk whenever fuel >= (m - cand) + (n - |P|), in particular with fuel = (n+1)(m+1)",
+   "r_shift — translation is free, so the canonical space 0 in S is sufficient",
+   "not_fitsStrict_iff_noRuler — refuting the canonical space by this walk is equivalent to refuting the cell"
+  ]
+ },
+ "result": {
+  "verdict": "accepted",
+  "claim": "the statement Not (FitsStrict 3 10 55) is equivalent to the single kernel term noRuler 3 13 55 = true (proved); the evaluation of that term is the only thing left, and it is measured out of reach"
+ },
+ "measured_cost": {
+  "walk_nodes_m55": 2775540129,
+  "walk_nodes_m54_soft": 2119398913,
+  "kernel_rate": "the formalized walk decided 3 060 nodes in 20.3 s (measure/T2.lean) and did not finish 4 696 nodes in 12 minutes; about 150 nodes/s at the size it can reach",
+  "fast_prototype": "measure/Packed.lean — the same walk with multiplicities packed three bits per shift in one Nat, run under #eval: 10^4 nodes/s (200 284 nodes in 19.7 s). Its specification is not mechanized, so it is a timing artifact only.",
+  "extrapolation": "2 775 540 129 walk nodes is 77 CPU-hours at 10^4 nodes/s and of order two years at the formalized rate; either way it is four to five orders of magnitude outside a 300 s verdict budget"
+ },
+ "negative_control": {
+  "what": "the walk must still find rulers where they exist, otherwise the prune is over-strict: #eval noRuler 2 6 18 = false and #eval noRuler 2 5 11 = false, and the cells (2,3) at m = 8 and m = 9 are decided inside the build",
+  "result": "both false, i.e. a ruler is reported at m = 18 for (2,4) and at m = 11 for (2,3), matching the table"
+ },
+ "verdict": "partial — and where exactly: the cut and its covering lemma are kernel-checked, and the m = 55 verdict is proved to be exactly one walk term; the walk itself is excluded by exhaustive enumeration, 2 775 540 129 nodes, not mechanized",
+ "limits": [
+  "excluded by exhaustive enumeration, 2 775 540 129 nodes, not mechanized",
+  "the soft rule at m = 55 needs no separate treatment because the two rules coincide there (4t = 0 mod 55 forces t = 0), but that equality is not mechanized here",
+  "the axiom closure covers the theorems of the file; it says nothing about the external C++ walk, which is checked against a second independent implementation instead",
+  "the walk formalized here recomputes multiplicities from the prefix, so a node costs O(m k^2) reductions; a packed-state version would need its own invariant development"
+ ],
+ "reproduce": "./run_all.sh lean   (and ./run_all.sh measure for the kernel timing)"
+}

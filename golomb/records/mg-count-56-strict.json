@@ -1,0 +1,76 @@
+{
+ "family": "modular-golomb",
+ "source": {
+  "paper": "https://arxiv.org/abs/2605.14229",
+  "problem": 6,
+  "quote": "Given g and b, what is the smallest m such that Z/mZ contains g + b elements making a g-Golomb ruler? (Gupta-O'Bryant, arXiv:2605.14229v2)",
+  "note": "The article asks for the smallest modulus; this record answers the counting question the same row forces at the first modulus where a ruler exists: how many 13-note arrangements in Z/56 satisfy the rule. The predicate is the pinned one, Note.validStrict."
+ },
+ "pins": {
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "commit": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+  "mathlib": null,
+  "machine": "arm64 Darwin 27.2.0 (Apple clang 21.0.0, go1.26.1, 8 cores)",
+  "script_sha256": {
+   "count_exact.cpp": "76684e5227313b51619fa2e0bba6290e4e690ae100aee1f4f2d2f13c5002ed8c",
+   "sweep_count.sh": "2069342897ebf356467c254d531b10a814cfe0339b9ca5aa96449c7f4e6b9e5a",
+   "cnt56.go": "b6d045b96601c336b8fd32898336827e90f3ba7dcb1a09fea7abc36328968925",
+   "count_orbits.py": "f1b96de3b151a48433b70695dbe43fd860ab50ceae87b049f755f0830de2b5d8",
+   "orbit.py": "4eb1a160a4cf9b3e83066e8fd5f28839d99094df137f2766ca414529883ac6e9",
+   "verify.py": "238c636ae3a1ed6aee99d702047df5edfa76c74750dceb1c85233a66eaba84fa"
+  }
+ },
+ "date": "2026-12-15",
+ "id": "mg-count-56-strict",
+ "title": "Z/56 carries exactly 672 thirteen-note strict 3-Golomb rulers, and all 672 are one affine orbit of the pinned witness",
+ "criterion": "./sweep_count.sh 3 10 56 [--full] — exhaustive walk with the single sound prune 'a shift whose multiplicity already exceeds 3 kills the subtree'; the run prints the node, leaf and prune counts per subtree and the summed COUNT valid_sets, which is the answer. The count is the output; the exit status is always 0.",
+ "run": {
+  "command": "./sweep_count.sh 3 10 56 --jobs 7   and   ./sweep_count.sh 3 10 56 --full --jobs 4",
+  "space": "all 13-subsets of Z/56 containing 0, notes in increasing order; the second run drops the reflection condition 'smallest nonzero note <= 28'",
+  "half_space": {
+   "branches": 28,
+   "sets_containing_0": 156,
+   "nodes": 3074745079,
+   "cap_prunes": 11383591190,
+   "seconds": 190
+  },
+  "full_space": {
+   "branches": 55,
+   "sets_containing_0": 156,
+   "nodes": 3076888994,
+   "cap_prunes": 11386170187,
+   "seconds": 188
+  },
+  "second_route": {
+   "what": "cnt56.go — independent implementation: different language, different traversal split, leaf predicate recomputed from the definition, and it counts translation classes instead of sets containing 0",
+   "result": "translation_classes=12, leaves=156, nodes=3076888994, 387 s",
+   "closure": "12 classes x 56 translates = 672 sets"
+  },
+  "orbit_arithmetic": {
+   "script": "count_orbits.py",
+   "all": 672,
+   "contains_0": 156,
+   "translation_classes": 12,
+   "reflection_orbits": 6,
+   "affine_orbits": 1,
+   "statement": "all 672 are one affine orbit of the pinned witness {0,1,2,4,8,9,13,19,21,24,31,34,40} under x -> u x + v with u a unit of Z/56; the orbit has 672 elements, so the stabiliser has order 2",
+   "relations": "no 13-set is invariant under a nonzero shift (13 is prime and does not divide 56) and none is invariant under a reflection (a reflection of Z/56 has 0 or 2 fixed points, so an invariant set has even size); hence all = 56*translation = 13*contains_0 = 112*reflection, and each of the three equalities was checked on the found solutions",
+   "profile": "every one of the 672 rulers has multiplicity profile {0: 3, 3: 52}: 52 shifts carry exactly three sources, three carry none"
+  }
+ },
+ "result": {
+  "verdict": "accepted",
+  "claim": "the number of 13-element subsets S of Z/56 with |sources(t)| <= 3 for every nonzero t is 672; all 672 are one affine orbit of the pinned witness"
+ },
+ "negative_control": {
+  "what": "crosscheck_small.py compares, on 12 small cells x 2 rules, the count of valid sets between this walk and the literal predicate; a counting walk that prunes too early shows up as a disagreement there. Separately, a branch seeded with a known violator must count zero.",
+  "result": "24 comparisons, all equal; the seeded walk reports valid_sets=0"
+ },
+ "verdict": "B correct — the count is 672, obtained by two independent enumerations that agree exactly and by the orbit arithmetic executed on the solution set itself",
+ "limits": [
+  "the count is computational: no kernel proof evaluates a walk of this size (measured; see mg-lean-m55 for the numbers)",
+  "the two enumerations agree on the count but share the same mathematical idea (breadth of the pruned tree); their independence is in the code, the traversal and the counted quantity, not in the method",
+  "the reflection condition turned out to be vacuous at m = 56 — every set containing 0 has its smallest nonzero note <= 28 — which is why the half and full walks agree exactly; this was checked by running both, not assumed"
+ ],
+ "reproduce": "./run_all.sh count56"
+}

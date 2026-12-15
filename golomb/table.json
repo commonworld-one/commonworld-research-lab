@@ -1,0 +1,795 @@
+{
+ "family": "modular-golomb",
+ "pass_": "cards-03",
+ "question": "Given g, b: the smallest m such that Z/mZ contains g + b elements making a g-Golomb ruler (Gupta-O'Bryant, arXiv:2605.14229v2, problem 6).",
+ "rules": {
+  "strict": "every nonzero shift carries at most g sources",
+  "soft": "at most g, or g+1 whose source set is invariant under +t"
+ },
+ "rows": [
+  {
+   "g": 2,
+   "b": 3,
+   "notes": 5,
+   "rule": "soft",
+   "smallest_m": 11,
+   "counting_bound": 11,
+   "excluded_by_search": [],
+   "witness": [
+    0,
+    1,
+    2,
+    4,
+    7
+   ],
+   "note": "closed by the first pass",
+   "dfs": []
+  },
+  {
+   "g": 2,
+   "b": 3,
+   "notes": 5,
+   "rule": "strict",
+   "smallest_m": 11,
+   "counting_bound": 11,
+   "excluded_by_search": [],
+   "witness": [
+    0,
+    1,
+    2,
+    4,
+    7
+   ],
+   "note": "closed by the first pass",
+   "dfs": []
+  },
+  {
+   "g": 2,
+   "b": 4,
+   "notes": 6,
+   "rule": "soft",
+   "smallest_m": 18,
+   "counting_bound": 15,
+   "excluded_by_search": [
+    15,
+    16,
+    17
+   ],
+   "witness": [
+    0,
+    1,
+    2,
+    4,
+    7,
+    12
+   ],
+   "note": "",
+   "dfs": [
+    "RESULT m=15 g=2 n=6 rule=soft refl=1 prefix=0 found=0 nodes=2485 leaves=1152 cap_prunes=787 seconds=0.00",
+    "RESULT m=16 g=2 n=6 rule=soft refl=1 prefix=0 found=0 nodes=3424 leaves=1722 cap_prunes=1083 seconds=0.00",
+    "RESULT m=17 g=2 n=6 rule=soft refl=1 prefix=0 found=0 nodes=5550 leaves=3233 cap_prunes=1022 seconds=0.00",
+    "RESULT m=18 g=2 n=6 rule=soft refl=1 prefix=0 found=1 nodes=92 leaves=72 cap_prunes=36 seconds=0.00"
+   ]
+  },
+  {
+   "g": 2,
+   "b": 4,
+   "notes": 6,
+   "rule": "strict",
+   "smallest_m": 18,
+   "counting_bound": 16,
+   "excluded_by_search": [
+    16,
+    17
+   ],
+   "witness": [
+    0,
+    1,
+    2,
+    4,
+    7,
+    12
+   ],
+   "note": "16, 17 excluded by the soft walk (a strict ruler is a soft one)",
+   "dfs": []
+  },
+  {
+   "g": 2,
+   "b": 5,
+   "notes": 7,
+   "rule": "strict",
+   "smallest_m": 24,
+   "counting_bound": 22,
+   "excluded_by_search": [
+    22,
+    23
+   ],
+   "witness": [
+    0,
+    1,
+    2,
+    4,
+    7,
+    15,
+    19
+   ],
+   "note": "",
+   "dfs": [
+    "RESULT m=22 g=2 n=7 rule=strict refl=1 prefix=0 found=0 nodes=9604 leaves=0 cap_prunes=22806 seconds=0.00",
+    "RESULT m=23 g=2 n=7 rule=strict refl=1 prefix=0 found=0 nodes=13230 leaves=0 cap_prunes=33024 seconds=0.00",
+    "RESULT m=24 g=2 n=7 rule=strict refl=1 prefix=0 found=1 nodes=11 leaves=1 cap_prunes=51 seconds=0.00"
+   ]
+  },
+  {
+   "g": 3,
+   "b": 3,
+   "notes": 6,
+   "rule": "soft",
+   "smallest_m": 11,
+   "counting_bound": 11,
+   "excluded_by_search": [],
+   "witness": [
+    0,
+    1,
+    2,
+    4,
+    5,
+    7
+   ],
+   "note": "closed by the first pass",
+   "dfs": []
+  },
+  {
+   "g": 3,
+   "b": 3,
+   "notes": 6,
+   "rule": "strict",
+   "smallest_m": 11,
+   "counting_bound": 11,
+   "excluded_by_search": [],
+   "witness": [
+    0,
+    1,
+    2,
+    4,
+    5,
+    7
+   ],
+   "note": "closed by the first pass",
+   "dfs": []
+  },
+  {
+   "g": 3,
+   "b": 4,
+   "notes": 7,
+   "rule": "soft",
+   "smallest_m": 15,
+   "counting_bound": 15,
+   "excluded_by_search": [],
+   "witness": [
+    0,
+    1,
+    2,
+    4,
+    5,
+    8,
+    10
+   ],
+   "note": "closed by the first pass",
+   "dfs": []
+  },
+  {
+   "g": 3,
+   "b": 4,
+   "notes": 7,
+   "rule": "strict",
+   "smallest_m": 15,
+   "counting_bound": 15,
+   "excluded_by_search": [],
+   "witness": [
+    0,
+    1,
+    2,
+    4,
+    5,
+    8,
+    10
+   ],
+   "note": "closed by the first pass",
+   "dfs": []
+  },
+  {
+   "g": 3,
+   "b": 5,
+   "notes": 8,
+   "rule": "soft",
+   "smallest_m": 20,
+   "counting_bound": 20,
+   "excluded_by_search": [],
+   "witness": [
+    0,
+    2,
+    3,
+    5,
+    9,
+    10,
+    11,
+    15
+   ],
+   "note": "",
+   "dfs": [
+    "RESULT m=20 g=3 n=8 rule=soft refl=1 prefix=0 found=1 nodes=579 leaves=373 cap_prunes=404 seconds=0.00"
+   ]
+  },
+  {
+   "g": 3,
+   "b": 5,
+   "notes": 8,
+   "rule": "strict",
+   "smallest_m": 21,
+   "counting_bound": 18,
+   "excluded_by_search": [
+    20
+   ],
+   "witness": [
+    0,
+    1,
+    2,
+    3,
+    5,
+    8,
+    12,
+    16
+   ],
+   "note": "the soft witness at 20 carries four pairs on shifts 5, 10, 15 and is not strict",
+   "dfs": []
+  },
+  {
+   "g": 3,
+   "b": 6,
+   "notes": 9,
+   "rule": "soft",
+   "smallest_m": 24,
+   "counting_bound": 24,
+   "excluded_by_search": [],
+   "witness": [
+    0,
+    6,
+    7,
+    12,
+    16,
+    18,
+    20,
+    21,
+    23
+   ],
+   "note": "",
+   "dfs": [
+    "RESULT m=24 g=3 n=9 rule=soft refl=1 prefix=0 found=1 nodes=10772 leaves=4313 cap_prunes=13381 seconds=0.00"
+   ]
+  },
+  {
+   "g": 3,
+   "b": 6,
+   "notes": 9,
+   "rule": "strict",
+   "smallest_m": 26,
+   "counting_bound": 25,
+   "excluded_by_search": [
+    25
+   ],
+   "witness": [
+    0,
+    1,
+    3,
+    6,
+    7,
+    8,
+    11,
+    15,
+    17
+   ],
+   "note": "",
+   "dfs": [
+    "RESULT m=25 g=3 n=9 rule=strict found=0 nodes=175862 leaves=0 cap_prunes=306126",
+    "RESULT m=26 g=3 n=9 rule=strict found=1 nodes=1761 leaves=1 cap_prunes=6703"
+   ]
+  },
+  {
+   "g": 3,
+   "b": 7,
+   "notes": 10,
+   "rule": "soft",
+   "smallest_m": 32,
+   "counting_bound": 31,
+   "excluded_by_search": [
+    31
+   ],
+   "witness": [
+    0,
+    4,
+    11,
+    12,
+    20,
+    22,
+    26,
+    28,
+    29,
+    31
+   ],
+   "note": "",
+   "dfs": [
+    "RESULT m=31 g=3 n=10 rule=soft refl=1 prefix=0 found=0 nodes=8408670 leaves=2183800 cap_prunes=8540532 seconds=1.79",
+    "RESULT m=32 g=3 n=10 rule=soft refl=1 prefix=0 found=1 nodes=40045 leaves=19587 cap_prunes=65565 seconds=0.01"
+   ]
+  },
+  {
+   "g": 3,
+   "b": 7,
+   "notes": 10,
+   "rule": "strict",
+   "smallest_m": 33,
+   "counting_bound": 31,
+   "excluded_by_search": [
+    31,
+    32
+   ],
+   "witness": [
+    0,
+    3,
+    5,
+    8,
+    9,
+    12,
+    16,
+    26,
+    27,
+    28
+   ],
+   "note": "",
+   "dfs": [
+    "RESULT m=31 g=3 n=10 rule=strict found=0 nodes=1578043 leaves=0 cap_prunes=3419869",
+    "RESULT m=32 g=3 n=10 rule=strict refl=1 prefix=0 found=0 nodes=1888159 leaves=0 cap_prunes=4299256 seconds=0.25",
+    "RESULT m=33 g=3 n=10 rule=strict refl=1 prefix=0 found=1 nodes=22 leaves=1 cap_prunes=115 seconds=0.00"
+   ]
+  },
+  {
+   "g": 3,
+   "b": 8,
+   "notes": 11,
+   "rule": "soft",
+   "smallest_m": 40,
+   "counting_bound": 38,
+   "excluded_by_search": [
+    38,
+    39
+   ],
+   "witness": [
+    0,
+    4,
+    5,
+    8,
+    18,
+    19,
+    21,
+    28,
+    34,
+    36,
+    39
+   ],
+   "note": "closed this pass: 38 and 39 excluded by CNF (205 s, 222 s) and by the complete soft walk; the witness at 40 uses the exception once (profile {1:2, 2:4, 3:32, 4:1})",
+   "dfs": [
+    "COUNT valid_sets=0",
+    "COUNT valid_sets=0",
+    "COUNT valid_sets=1"
+   ]
+  },
+  {
+   "g": 3,
+   "b": 8,
+   "notes": 11,
+   "rule": "strict",
+   "smallest_m": 40,
+   "counting_bound": 38,
+   "excluded_by_search": [
+    38,
+    39
+   ],
+   "witness": [
+    0,
+    3,
+    10,
+    12,
+    14,
+    19,
+    20,
+    21,
+    24,
+    25,
+    37
+   ],
+   "note": "the lower side is also covered by the soft walk of this pass, which closed 38 and 39",
+   "dfs": [
+    "COUNT valid_sets=0",
+    "COUNT valid_sets=0",
+    "COUNT valid_sets=1"
+   ]
+  },
+  {
+   "g": 4,
+   "b": 4,
+   "notes": 8,
+   "rule": "soft",
+   "smallest_m": 15,
+   "counting_bound": 15,
+   "excluded_by_search": [],
+   "witness": [
+    0,
+    1,
+    3,
+    5,
+    6,
+    7,
+    8,
+    12
+   ],
+   "note": "",
+   "dfs": [
+    "RESULT m=15 g=4 n=8 rule=soft refl=1 prefix=0 found=1 nodes=161 leaves=92 cap_prunes=54 seconds=0.00"
+   ]
+  },
+  {
+   "g": 4,
+   "b": 4,
+   "notes": 8,
+   "rule": "strict",
+   "smallest_m": 15,
+   "counting_bound": 15,
+   "excluded_by_search": [],
+   "witness": [
+    0,
+    3,
+    4,
+    6,
+    8,
+    9,
+    10,
+    11
+   ],
+   "note": "",
+   "dfs": [
+    "RESULT m=15 g=4 n=8 rule=strict found=1 nodes=42 leaves=1 cap_prunes=93"
+   ]
+  },
+  {
+   "g": 4,
+   "b": 5,
+   "notes": 9,
+   "rule": "soft",
+   "smallest_m": 19,
+   "counting_bound": 19,
+   "excluded_by_search": [],
+   "witness": [
+    0,
+    1,
+    2,
+    3,
+    5,
+    7,
+    12,
+    13,
+    16
+   ],
+   "note": "",
+   "dfs": [
+    "RESULT m=19 g=4 n=9 rule=soft refl=1 prefix=0 found=1 nodes=1030 leaves=520 cap_prunes=681 seconds=0.00"
+   ]
+  },
+  {
+   "g": 4,
+   "b": 5,
+   "notes": 9,
+   "rule": "strict",
+   "smallest_m": 19,
+   "counting_bound": 19,
+   "excluded_by_search": [],
+   "witness": [
+    0,
+    2,
+    4,
+    9,
+    10,
+    13,
+    16,
+    17,
+    18
+   ],
+   "note": "",
+   "dfs": [
+    "RESULT m=19 g=4 n=9 rule=strict found=1 nodes=193 leaves=1 cap_prunes=548"
+   ]
+  },
+  {
+   "g": 4,
+   "b": 6,
+   "notes": 10,
+   "rule": "soft",
+   "smallest_m": 24,
+   "counting_bound": 24,
+   "excluded_by_search": [],
+   "witness": [
+    0,
+    1,
+    2,
+    4,
+    5,
+    8,
+    10,
+    12,
+    13,
+    19
+   ],
+   "note": "",
+   "dfs": [
+    "COUNT valid_sets=1"
+   ]
+  },
+  {
+   "g": 4,
+   "b": 6,
+   "notes": 10,
+   "rule": "strict",
+   "smallest_m": 24,
+   "counting_bound": 24,
+   "excluded_by_search": [],
+   "witness": [
+    0,
+    1,
+    4,
+    5,
+    7,
+    10,
+    11,
+    12,
+    20,
+    22
+   ],
+   "note": "",
+   "dfs": [
+    "COUNT valid_sets=1"
+   ]
+  },
+  {
+   "g": 4,
+   "b": 7,
+   "notes": 11,
+   "rule": "soft",
+   "smallest_m": 30,
+   "counting_bound": 29,
+   "excluded_by_search": [
+    29
+   ],
+   "witness": [
+    0,
+    5,
+    10,
+    11,
+    13,
+    19,
+    21,
+    22,
+    23,
+    25,
+    26
+   ],
+   "note": "closed this pass: 29 excluded by CNF (26.4 s) and by the full walk; the witness at 30 is strict (profile {2:2, 3:2, 4:25})",
+   "dfs": [
+    "RESULT m=29 g=4 n=11 rule=soft found=0 (cells.py)"
+   ]
+  },
+  {
+   "g": 4,
+   "b": 7,
+   "notes": 11,
+   "rule": "strict",
+   "smallest_m": 30,
+   "counting_bound": 29,
+   "excluded_by_search": [
+    29
+   ],
+   "witness": [
+    0,
+    5,
+    10,
+    11,
+    13,
+    19,
+    21,
+    22,
+    23,
+    25,
+    26
+   ],
+   "note": "closed this pass: 29 excluded by CNF (26.4 s) and by the full walk; the witness at 30 is strict (profile {2:2, 3:2, 4:25})",
+   "dfs": [
+    "RESULT m=29 g=4 n=11 rule=soft found=0 (cells.py)"
+   ]
+  },
+  {
+   "g": 5,
+   "b": 4,
+   "notes": 9,
+   "rule": "soft",
+   "smallest_m": 16,
+   "counting_bound": 15,
+   "excluded_by_search": [
+    15
+   ],
+   "witness": [
+    0,
+    1,
+    2,
+    4,
+    5,
+    6,
+    8,
+    9,
+    11
+   ],
+   "note": "",
+   "dfs": [
+    "COUNT valid_sets=0",
+    "COUNT valid_sets=1"
+   ]
+  },
+  {
+   "g": 5,
+   "b": 4,
+   "notes": 9,
+   "rule": "strict",
+   "smallest_m": 16,
+   "counting_bound": 16,
+   "excluded_by_search": [],
+   "witness": [
+    0,
+    1,
+    3,
+    4,
+    5,
+    6,
+    7,
+    10,
+    12
+   ],
+   "note": "",
+   "dfs": [
+    "COUNT valid_sets=1"
+   ]
+  },
+  {
+   "g": 5,
+   "b": 5,
+   "notes": 10,
+   "rule": "soft",
+   "smallest_m": 19,
+   "counting_bound": 18,
+   "excluded_by_search": [
+    18
+   ],
+   "witness": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    8,
+    9,
+    11,
+    12,
+    17
+   ],
+   "note": "closed this pass: 18 excluded by CNF and by the full walk, witness at 19",
+   "dfs": [
+    "RESULT m=18 g=5 n=10 rule=soft found=0 (cells.py, both solvers agree)"
+   ]
+  },
+  {
+   "g": 5,
+   "b": 5,
+   "notes": 10,
+   "rule": "strict",
+   "smallest_m": 19,
+   "counting_bound": 18,
+   "excluded_by_search": [
+    18
+   ],
+   "witness": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    8,
+    9,
+    11,
+    12,
+    17
+   ],
+   "note": "closed this pass: 18 excluded by the soft walk (a strict ruler is a soft one); the witness at 19 is strict (profile {0:23,1:12,2:2,3:2,4:12,5:4})",
+   "dfs": [
+    "RESULT m=18 g=5 n=10 rule=strict found=0 (cells.py, both solvers agree)"
+   ]
+  }
+ ],
+ "row_3_10": [
+  {
+   "g": 3,
+   "b": 10,
+   "notes": 13,
+   "rule": "strict",
+   "smallest_m": 56,
+   "counting_bound": 53,
+   "excluded_by_search": [
+    54,
+    55
+   ],
+   "excluded_by_proof": [
+    53
+   ],
+   "witness": [
+    0,
+    1,
+    2,
+    4,
+    8,
+    9,
+    13,
+    19,
+    21,
+    24,
+    31,
+    34,
+    40
+   ],
+   "note": "53 is excluded by Bruck-Ryser-Chowla (the counting bound is exact there, so every shift would carry exactly three pairs, i.e. a cyclic (53,13,3) difference set); 55 by exhaustive enumeration (2 775 540 129 nodes) and 54 under the *soft* rule (2 119 398 913 nodes), which also excludes it strictly; 56 is the pin's witness"
+  },
+  {
+   "g": 3,
+   "b": 10,
+   "notes": 13,
+   "rule": "soft",
+   "smallest_m": 56,
+   "counting_bound": 52,
+   "excluded_by_search": [
+    54,
+    55
+   ],
+   "excluded_by_proof": [
+    53
+   ],
+   "witness": [
+    0,
+    1,
+    2,
+    4,
+    8,
+    9,
+    13,
+    19,
+    21,
+    24,
+    31,
+    34,
+    40
+   ],
+   "note": "the soft and strict rules coincide at 53 and 55 (gcd(4,m) = 1), and 54 is excluded for the soft rule itself; so the row has the same value under both rules"
+  }
+ ],
+ "toolchain": {
+  "lean": "leanprover/lean4:v4.36.0",
+  "lean_commit": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+  "mathlib": null,
+  "solver": "python-sat kissat404 / cadical195",
+  "judge": "lake comparator --paranoid --inadvisably-no-sandbox"
+ }
+}

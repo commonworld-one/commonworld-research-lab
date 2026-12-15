@@ -1,0 +1,75 @@
+{
+ "family": "modular-golomb",
+ "source": {
+  "paper": "https://arxiv.org/abs/2605.14229",
+  "problem": 6,
+  "quote": "Given g and b, what is the smallest m such that Z/mZ contains g + b elements making a g-Golomb ruler? (Gupta-O'Bryant, arXiv:2605.14229v2)",
+  "note": "The article asks for the smallest modulus; this record answers the counting question the same row forces at the first modulus where a ruler exists: how many 13-note arrangements in Z/56 satisfy the rule. The predicate is the pinned one, Note.validStrict."
+ },
+ "pins": {
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "commit": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+  "mathlib": null,
+  "machine": "arm64 Darwin 27.2.0 (Apple clang 21.0.0, go1.26.1, 8 cores)",
+  "script_sha256": {
+   "count_exact.cpp": "76684e5227313b51619fa2e0bba6290e4e690ae100aee1f4f2d2f13c5002ed8c",
+   "sweep_count.sh": "2069342897ebf356467c254d531b10a814cfe0339b9ca5aa96449c7f4e6b9e5a",
+   "cnt56.go": "b6d045b96601c336b8fd32898336827e90f3ba7dcb1a09fea7abc36328968925",
+   "count_orbits.py": "f1b96de3b151a48433b70695dbe43fd860ab50ceae87b049f755f0830de2b5d8",
+   "orbit.py": "4eb1a160a4cf9b3e83066e8fd5f28839d99094df137f2766ca414529883ac6e9",
+   "verify.py": "238c636ae3a1ed6aee99d702047df5edfa76c74750dceb1c85233a66eaba84fa"
+  }
+ },
+ "date": "2026-12-15",
+ "id": "mg-count-56-soft",
+ "title": "Z/56 carries the same 672 rulers under the soft rule: the 4-source exception is never used at this modulus",
+ "criterion": "./sweep_count.sh 3 10 56 --soft [--full] — the same walk with the per-shift cap raised to 4 exactly on the shifts t with 4t = 0 (mod 56), i.e. t = 14, 28, 42, and the invariant-source-set condition checked at the leaf",
+ "run": {
+  "command": "./sweep_count.sh 3 10 56 --soft --jobs 4   and   ./sweep_count.sh 3 10 56 --soft --full --jobs 6",
+  "space": "all 13-subsets of Z/56 containing 0, notes in increasing order; the second run drops the reflection condition 'smallest nonzero note <= 28'",
+  "half_space": {
+   "branches": 28,
+   "sets_containing_0": 156,
+   "nodes": 3988501793,
+   "cap_prunes": 14496639425,
+   "seconds": 217
+  },
+  "full_space": {
+   "branches": 55,
+   "sets_containing_0": 156,
+   "nodes": 3990650366,
+   "cap_prunes": 14499221837,
+   "seconds": 304
+  },
+  "second_route": {
+   "what": "not run separately: the strict count is 156 in both spaces and a strict ruler is a soft one, so the soft count is 156 as well",
+   "result": "156, by the subset argument rather than by a second enumeration",
+   "closure": "12 classes x 56 translates = 672, the same sets"
+  },
+  "orbit_arithmetic": {
+   "script": "count_orbits.py",
+   "all": 672,
+   "contains_0": 156,
+   "translation_classes": 12,
+   "reflection_orbits": 6,
+   "affine_orbits": 1,
+   "statement": "all 672 are one affine orbit of the pinned witness {0,1,2,4,8,9,13,19,21,24,31,34,40} under x -> u x + v with u a unit of Z/56; the orbit has 672 elements, so the stabiliser has order 2",
+   "relations": "no 13-set is invariant under a nonzero shift (13 is prime and does not divide 56) and none is invariant under a reflection (a reflection of Z/56 has 0 or 2 fixed points, so an invariant set has even size); hence all = 56*translation = 13*contains_0 = 112*reflection, and each of the three equalities was checked on the found solutions",
+   "profile": "every one of the 672 rulers has multiplicity profile {0: 3, 3: 52}: 52 shifts carry exactly three sources, three carry none"
+  }
+ },
+ "result": {
+  "verdict": "accepted",
+  "claim": "the number of 13-element subsets S of Z/56 satisfying the soft rule is 672, and those subsets are exactly the strict ones; all 672 are one affine orbit of the pinned witness"
+ },
+ "negative_control": {
+  "what": "the soft walk is a different run and must be seen to be one: it explores a larger tree than the strict walk on the same space, and its prune histogram differs",
+  "result": "3 990 650 366 nodes against 3 076 888 994, and 124 prunes at depth 4 against 1 534; the leaf count is the same"
+ },
+ "verdict": "B correct — both rules give 672 at m = 56; the exception in the soft rule is available and unused by every ruler at this modulus",
+ "limits": [
+  "one enumeration per rule plus a subset argument, not two independent enumerations of the soft space",
+  "as with the strict record the count is computational and not kernel-checked"
+ ],
+ "reproduce": "./run_all.sh count56"
+}

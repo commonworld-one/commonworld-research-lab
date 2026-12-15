@@ -1,0 +1,76 @@
+{
+ "family": "modular-golomb",
+ "source": {
+  "paper": "https://arxiv.org/abs/2605.14229",
+  "problem": 6,
+  "quote": "Given g and b, what is the smallest m such that Z/mZ contains g + b elements making a g-Golomb ruler? (Gupta-O'Bryant, arXiv:2605.14229v2)"
+ },
+ "pins": {
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "commit": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+  "mathlib": null,
+  "machine": "arm64 Darwin 27.2.0",
+  "solver": "kissat404 via sat_exact.py, plus dfs_exact for the independent walk",
+  "script_sha256": {
+   "cells.py": "4ace5e53254980710dd54b98e75208693c0686f4a8a1bb5f90cb03ee03d00b4f",
+   "dfs_exact.cpp": "f87a85bad41e341b843926a7c707ba8233969d4338d58000b34ab20d334e70e0",
+   "verify.py": "238c636ae3a1ed6aee99d702047df5edfa76c74750dceb1c85233a66eaba84fa"
+  }
+ },
+ "date": "2026-12-15",
+ "id": "mg-cell-3-8",
+ "title": "cell (3,8): eleven notes, smallest modulus 40 under both rules — the soft side closed by enumeration",
+ "criterion": "python3 cells.py --rules soft --cells 3,8 — for each modulus from the counting bound upwards: a CNF decision (sat_exact, kissat404) and, independently, a complete walk; UNSAT only ever comes from those two procedures",
+ "run": {
+  "command": "python3 cells.py --rules soft --cells \"5,5;4,7;3,8\" --out cells-task1a.json",
+  "space": "all 11-subsets of Z/mZ under the soft rule",
+  "m38": {
+   "verdict": "UNSAT",
+   "solver": "kissat404",
+   "seconds": 204.8,
+   "vars": 11917,
+   "dfs": "COUNT valid_sets=0"
+  },
+  "m39": {
+   "verdict": "UNSAT",
+   "solver": "kissat404",
+   "seconds": 221.5,
+   "vars": 12549,
+   "dfs": "COUNT valid_sets=0"
+  },
+  "m40": {
+   "verdict": "SAT",
+   "seconds": 0.1,
+   "vars": 13197,
+   "witness": [
+    0,
+    4,
+    5,
+    8,
+    18,
+    19,
+    21,
+    28,
+    34,
+    36,
+    39
+   ]
+  }
+ },
+ "result": {
+  "verdict": "accepted",
+  "claim": "the smallest m with an 11-note 3-Golomb ruler in Z/mZ is 40 under both rules, and the soft value is 40 for the first time closed on the lower side",
+  "witness_profile": "{1: 2, 2: 4, 3: 32, 4: 1} — one shift carries four sources and satisfies the soft exception, so this witness is soft but not strict; the strict witness at 40 is {0, 3, 10, 12, 14, 19, 20, 21, 24, 25, 37}",
+  "why_both_rules": "a strict ruler is a soft one, so refuting the soft rule at 38 and 39 refutes the strict rule there as well; that is the first time the strict row's lower side is covered by an independently decided soft run"
+ },
+ "negative_control": {
+  "what": "38 and 39 must be UNSAT by both procedures and the witness at 40 must pass the literal predicate",
+  "result": "UNSAT by kissat404 (205 s and 222 s, about 12 thousand variables each) and by the complete walk (valid_sets = 0 twice); verify.py accepts the m = 40 set"
+ },
+ "verdict": "B correct — (3,8) = 40 under both rules; the witness at the value is strict for the strict row and uses exactly one exception for the soft row",
+ "limits": [
+  "both refutations are computational (CNF plus complete walk), not kernel proofs",
+  "the strict row's lower side was already closed by the strict walk in the previous pass; this record adds the soft side, and with it an independent route to the same two moduli"
+ ],
+ "reproduce": "python3 cells.py --rules soft --cells 3,8 --out cells-3-8.json"
+}
