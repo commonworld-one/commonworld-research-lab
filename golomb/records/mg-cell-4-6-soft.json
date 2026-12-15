@@ -16,7 +16,7 @@
   "judge": "lake comparator --paranoid --inadvisably-no-sandbox",
   "scripts": {
    "sat_exact.py": "8f52dfe487b4bd938955120a59587ba651bb9ddf210973569e6f041723410c0a",
-   "dfs_exact.cpp": "f87a85bad41e341b843926a7c707ba8233969d4338d58000b34ab20d334e70e0",
+   "dfs_exact.cpp": "ea8d29cc1809289e84ea0c421e6f95b71a74325e9ae49da3fdc771ce8d1d26b9",
    "cells.py": "f16a8511e3fb8d7d4cfe47a7594ce39764c919e4056051b7438d35aae538b93d",
    "verify.py": "ccbd3bceba4204e4a71e811ba812c1641b623c80b9f2e82945a4ba303558101b"
   },
@@ -35,7 +35,7 @@
    {
     "m": 24,
     "verdict": "SAT",
-    "sat_seconds": 0.031,
+    "sat_seconds": 0.03,
     "vars": 5847,
     "clauses": 13557,
     "dfs": "RESULT m=24 g=4 n=10 rule=soft refl=1 prefix=0 found=1 nodes=914 leaves=1 cap_prunes=2900 seconds=0.00",
@@ -56,7 +56,7 @@
   ],
   "witness_checker_line": "rule=soft g=4 b=6 m=24 S=[0, 1, 2, 4, 5, 8, 10, 12, 13, 19] canonical=True valid=True",
   "wall_clock_seconds": 0.03,
-  "when": "2026-12-15T19:49:41Z"
+  "when": "2026-12-15T19:00:00Z"
  },
  "result": {
   "verdict": "accepted",

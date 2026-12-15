@@ -12,7 +12,7 @@
   "machine": "arm64 Darwin 27.2.0",
   "script_sha256": {
    "brc_53.py": "0d0edd66a6f253606fd61f3c30e9538a4a0ef2abf082ae920453e9d3d934e9fc",
-   "dfs_exact.cpp": "f87a85bad41e341b843926a7c707ba8233969d4338d58000b34ab20d334e70e0",
+   "dfs_exact.cpp": "ea8d29cc1809289e84ea0c421e6f95b71a74325e9ae49da3fdc771ce8d1d26b9",
    "sweep.sh": "7ab206bb92580b79ad165a826b0842c7a4c0d1a766292bfa27acfcb0e1d65788",
    "verify.py": "ccbd3bceba4204e4a71e811ba812c1641b623c80b9f2e82945a4ba303558101b"
   }

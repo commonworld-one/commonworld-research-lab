@@ -27,6 +27,11 @@ static bool soft, refl;
 static vector<int> cnt;
 static vector<char> inS;
 static vector<int> chosen;
+// Rollback buffers, one slice per recursion depth: a call must not clobber its caller's list, so a
+// single shared buffer would roll back the child's shifts. Each slice holds two entries per existing
+// note, i.e. 2 (n - 1) at the deepest level; the slices are sized from the cell in main.
+static vector<int> touchedPool;
+static size_t touchedStride = 0;
 static long long nodes = 0, leaves = 0, prunedCnt = 0, progress = 0;
 static bool found = false;
 static bool countOnly = false;
@@ -78,7 +83,7 @@ static void dfs(int start) {
   for (int x = start; x < m && (!found || countOnly); x++) {
     if (refl && depth == 1 && x > m / 2) break;
     inS[x] = 1;
-    int touched[32];
+    int* touched = &touchedPool[(size_t)depth * touchedStride];
     int nt = 0;
     bool ok = true;
     for (int i = 0; i < depth; i++) {
@@ -113,6 +118,8 @@ int main(int argc, char** argv) {
   t0 = chrono::steady_clock::now();
   cnt.assign(m, 0);
   inS.assign(m, 0);
+  touchedStride = 2 * (size_t)n + 2;
+  touchedPool.assign((size_t)n * touchedStride, 0);
   sort(prefix.begin(), prefix.end());
   for (int x : prefix) {
     if (x < 0 || x >= m || inS[x]) { fprintf(stderr, "bad prefix\n"); return 2; }

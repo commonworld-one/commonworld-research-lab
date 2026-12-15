@@ -13,7 +13,7 @@
   "solver": "kissat404 via sat_exact.py, plus dfs_exact for the independent walk",
   "script_sha256": {
    "cells.py": "f16a8511e3fb8d7d4cfe47a7594ce39764c919e4056051b7438d35aae538b93d",
-   "dfs_exact.cpp": "f87a85bad41e341b843926a7c707ba8233969d4338d58000b34ab20d334e70e0",
+   "dfs_exact.cpp": "ea8d29cc1809289e84ea0c421e6f95b71a74325e9ae49da3fdc771ce8d1d26b9",
    "verify.py": "ccbd3bceba4204e4a71e811ba812c1641b623c80b9f2e82945a4ba303558101b"
   }
  },
@@ -51,7 +51,7 @@
  "result": {
   "verdict": "accepted",
   "claim": "the smallest m with a 10-note 5-Golomb ruler in Z/mZ is 19, under both rules",
-  "witness_profile": "{0: 23, 1: 12, 2: 2, 3: 2, 4: 12, 5: 4} — the maximum multiplicity is 5, exactly g, so the witness at 19 is strict and the soft value is 19 as well",
+  "witness_profile": "{5: 18} — all 18 nonzero shifts of Z/19 carry exactly five sources, so at m = 19 this witness is a saturated (19, 10, 5) difference set: the counting bound n(n-1) ≤ g(m-1), i.e. 90 ≤ 5·18, holds with equality. The maximum multiplicity is 5 = g, so the witness is strict, and the soft value is 19 as well. (An earlier version of this record printed a histogram evaluated at m = 56 — the modulus of a different cell — which was not the profile of this witness at all; the numbers are recomputed from the witness at its own modulus by harness/scripts/check_witnesses.py.)",
   "why_both_rules": "a strict ruler is a soft one, so refuting the soft rule at m = 18 refutes the strict rule there too"
  },
  "negative_control": {

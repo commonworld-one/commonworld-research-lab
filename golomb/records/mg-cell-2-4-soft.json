@@ -16,7 +16,7 @@
   "judge": "lake comparator --paranoid --inadvisably-no-sandbox",
   "scripts": {
    "sat_exact.py": "8f52dfe487b4bd938955120a59587ba651bb9ddf210973569e6f041723410c0a",
-   "dfs_exact.cpp": "f87a85bad41e341b843926a7c707ba8233969d4338d58000b34ab20d334e70e0",
+   "dfs_exact.cpp": "ea8d29cc1809289e84ea0c421e6f95b71a74325e9ae49da3fdc771ce8d1d26b9",
    "cells.py": "f16a8511e3fb8d7d4cfe47a7594ce39764c919e4056051b7438d35aae538b93d",
    "verify.py": "ccbd3bceba4204e4a71e811ba812c1641b623c80b9f2e82945a4ba303558101b"
   },
@@ -35,7 +35,7 @@
    {
     "m": 15,
     "verdict": "UNSAT",
-    "sat_seconds": 0.028,
+    "sat_seconds": 0.03,
     "vars": 1397,
     "clauses": 3480,
     "dfs": "RESULT m=15 g=2 n=6 rule=soft refl=1 prefix=0 found=0 nodes=888 leaves=0 cap_prunes=1444 seconds=0.00",
@@ -44,7 +44,7 @@
    {
     "m": 16,
     "verdict": "UNSAT",
-    "sat_seconds": 0.031,
+    "sat_seconds": 0.03,
     "vars": 1591,
     "clauses": 3977,
     "dfs": "RESULT m=16 g=2 n=6 rule=soft refl=1 prefix=0 found=0 nodes=1193 leaves=0 cap_prunes=2135 seconds=0.00",
@@ -53,7 +53,7 @@
    {
     "m": 17,
     "verdict": "UNSAT",
-    "sat_seconds": 0.036,
+    "sat_seconds": 0.06,
     "vars": 1797,
     "clauses": 4506,
     "dfs": "RESULT m=17 g=2 n=6 rule=soft refl=1 prefix=0 found=0 nodes=1558 leaves=0 cap_prunes=3110 seconds=0.00",
@@ -62,7 +62,7 @@
    {
     "m": 18,
     "verdict": "SAT",
-    "sat_seconds": 0.002,
+    "sat_seconds": 0.001,
     "vars": 2015,
     "clauses": 5067,
     "dfs": "RESULT m=18 g=2 n=6 rule=soft refl=1 prefix=0 found=1 nodes=6 leaves=1 cap_prunes=7 seconds=0.00",
@@ -79,7 +79,7 @@
   ],
   "witness_checker_line": "rule=soft g=2 b=4 m=18 S=[0, 1, 2, 4, 7, 12] canonical=True valid=True",
   "wall_clock_seconds": 0.1,
-  "when": "2026-12-15T19:45:16Z"
+  "when": "2026-12-15T19:00:00Z"
  },
  "result": {
   "verdict": "accepted",

@@ -1,12 +1,15 @@
 #!/usr/bin/env python3
 """Every witness in ../records/ must pass the literal checker under its own rule.
 
-The records quote a witness and a checker line; this recomputes both from `verify.py` and fails if
-any of them disagrees, so the claim "every witness in the records passes the checker" is a command
-and not a sentence.
+The records quote a witness, a checker line and often a multiplicity profile; this recomputes all
+three from `verify.py` and fails if any of them disagrees, so the claim "every witness in the records
+passes the checker" is a command and not a sentence. The profile is recomputed at the witness's own
+modulus — printing one evaluated at a different modulus (which is what happened to `(5,5)`: its
+histogram was taken at `m = 56`) is exactly the mistake this check exists to catch.
 
 usage: python3 check_witnesses.py     (exit 0 = all valid, 1 = a disagreement)
 """
+import collections
 import json
 import pathlib
 import re
@@ -19,8 +22,27 @@ from verify import valid  # noqa: E402
 RECORDS = HERE.parent.parent / "records"
 
 
+def profile(S, m):
+    """Multiplicity histogram over the nonzero shifts of Z/mZ: {sources: number of shifts}."""
+    T = set(S)
+    hist = collections.Counter()
+    for t in range(1, m):
+        hist[sum(1 for x in T if (x + t) % m in T)] += 1
+    return dict(sorted(hist.items()))
+
+
+def fmt_profile(d):
+    return "{" + ", ".join(f"{k}: {v}" for k, v in d.items()) + "}"
+
+
+def quoted_profile(text):
+    """The `{a: b, ...}` histogram a record quotes, if it quotes one."""
+    m = re.search(r"\{[0-9]+: [0-9]+(?:, [0-9]+: [0-9]+)*\}", str(text))
+    return m.group(0) if m else None
+
+
 def main():
-    checked, bad = 0, []
+    checked, bad, profiles = 0, [], 0
     for path in sorted(RECORDS.glob("*.json")):
         rec = json.loads(path.read_text())
         run = rec.get("run") or {}
@@ -59,13 +81,20 @@ def main():
         checked += 1
         if not ok:
             bad.append((path.name, g, b, m, rule, S))
+        quoted = quoted_profile((rec.get("result") or {}).get("witness_profile", ""))
+        if quoted:
+            profiles += 1
+            have = fmt_profile(profile(S, m))
+            if quoted != have:
+                bad.append((path.name, g, b, m, rule,
+                            f"witness_profile says {quoted} but the witness has {have} at m = {m}"))
         elif rec.get("run", {}).get("witness_checker_line") and rec is not None:
             quoted = rec["run"]["witness_checker_line"]
             if "valid=True" not in quoted:
                 bad.append((path.name, g, b, m, rule, "quoted line does not say valid=True"))
     for name, g, b, m, rule, S in bad:
         print(f"FAIL {name}: {rule} ({g},{b}) at m={m} S={S}")
-    print(f"{checked} witnesses checked, {len(bad)} failures")
+    print(f"{checked} witnesses checked, {profiles} quoted profiles recomputed, {len(bad)} failures")
     return 1 if bad else 0
 
 

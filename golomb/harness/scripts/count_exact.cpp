@@ -40,6 +40,11 @@ static inline bool closedOk(int t) {
   return true;
 }
 
+// Rollback buffers, one slice per recursion depth (a call must not clobber its caller's list, or the
+// rollback undoes the child's shifts). Each slice holds two entries per existing note; sized in main.
+static vector<int> touchedPool;
+static size_t touchedStride = 0;
+
 static bool leafOk() {
   for (int t = 1; t < m; t++) {
     if (cnt[t] <= g) continue;
@@ -72,8 +77,8 @@ static void dfs(int start, int depth) {
   }
   for (int x = start; x < m; x++) {
     if (refl && depth == 1 && x > m / 2) break;
+    int* touched = &touchedPool[(size_t)depth * touchedStride];
     int nt = 0;
-    int touched[64];
     bool ok = true;
     // notes are increasing, so shifts are x-y and m-(x-y), both in 1..m-1
     for (int i = 0; i < depth; i++) {
@@ -118,6 +123,8 @@ int main(int argc, char** argv) {
     } else if (!strcmp(argv[i], "--progress") && i + 1 < argc) progress = atoll(argv[++i]);
   }
   t0 = chrono::steady_clock::now();
+  touchedStride = 2 * (size_t)n + 2;
+  touchedPool.assign((size_t)n * touchedStride, 0);
   for (int t = 0; t < m; t++) capof[t] = g;
   if (soft)
     for (int t = 1; t < m; t++) if (((g + 1) * t) % m == 0) capof[t] = g + 1;

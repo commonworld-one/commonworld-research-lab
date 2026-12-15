@@ -8,6 +8,7 @@
 #   ./run_all.sh lean         build the kernel development, print axiom closures, audit for sorry/axiom
 #   ./run_all.sh check        the independent checks: predicate cross-check, and every found ruler
 #   ./run_all.sh measure      the kernel's node rate on the walk (this is the cost measurement)
+#   ./run_all.sh asan         AddressSanitizer build of both counters, run on a 17-note cell
 #   ./run_all.sh all          build + count56 + check + lean
 #
 # Everything runs from this directory and writes its logs under ./logs (created on demand), so a
@@ -39,11 +40,14 @@ build() {
     go build -o cnt56 cnt56.go || die "cnt56 did not build"
     echo "built count_exact dfs_exact cnt56"
   else
-    echo "built count_exact dfs_exact (go not found: cnt56, the second counter, is skipped)" >&2
+    echo "built count_exact dfs_exact (go not found: cnt56 and ./run_all.sh count56 are skipped)" >&2
   fi
 }
 
 count56() {
+  # The orbit census reads cnt56-solutions.txt, which only the Go counter writes: without Go the four
+  # walks would run for ten minutes and then count_orbits.py would have nothing to read. Say so first.
+  need go
   build
   ./sweep_count.sh 3 10 56 --jobs 7 > logs/sweep-56-strict.log 2>&1 ||
     die "sweep_count.sh strict did not finish (see logs/sweep-56-strict.log)"
@@ -113,9 +117,29 @@ PY
 measure() {
   [ -d "$LEAN" ] || die "no Lean project at $LEAN"
   need lake
-  ( cd "$LEAN" && for f in measure/T1.lean measure/T2.lean; do
-      echo "== $f"; ( time lake env lean "$f" ) 2>&1 | tail -4
-    done )
+  for f in measure/T1.lean measure/T2.lean; do
+    echo "== $f"
+    ( cd "$LEAN" && time lake env lean "$f" ) 2>&1 | tail -4
+    [ "${PIPESTATUS[0]}" -eq 0 ] || die "lake env lean $f failed — the measurement is incomplete"
+  done
+}
+
+asan() {
+  need c++
+  command -v c++ >/dev/null 2>&1 || die "a C++ compiler is required"
+  c++ -O1 -g -fsanitize=address -std=c++20 dfs_exact.cpp -o dfs_exact.asan ||
+    die "dfs_exact did not compile under AddressSanitizer"
+  c++ -O1 -g -fsanitize=address -std=c++20 count_exact.cpp -o count_exact.asan ||
+    die "count_exact did not compile under AddressSanitizer"
+  # a 17-note cell is the case a fixed-size rollback buffer got wrong: 2 (n - 1) = 32 entries at the
+  # deepest level, and the buffer was 32 slots while the loop also wrote the 33rd and 34th. The other
+  # two are ordinary cells, small enough that AddressSanitizer's slowdown does not matter here.
+  ./dfs_exact.asan 17 1 18 > /dev/null || die "dfs_exact.asan failed on a 17-note cell"
+  ./count_exact.asan 17 1 18 --zero > /dev/null || die "count_exact.asan failed on a 17-note cell"
+  ./dfs_exact.asan 4 6 23 --refl > /dev/null || die "dfs_exact.asan failed on (4,6) at m = 23"
+  ./count_exact.asan 4 6 24 --zero --refl --prefix 0,1 > /dev/null ||
+    die "count_exact.asan failed on (4,6) at m = 24"
+  echo "ASAN: no error on a 17-note cell or on the (4,6) cell at m = 23 and m = 24"
 }
 
 case "${1:-all}" in
@@ -126,6 +150,7 @@ case "${1:-all}" in
   lean)    lean ;;
   check)   check ;;
   measure) measure ;;
+  asan)    asan ;;
   all)     build && count56 && check && lean ;;
-  *) echo "usage: $0 [all|build|count56|cell g b|sweep m|lean|check|measure]"; exit 2 ;;
+  *) echo "usage: $0 [all|build|count56|cell g b|sweep m|lean|check|measure|asan]"; exit 2 ;;
 esac

@@ -9,3 +9,7 @@ coset_profiles-*.json
 cnt56-solutions.txt
 # sweep and count output directories
 logs/
+*.asan
+*.dSYM/
+table.json
+table.md

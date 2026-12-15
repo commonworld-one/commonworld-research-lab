@@ -6,8 +6,11 @@ no binaries. Total size is well under a megabyte.
 ## What you need
 
 - `leanprover/lean4:v4.36.0` through `elan` (the Lean side has **no Mathlib** dependency)
-- a C++20 compiler (`c++`; `clang++` on macOS, `g++` on Linux), `python3`, and `go` for the second
-  counter (skipped with a note if it is absent)
+- a C++20 compiler (`c++`; `clang++` on macOS, `g++` on Linux) and `python3`
+- `go` — required by `./run_all.sh count56` and by nothing else: the orbit census reads
+  `cnt56-solutions.txt`, which only the Go counter writes, so `count56` refuses to start without Go
+  rather than running four walks and then failing. `build` and `build`-only steps skip `cnt56` with a
+  note when Go is absent; `cell`, `sweep`, `check` and `lean` do not need it.
 - `python-sat` (`pip install python-sat`) — only for `cells.py`, i.e. for `./run_all.sh cell g b`
 - `kissat404` or `cadical195` (optional, pulled in by `python-sat`; used for the CNF cross-check)
 
@@ -16,12 +19,13 @@ no binaries. Total size is well under a megabyte.
 ```sh
 cd scripts
 ./run_all.sh build      # compile the counters: count_exact and dfs_exact (C++), cnt56 (Go)
-./run_all.sh count56    # every arrangement of 13 notes in Z/56: count_exact, cnt56, orbits
+./run_all.sh count56    # every arrangement of 13 notes in Z/56: count_exact, cnt56, orbits (needs go)
 ./run_all.sh cell 3 7   # one cell from its counting bound up, both rules (needs python-sat)
 ./run_all.sh sweep 55   # one modulus of the (3,10) row, both rules (the m = 55 refutation)
 ./run_all.sh check      # predicate cross-check, and every witness we ship
 ./run_all.sh lean       # build the kernel development; print axiom closures; audit for sorry/axiom
 ./run_all.sh measure    # the kernel's node rate on the walk (the cost measurement cited in the records)
+./run_all.sh asan       # AddressSanitizer build of both counters, run on a 17-note cell
 ./run_all.sh all        # build + count56 + check + lean
 ```
 

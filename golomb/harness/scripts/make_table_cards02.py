@@ -29,6 +29,20 @@ def from_cells(g, b, rule):
     return None
 
 
+def walk_line(entry):
+    """The walk's own accounting line, whichever generation of cells.py wrote the entry.
+
+    `cells.py` has written this as a bare string, as `{"line": ...}` and as
+    `{"result": ..., "count": ...}`; reading a fixed key raised KeyError on a fresh result, so the
+    reader names the keys it knows and falls back rather than assuming one."""
+    if isinstance(entry, str):
+        return entry
+    for key in ("result", "count", "line"):
+        if isinstance(entry, dict) and entry.get(key):
+            return entry[key]
+    return ""
+
+
 def row(g, b, rule, smallest=None, counting=None, excluded=None, witness=None, note=""):
     r = from_cells(g, b, rule)
     if r:
@@ -41,7 +55,7 @@ def row(g, b, rule, smallest=None, counting=None, excluded=None, witness=None, n
         nodes = {}
     return dict(g=g, b=b, notes=g + b, rule=rule, smallest_m=smallest, counting_bound=counting,
                 excluded_by_search=excluded or [], witness=witness, note=note,
-                dfs=[nodes[k]["line"] for k in sorted(nodes)] if nodes else [])
+                dfs=[walk_line(nodes[k]) for k in sorted(nodes)] if nodes else [])
 
 
 def legacy(g, b, rule, smallest, counting, excluded, witness, note=""):
