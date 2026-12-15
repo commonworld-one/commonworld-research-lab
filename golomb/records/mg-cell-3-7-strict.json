@@ -1,0 +1,108 @@
+{
+ "id": "mg-cell-3-7-strict",
+ "family": "modular-golomb",
+ "title": "cell (3,7), strict rule: the smallest modulus is 33",
+ "source": {
+  "paper": "https://arxiv.org/abs/2605.14229",
+  "problem": 6,
+  "quote": "Given g and b, what is the smallest m such that Z/mZ contains g + b elements making a g-Golomb ruler? (Gupta-O'Bryant, arXiv:2605.14229v2, problem 6)",
+  "our_claim": "under the strict rule the cell (3,7) has smallest modulus 33"
+ },
+ "pins": {
+  "ALGORITHM": null,
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "commit": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+  "mathlib": null,
+  "judge": "lake comparator --paranoid --inadvisably-no-sandbox",
+  "scripts": {
+   "sat_exact.py": "8f52dfe487b4bd938955120a59587ba651bb9ddf210973569e6f041723410c0a",
+   "dfs_exact.cpp": "ea8d29cc1809289e84ea0c421e6f95b71a74325e9ae49da3fdc771ce8d1d26b9",
+   "cells.py": "f16a8511e3fb8d7d4cfe47a7594ce39764c919e4056051b7438d35aae538b93d",
+   "verify.py": "ccbd3bceba4204e4a71e811ba812c1641b623c80b9f2e82945a4ba303558101b"
+  },
+  "solver": "python-sat (kissat404 / cadical195) via pysat.solvers",
+  "machine": "arm64 Darwin 27.2.0"
+ },
+ "criterion": {
+  "upper": "a witness the independent literal checker accepts: python3 verify.py check 3 7 33 <set> --rule strict must print valid=True",
+  "lower": "no m below 33: the counting bound of lean/ModularGolomb/Counting.lean below it, and for every modulus above the counting bound an exhaustive walk (dfs_exact, its RESULT and COUNT lines quoted verbatim in run.moduli)",
+  "kernel": "lake comparator --paranoid on theorem Note.cell_3_7_strict"
+ },
+ "run": {
+  "command": "python3 cells.py --rules strict --cells '3,7'",
+  "counting_bound": 31,
+  "moduli": [
+   {
+    "m": 31,
+    "verdict": "UNSAT",
+    "sat_seconds": 7.665,
+    "vars": 4171,
+    "clauses": 10022,
+    "dfs": "RESULT m=31 g=3 n=10 rule=strict refl=1 prefix=0 found=0 nodes=1578043 leaves=0 cap_prunes=3419869 seconds=0.21",
+    "count": "COUNT valid_sets=0"
+   },
+   {
+    "m": 32,
+    "verdict": "UNSAT",
+    "sat_seconds": 8.505,
+    "vars": 4440,
+    "clauses": 10678,
+    "dfs": "RESULT m=32 g=3 n=10 rule=strict refl=1 prefix=0 found=0 nodes=1888159 leaves=0 cap_prunes=4299256 seconds=0.27",
+    "count": "COUNT valid_sets=0"
+   },
+   {
+    "m": 33,
+    "verdict": "SAT",
+    "sat_seconds": 0.036,
+    "vars": 4717,
+    "clauses": 11354,
+    "dfs": "RESULT m=33 g=3 n=10 rule=strict refl=1 prefix=0 found=1 nodes=22 leaves=1 cap_prunes=115 seconds=0.00",
+    "count": "COUNT valid_sets=1"
+   }
+  ],
+  "witness": [
+   0,
+   3,
+   5,
+   8,
+   9,
+   12,
+   16,
+   26,
+   27,
+   28
+  ],
+  "witness_checker_line": "rule=strict g=3 b=7 m=33 S=[0, 3, 5, 8, 9, 12, 16, 26, 27, 28] canonical=True valid=True",
+  "wall_clock_seconds": 17.21,
+  "when": "2026-12-15T19:00:00Z"
+ },
+ "result": {
+  "verdict": "accepted",
+  "smallest_m": 33,
+  "tail": [
+   "g=3 b=7 m=33 S=[0, 3, 5, 8, 9, 12, 16, 26, 27, 28] valid=True",
+   "  t= 1 r= 3 sources=[8, 26, 27] ok=True",
+   "  t= 2 r= 2 sources=[3, 26] ok=True",
+   "  t= 3 r= 3 sources=[0, 5, 9] ok=True"
+  ],
+  "judge": {
+   "case": "cell-3-7-strict",
+   "verdict": "accepted",
+   "seconds": 35.7,
+   "line": "Your solution is okay!"
+  }
+ },
+ "negative_control": {
+  "what": "the same machinery aimed at a modulus the value forbids: judge case ncontrol-4-4-at-14 claims Note.FitsStrict 4 4 14, and ncontrol-4-5-at-18 claims Note.Fits 4 5 18",
+  "result": "both rejected by the judge (see records for those cases); the criterion is not vacuous",
+  "also": "sat_exact and dfs_exact disagree with each other on no modulus in this run"
+ },
+ "verdict": "partial — the witness at 33 is exact, and the 2 moduli between the counting bound (31) and 33 are excluded by exhaustive enumeration, not by the kernel — so the value rests on a complete computational cover, not only on the Lean proof",
+ "limits": [
+  "our own run of the toolchain's own judge, not an external acceptance",
+  "the moduli above the counting bound are excluded by complete enumeration, which is machine-verified but not kernel-verified: the kernel statement stops at the counting bound",
+  "the Lean statement is about List Nat with a range side condition; Residue.Fits is the same predicate on Fin m = Z/mZ"
+ ],
+ "reproduce": "./run_all.sh cell 3 7",
+ "kernel_theorem": "Note.cell_3_7_strict"
+}

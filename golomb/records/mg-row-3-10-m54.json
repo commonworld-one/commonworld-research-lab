@@ -1,0 +1,47 @@
+{
+ "family": "modular-golomb",
+ "source": {
+  "paper": "https://arxiv.org/abs/2605.14229",
+  "problem": 6,
+  "quote": "Given g and b, what is the smallest m such that Z/mZ contains g + b elements making a g-Golomb ruler? (Gupta-O'Bryant, arXiv:2605.14229v2)"
+ },
+ "pins": {
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "commit": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+  "mathlib": null,
+  "machine": "arm64 Darwin 27.2.0",
+  "script_sha256": {
+   "brc_53.py": "0d0edd66a6f253606fd61f3c30e9538a4a0ef2abf082ae920453e9d3d934e9fc",
+   "dfs_exact.cpp": "ea8d29cc1809289e84ea0c421e6f95b71a74325e9ae49da3fdc771ce8d1d26b9",
+   "sweep.sh": "7ab206bb92580b79ad165a826b0842c7a4c0d1a766292bfa27acfcb0e1d65788",
+   "verify.py": "ccbd3bceba4204e4a71e811ba812c1641b623c80b9f2e82945a4ba303558101b"
+  }
+ },
+ "date": "2026-12-15",
+ "id": "mg-row-3-10-m54",
+ "title": "row (3,10): m = 54 carries no 13-note 3-Golomb ruler, even under the soft rule",
+ "criterion": "./sweep.sh 54 --soft — the same complete walk, with the soft rule's capacity g+1 = 4 allowed only on the shift t = 27 (the only t with 4t = 0 mod 54), which makes the relaxation exact rather than larger",
+ "run": {
+  "command": "./sweep.sh 54 --soft --jobs 7",
+  "space": "all 13-subsets of Z/54, reduced by translation (0 in S) and reflection (smallest nonzero note <= 27)",
+  "branches": 27,
+  "nodes": 2119398913,
+  "leaves": 0,
+  "cap_prunes": 7519983462,
+  "found": []
+ },
+ "result": {
+  "verdict": "accepted",
+  "claim": "Note.Fits 3 10 54 is false; hence Note.FitsStrict 3 10 54 is false too"
+ },
+ "negative_control": {
+  "what": "crosscheck_small.py recounts the soft-rule predicates against the literal Python implementation after the cap was restricted to t = 27",
+  "result": "24 comparisons (12 cells x 2 rules), all equal, so the restriction does not shrink the space"
+ },
+ "verdict": "B correct — no ruler at m = 54 even with the invariant-4-set exception; with m = 55 already excluded, the row (3,10) has value exactly 56 under both rules",
+ "limits": [
+  "the exception is only available on t = 27 at this modulus, which the record states and which the walk assumes; the walk was run with it, not without",
+  "single rigorous method (complete enumeration), the predicate cross-validated"
+ ],
+ "reproduce": "./sweep.sh 54 --soft --jobs 7"
+}

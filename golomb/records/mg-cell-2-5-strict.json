@@ -1,0 +1,100 @@
+{
+ "id": "mg-cell-2-5-strict",
+ "family": "modular-golomb",
+ "title": "cell (2,5): the smallest modulus for 7 notes with g = 2 is 24",
+ "source": {
+  "paper": "https://arxiv.org/abs/2605.14229",
+  "problem": 6,
+  "quote": "Given g and b, what is the smallest m such that Z/mZ contains g + b elements making a g-Golomb ruler? (Gupta-O'Bryant, arXiv:2605.14229v2, problem 6)",
+  "our_claim": "under the strict rule the cell (2,5) has smallest modulus 24"
+ },
+ "pins": {
+  "ALGORITHM": null,
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "commit": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+  "mathlib": null,
+  "judge": "lake comparator --paranoid --inadvisably-no-sandbox",
+  "scripts": {
+   "sat_exact.py": "8f52dfe487b4bd938955120a59587ba651bb9ddf210973569e6f041723410c0a",
+   "dfs_exact.cpp": "ea8d29cc1809289e84ea0c421e6f95b71a74325e9ae49da3fdc771ce8d1d26b9",
+   "cells.py": "f16a8511e3fb8d7d4cfe47a7594ce39764c919e4056051b7438d35aae538b93d",
+   "verify.py": "ccbd3bceba4204e4a71e811ba812c1641b623c80b9f2e82945a4ba303558101b"
+  },
+  "solver": "python-sat (kissat404 / cadical195) via pysat.solvers",
+  "machine": "arm64 Darwin 27.2.0"
+ },
+ "criterion": {
+  "upper": "a witness the independent literal checker accepts: python3 verify.py check 2 5 24 <set> --rule strict must print valid=True",
+  "lower": "no m below 24: the counting bound of lean/ModularGolomb/Counting.lean below it, and for every modulus above the counting bound an exhaustive walk (dfs_exact, its RESULT and COUNT lines quoted verbatim in run.moduli)",
+  "kernel": "lake comparator --paranoid on theorem Note.cell_2_5"
+ },
+ "run": {
+  "command": "python3 cells.py --rules strict --cells '2,5'",
+  "counting_bound": 22,
+  "moduli": [
+   {
+    "m": 22,
+    "verdict": "UNSAT",
+    "sat_seconds": 0.093,
+    "vars": 1618,
+    "clauses": 4055,
+    "dfs": "RESULT m=22 g=2 n=7 rule=strict refl=1 prefix=0 found=0 nodes=9604 leaves=0 cap_prunes=22806 seconds=0.00",
+    "count": "COUNT valid_sets=0"
+   },
+   {
+    "m": 23,
+    "verdict": "UNSAT",
+    "sat_seconds": 0.131,
+    "vars": 1765,
+    "clauses": 4432,
+    "dfs": "RESULT m=23 g=2 n=7 rule=strict refl=1 prefix=0 found=0 nodes=13230 leaves=0 cap_prunes=33024 seconds=0.00",
+    "count": "COUNT valid_sets=0"
+   },
+   {
+    "m": 24,
+    "verdict": "SAT",
+    "sat_seconds": 0.001,
+    "vars": 1918,
+    "clauses": 4825,
+    "dfs": "RESULT m=24 g=2 n=7 rule=strict refl=1 prefix=0 found=1 nodes=11 leaves=1 cap_prunes=51 seconds=0.00",
+    "count": "COUNT valid_sets=1"
+   }
+  ],
+  "witness": [
+   0,
+   1,
+   2,
+   4,
+   7,
+   15,
+   19
+  ],
+  "witness_checker_line": "rule=strict g=2 b=5 m=24 S=[0, 1, 2, 4, 7, 15, 19] canonical=True valid=True",
+  "wall_clock_seconds": 0.24,
+  "when": "2026-12-15T19:00:00Z"
+ },
+ "result": {
+  "verdict": "accepted",
+  "smallest_m": 24,
+  "tail": [
+   "g=2 b=5 m=24 S=[0, 1, 2, 4, 7, 15, 19] valid=True",
+   "  t= 1 r= 2 sources=[0, 1] ok=True",
+   "  t= 2 r= 2 sources=[0, 2] ok=True",
+   "  t= 3 r= 2 sources=[1, 4] ok=True"
+  ],
+  "judge": null
+ },
+ "negative_control": {
+  "what": "the same machinery aimed at a modulus the value forbids: judge case ncontrol-4-4-at-14 claims Note.FitsStrict 4 4 14, and ncontrol-4-5-at-18 claims Note.Fits 4 5 18",
+  "result": "both rejected by the judge (see records for those cases); the criterion is not vacuous",
+  "also": "sat_exact and dfs_exact disagree with each other on no modulus in this run"
+ },
+ "verdict": "partial — the witness at 24 is exact, and the 2 moduli between the counting bound (22) and 24 are excluded by exhaustive enumeration, not by the kernel — so the value rests on a complete computational cover, not only on the Lean proof",
+ "limits": [
+  "our own run of the toolchain's own judge, not an external acceptance",
+  "the moduli above the counting bound are excluded by complete enumeration, which is machine-verified but not kernel-verified: the kernel statement stops at the counting bound",
+  "the Lean statement is about List Nat with a range side condition; Residue.Fits is the same predicate on Fin m = Z/mZ"
+ ],
+ "reproduce": "./run_all.sh cell 2 5",
+ "kernel_theorem": "Note.cell_2_5"
+}

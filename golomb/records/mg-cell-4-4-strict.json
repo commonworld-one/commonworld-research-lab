@@ -1,0 +1,88 @@
+{
+ "id": "mg-cell-4-4-strict",
+ "family": "modular-golomb",
+ "title": "cell (4,4): the smallest modulus for 8 notes with g = 4 is 15",
+ "source": {
+  "paper": "https://arxiv.org/abs/2605.14229",
+  "problem": 6,
+  "quote": "Given g and b, what is the smallest m such that Z/mZ contains g + b elements making a g-Golomb ruler? (Gupta-O'Bryant, arXiv:2605.14229v2, problem 6)",
+  "our_claim": "under the strict rule the cell (4,4) has smallest modulus 15"
+ },
+ "pins": {
+  "ALGORITHM": null,
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "commit": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+  "mathlib": null,
+  "judge": "lake comparator --paranoid --inadvisably-no-sandbox",
+  "scripts": {
+   "sat_exact.py": "8f52dfe487b4bd938955120a59587ba651bb9ddf210973569e6f041723410c0a",
+   "dfs_exact.cpp": "ea8d29cc1809289e84ea0c421e6f95b71a74325e9ae49da3fdc771ce8d1d26b9",
+   "cells.py": "f16a8511e3fb8d7d4cfe47a7594ce39764c919e4056051b7438d35aae538b93d",
+   "verify.py": "ccbd3bceba4204e4a71e811ba812c1641b623c80b9f2e82945a4ba303558101b"
+  },
+  "solver": "python-sat (kissat404 / cadical195) via pysat.solvers",
+  "machine": "arm64 Darwin 27.2.0"
+ },
+ "criterion": {
+  "upper": "a witness the independent literal checker accepts: python3 verify.py check 4 4 15 <set> --rule strict must print valid=True",
+  "lower": "no m below 15: the counting bound of lean/ModularGolomb/Counting.lean below it, and for every modulus above the counting bound an exhaustive walk (dfs_exact, its RESULT and COUNT lines quoted verbatim in run.moduli)",
+  "kernel": "lake comparator --paranoid on theorem Note.cell_4_4"
+ },
+ "run": {
+  "command": "python3 cells.py --rules strict --cells '4,4'",
+  "counting_bound": 15,
+  "moduli": [
+   {
+    "m": 15,
+    "verdict": "SAT",
+    "sat_seconds": 0.022,
+    "vars": 1177,
+    "clauses": 2676,
+    "dfs": "RESULT m=15 g=4 n=8 rule=strict refl=1 prefix=0 found=1 nodes=42 leaves=1 cap_prunes=93 seconds=0.00",
+    "count": "COUNT valid_sets=1"
+   }
+  ],
+  "witness": [
+   0,
+   3,
+   4,
+   6,
+   8,
+   9,
+   10,
+   11
+  ],
+  "witness_checker_line": "rule=strict g=4 b=4 m=15 S=[0, 3, 4, 6, 8, 9, 10, 11] canonical=True valid=True",
+  "wall_clock_seconds": 0.02,
+  "when": "2026-12-15T19:00:00Z"
+ },
+ "result": {
+  "verdict": "accepted",
+  "smallest_m": 15,
+  "tail": [
+   "g=4 b=4 m=15 S=[0, 3, 4, 6, 8, 9, 10, 11] valid=True",
+   "  t= 1 r= 4 sources=[3, 8, 9, 10] ok=True",
+   "  t= 2 r= 4 sources=[4, 6, 8, 9] ok=True",
+   "  t= 3 r= 4 sources=[0, 3, 6, 8] ok=True"
+  ],
+  "judge": {
+   "case": "cell-4-4",
+   "verdict": "accepted",
+   "seconds": 65.2,
+   "line": "Your solution is okay!"
+  }
+ },
+ "negative_control": {
+  "what": "the same machinery aimed at a modulus the value forbids: judge case ncontrol-4-4-at-14 claims Note.FitsStrict 4 4 14, and ncontrol-4-5-at-18 claims Note.Fits 4 5 18",
+  "result": "both rejected by the judge (see records for those cases); the criterion is not vacuous",
+  "also": "sat_exact and dfs_exact disagree with each other on no modulus in this run"
+ },
+ "verdict": "B correct — the value is exactly 15 under the strict rule",
+ "limits": [
+  "our own run of the toolchain's own judge, not an external acceptance",
+  "none beyond the above",
+  "the Lean statement is about List Nat with a range side condition; Residue.Fits is the same predicate on Fin m = Z/mZ"
+ ],
+ "reproduce": "./run_all.sh cell 4 4",
+ "kernel_theorem": "Note.cell_4_4"
+}

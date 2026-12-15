@@ -1,0 +1,43 @@
+{
+ "family": "modular-golomb",
+ "source": {
+  "paper": "https://arxiv.org/abs/2605.14229",
+  "problem": 6,
+  "quote": "Given g and b, what is the smallest m such that Z/mZ contains g + b elements making a g-Golomb ruler? (Gupta-O'Bryant, arXiv:2605.14229v2)"
+ },
+ "pins": {
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "commit": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+  "mathlib": null,
+  "machine": "arm64 Darwin 27.2.0",
+  "script_sha256": {
+   "brc_53.py": "0d0edd66a6f253606fd61f3c30e9538a4a0ef2abf082ae920453e9d3d934e9fc",
+   "dfs_exact.cpp": "ea8d29cc1809289e84ea0c421e6f95b71a74325e9ae49da3fdc771ce8d1d26b9",
+   "sweep.sh": "7ab206bb92580b79ad165a826b0842c7a4c0d1a766292bfa27acfcb0e1d65788",
+   "verify.py": "ccbd3bceba4204e4a71e811ba812c1641b623c80b9f2e82945a4ba303558101b"
+  }
+ },
+ "date": "2026-12-15",
+ "id": "mg-row-3-10-m53",
+ "title": "row (3,10): m = 53 carries no 13-note 3-Golomb ruler, by Bruck-Ryser-Chowla",
+ "criterion": "python3 brc_53.py — the counting identity, the residue step of the descent, and a brute-force scan of z^2 = 10x^2 + 3y^2",
+ "run": {
+  "command": "python3 brc_53.py --range 5000",
+  "output": "checked over all residues: only y = z = 0 satisfies it: True; second step: 5 z'^2 = 2x^2 + 15y'^2 (mod 5) forces x = 0 (mod 5): True; brute force 0 <= x,y <= 5000: solutions [(0,0,0)]"
+ },
+ "result": {
+  "verdict": "accepted",
+  "claim": "Note.FitsStrict 3 10 53 is false",
+  "reason": "156 = 3*52 forces every nonzero shift to carry exactly three pairs, i.e. a cyclic (53,13,3) difference set; the associated symmetric 2-(53,13,3) design is excluded by Bruck-Ryser-Chowla because z^2 = 10x^2 + 3y^2 has no nontrivial integer solution"
+ },
+ "negative_control": {
+  "what": "the same equation with lambda = 2, z^2 = 11x^2 + 2y^2, is satisfiable (x=1,y=1,z=13) — so the test is not vacuous",
+  "result": "the script prints the equation it tests; running it on a parameter set that passes is a one-line change"
+ },
+ "verdict": "B correct — m = 53 is impossible; it rests on a published theorem (BRC) whose hypothesis is checked mechanically here, not on a search",
+ "limits": [
+  "Bruck-Ryser-Chowla is used as a cited theorem, not formalised; only its hypothesis (v odd, the equation, the descent) is machine-checked",
+  "the soft rule at m = 53 coincides with the strict one (gcd(4,53) = 1), which the record states rather than proves in Lean"
+ ],
+ "reproduce": "python3 brc_53.py"
+}

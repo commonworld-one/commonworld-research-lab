@@ -1,0 +1,27 @@
+records: minimal moduli for modular Golomb rulers, with the harness that checks them
+
+Gupta-O'Bryant (arXiv:2605.14229v2, problem 6) asks for the smallest m such that Z/mZ carries
+g + b notes forming a g-Golomb ruler, under a strict and a soft reading of the self-coincidence
+rule. This adds one self-contained acceptance record per verdict, the table those records support,
+the statements for what is still open, and the harness that reproduces every number.
+
+Each record carries the verbatim source quote, the toolchain and script hashes, the exact command
+that produced its verdict, a negative control where one applies, one of four verdict forms
+(A wrong / B correct / partial, and where exactly / cannot be decided, and why), an explicit list
+of what was not verified, and a one-command reproduction path.
+
+The row (3,10) is settled at m = 56: m <= 52 by the counting bound, m = 53 by a difference-set
+argument (Bruck-Ryser-Chowla has no solution to z^2 = 10x^2 + 3y^2, and none mod 5), m = 54 and
+m = 55 by exhaustive enumeration (2 119 398 913 and 2 775 540 129 nodes, coverage documented), and
+m = 56 by the witness {0,1,2,4,8,9,13,19,21,24,31,34,40}. All 672 arrangements of 13 notes at
+m = 56 form a single affine orbit of that witness, counted three independent ways.
+
+Three further cells are closed, (5,5) = 19, (4,7) = 30 and (3,8) = 40 under both rules, and the Lean development proves that the
+enumeration itself is sound and complete (not_fitsStrict_iff_noRuler), so the search is no longer
+an unchecked instrument. What is not mechanized is stated as such: m = 54 and m = 55 are excluded by
+enumeration, not in the kernel, and the measured cost of mechanizing them (77 CPU-hours at best
+defensive estimate) is recorded rather than hidden.
+
+`harness/` ships sources only and builds from clean: the C++ counter, an independent Go counter, the
+literal checker, the orbit counter, the CNF route, and the Lean development. Build output and
+binaries are ignored.

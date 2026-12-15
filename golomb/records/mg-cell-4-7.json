@@ -1,0 +1,68 @@
+{
+ "family": "modular-golomb",
+ "source": {
+  "paper": "https://arxiv.org/abs/2605.14229",
+  "problem": 6,
+  "quote": "Given g and b, what is the smallest m such that Z/mZ contains g + b elements making a g-Golomb ruler? (Gupta-O'Bryant, arXiv:2605.14229v2)"
+ },
+ "pins": {
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "commit": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+  "mathlib": null,
+  "machine": "arm64 Darwin 27.2.0",
+  "solver": "kissat404 via sat_exact.py, plus dfs_exact for the independent walk",
+  "script_sha256": {
+   "cells.py": "f16a8511e3fb8d7d4cfe47a7594ce39764c919e4056051b7438d35aae538b93d",
+   "dfs_exact.cpp": "ea8d29cc1809289e84ea0c421e6f95b71a74325e9ae49da3fdc771ce8d1d26b9",
+   "verify.py": "ccbd3bceba4204e4a71e811ba812c1641b623c80b9f2e82945a4ba303558101b"
+  }
+ },
+ "date": "2026-12-15",
+ "id": "mg-cell-4-7",
+ "title": "cell (4,7): 11 notes, smallest modulus 30, under both rules",
+ "criterion": "python3 cells.py --rules soft --cells 4,7 — for each modulus from the counting bound upwards: a CNF decision (sat_exact, kissat404) and, independently, a complete DFS; UNSAT only ever comes from those two procedures, never from 'the search found nothing'",
+ "run": {
+  "command": "python3 cells.py --rules soft --cells \"5,5;4,7;3,8\" --out cells-task1a.json",
+  "space": "all 11-subsets of Z/mZ, the walk split by the first nonzero note",
+  "m29": {
+   "verdict": "UNSAT",
+   "solver": "kissat404",
+   "seconds": 26.4,
+   "dfs": "COUNT valid_sets=0",
+   "note": "the only modulus the counting bound does not close"
+  },
+  "m30": {
+   "verdict": "SAT",
+   "seconds": 0.05,
+   "witness": [
+    0,
+    5,
+    10,
+    11,
+    13,
+    19,
+    21,
+    22,
+    23,
+    25,
+    26
+   ]
+  }
+ },
+ "result": {
+  "verdict": "accepted",
+  "claim": "the smallest m with a 11-note 4-Golomb ruler in Z/mZ is 30, under both rules",
+  "witness_profile": "{2: 2, 3: 2, 4: 25} — the maximum multiplicity is 4, exactly g, so the witness at 30 is strict and the soft value is 30 as well",
+  "why_both_rules": "a strict ruler is a soft one, so refuting the soft rule at m = 29 refutes the strict rule there too"
+ },
+ "negative_control": {
+  "what": "m = 29 must be UNSAT by both procedures, and the witness at m = 30 must be accepted by the literal predicate",
+  "result": "UNSAT by kissat404 (26.4 s) and by the walk (valid_sets = 0); verify.py accepts the m = 30 set"
+ },
+ "verdict": "B correct — (4,7) = 30 under both rules; the lower side is the counting bound plus one search, the upper side a witness that is itself strict",
+ "limits": [
+  "the refutation at m = 29 is computational (CNF plus complete walk), not a kernel proof; the walk's formalization is in ModularGolomb/Walk.lean but the kernel does not evaluate it at this size",
+  "one modulus needed the search: the counting bound is 29"
+ ],
+ "reproduce": "python3 cells.py --rules soft --cells 4,7 --out cells-4-7.json"
+}

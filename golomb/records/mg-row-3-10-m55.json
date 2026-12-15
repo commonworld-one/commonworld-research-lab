@@ -1,0 +1,48 @@
+{
+ "family": "modular-golomb",
+ "source": {
+  "paper": "https://arxiv.org/abs/2605.14229",
+  "problem": 6,
+  "quote": "Given g and b, what is the smallest m such that Z/mZ contains g + b elements making a g-Golomb ruler? (Gupta-O'Bryant, arXiv:2605.14229v2)"
+ },
+ "pins": {
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "commit": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+  "mathlib": null,
+  "machine": "arm64 Darwin 27.2.0",
+  "script_sha256": {
+   "brc_53.py": "0d0edd66a6f253606fd61f3c30e9538a4a0ef2abf082ae920453e9d3d934e9fc",
+   "dfs_exact.cpp": "ea8d29cc1809289e84ea0c421e6f95b71a74325e9ae49da3fdc771ce8d1d26b9",
+   "sweep.sh": "7ab206bb92580b79ad165a826b0842c7a4c0d1a766292bfa27acfcb0e1d65788",
+   "verify.py": "ccbd3bceba4204e4a71e811ba812c1641b623c80b9f2e82945a4ba303558101b"
+  }
+ },
+ "date": "2026-12-15",
+ "id": "mg-row-3-10-m55",
+ "title": "row (3,10): m = 55 carries no 13-note 3-Golomb ruler (exhaustive walk)",
+ "criterion": "./sweep.sh 55 — 27 disjoint subtrees, each a complete enumeration with the single sound prune 'a shift whose multiplicity already exceeds 3 kills the subtree'; the run reports nodes, leaves and the found flag per subtree",
+ "run": {
+  "command": "./sweep.sh 55 --jobs 7",
+  "space": "all 13-subsets of Z/55, reduced by translation (0 in S) and reflection (smallest nonzero note <= 27); notes enumerated in increasing order",
+  "branches": 27,
+  "nodes": 2775540129,
+  "leaves": 0,
+  "cap_prunes": 10024187944,
+  "found": [],
+  "witness_at_56": "the same tool finds {0,1,2,4,8,9,13,19,21,24,31,34,40} at m = 56, matching the pin's witness"
+ },
+ "result": {
+  "verdict": "accepted",
+  "claim": "Note.FitsStrict 3 10 55 is false (and so is Note.Fits, since the rules coincide at m = 55)"
+ },
+ "negative_control": {
+  "what": "crosscheck_small.py compares the counting of valid sets between this walk and the literal Python predicate on 12 small cells x 2 rules",
+  "result": "24 comparisons, all equal"
+ },
+ "verdict": "B correct — no ruler at m = 55; single method (complete enumeration), with the predicate cross-validated against an independent implementation",
+ "limits": [
+  "one rigorous method: a second full decision (CNF) did not close this instance in 30+ minutes, and the coset-profile decomposition was run separately",
+  "the walk certifies absence of a 13-subset at m = 55 only"
+ ],
+ "reproduce": "./sweep.sh 55 --jobs 7"
+}
