@@ -6,8 +6,8 @@
 # lean:      Lean (version 4.35.0-rc2, arm64-apple-darwin24.6.0, commit 11acb17ec6b07a8f9e9173e6845197929540936b, Release)
 
 # judge.sh run 2026-12-14T23:32:33Z
-# challenge: /Users/michaelshapkin/.capy/work/cases/src/es-weak-ties.statement.lean  sha256 6f34acc47109154238fc0e3c9d76299cdf181e3523a3ee6a28840709c16d856f
-# main:      /Users/michaelshapkin/.capy/work/cases/es-dev/ESWeak.lean  sha256 d77da4b8c91cba6234e244ae4d0a1f714678cdb15c1a5f716171864450eb7095
+# challenge: <HOME>/.capy/work/cases/src/es-weak-ties.statement.lean  sha256 6f34acc47109154238fc0e3c9d76299cdf181e3523a3ee6a28840709c16d856f
+# main:      <HOME>/.capy/work/cases/es-dev/ESWeak.lean  sha256 d77da4b8c91cba6234e244ae4d0a1f714678cdb15c1a5f716171864450eb7095
 # theorem:   Bounty.target
 ⚠ [8931/8932] Built Challenge (27s)
 warning: Challenge.lean:9:8: declaration uses `sorry`

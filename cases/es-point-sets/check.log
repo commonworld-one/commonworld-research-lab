@@ -6,8 +6,8 @@
 # lean:      Lean (version 4.35.0-rc2, arm64-apple-darwin24.6.0, commit 11acb17ec6b07a8f9e9173e6845197929540936b, Release)
 
 # judge.sh run 2026-12-14T23:34:28Z
-# challenge: /Users/michaelshapkin/.capy/work/cases/src/es-point-sets.statement.lean  sha256 8c996c7b69376b84f46f341f03e4ec1bdc84ba95164eee05c2fd58eb81b48c7a
-# main:      /Users/michaelshapkin/.capy/work/cases/es-dev/ESGeo.lean  sha256 73c80cf2a20b87d711923d603b0bcce38b688336231bb4d8bb6443bf91aacc90
+# challenge: <HOME>/.capy/work/cases/src/es-point-sets.statement.lean  sha256 8c996c7b69376b84f46f341f03e4ec1bdc84ba95164eee05c2fd58eb81b48c7a
+# main:      <HOME>/.capy/work/cases/es-dev/ESGeo.lean  sha256 73c80cf2a20b87d711923d603b0bcce38b688336231bb4d8bb6443bf91aacc90
 # theorem:   Bounty.target
 ⚠ [8931/8932] Built Challenge (24s)
 warning: Challenge.lean:9:8: declaration uses `sorry`

@@ -39,7 +39,7 @@ Running Lean default kernel on solution
 Lean default kernel accepts the solution
 Your solution is okay!
 SECONDS=23 COMPARATOR_RC=0
-log: /var/folders/qb/c6cv28v13kl9wpyvs42b536w0000gn/T//raas-judge-P3YYrn/judge.log
+log: <TMP>/raas-judge-<token>/judge.log
 real 22.78
 user 29.49
 sys 1.48
