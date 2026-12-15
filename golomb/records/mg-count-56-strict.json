@@ -12,9 +12,9 @@
   "mathlib": null,
   "machine": "arm64 Darwin 27.2.0 (Apple clang 21.0.0, go1.26.1, 8 cores)",
   "script_sha256": {
-   "count_exact.cpp": "77b400528d15b3a9ddcbfa9d6ba23cf73c2745421444439fb7656acf2b0359d0",
+   "count_exact.cpp": "50e3a78cfff9aab6471bf0c109458a118aac2df98efb3700472a7f4c9dc42d6a",
    "sweep_count.sh": "ed315f9671b42f8768606f53884f081e2601d22ac19d36a3d2160407eae162e6",
-   "cnt56.go": "b6d045b96601c336b8fd32898336827e90f3ba7dcb1a09fea7abc36328968925",
+   "cnt56.go": "69c02bee9303b6b650e47053a0d30159c50da1307245866eb68aa2879c2ad918",
    "count_orbits.py": "60ecc129aac92fcacf13aeb1b96037d7c622ad671ec1228fba3034b9fd04e918",
    "orbit.py": "4eb1a160a4cf9b3e83066e8fd5f28839d99094df137f2766ca414529883ac6e9",
    "verify.py": "ccbd3bceba4204e4a71e811ba812c1641b623c80b9f2e82945a4ba303558101b"

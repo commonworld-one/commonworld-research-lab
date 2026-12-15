@@ -134,12 +134,24 @@ asan() {
   # a 17-note cell is the case a fixed-size rollback buffer got wrong: 2 (n - 1) = 32 entries at the
   # deepest level, and the buffer was 32 slots while the loop also wrote the 33rd and 34th. The other
   # two are ordinary cells, small enough that AddressSanitizer's slowdown does not matter here.
-  ./dfs_exact.asan 17 1 18 > /dev/null || die "dfs_exact.asan failed on a 17-note cell"
+  # dfs_exact exits 1 when it finds a ruler, so its success is "0 or 1", never 2 or a sanitizer abort.
+  walk_ok() {
+    ./dfs_exact.asan "$@" > /dev/null
+    local rc=$?
+    [ "$rc" -le 1 ] || die "dfs_exact.asan failed on: $*"
+  }
+  walk_ok 17 1 18
   ./count_exact.asan 17 1 18 --zero > /dev/null || die "count_exact.asan failed on a 17-note cell"
-  ./dfs_exact.asan 4 6 23 --refl > /dev/null || die "dfs_exact.asan failed on (4,6) at m = 23"
+  walk_ok 4 6 23 --refl
   ./count_exact.asan 4 6 24 --zero --refl --prefix 0,1 > /dev/null ||
     die "count_exact.asan failed on (4,6) at m = 24"
-  echo "ASAN: no error on a 17-note cell or on the (4,6) cell at m = 23 and m = 24"
+  # a modulus past the old fixed bound: the per-shift arrays were 256 entries and were written before
+  # enumeration started, so any m > 256 corrupted memory instead of being refused.
+  ./count_exact.asan 2 1 257 --zero > /dev/null || die "count_exact.asan failed at m = 257"
+  walk_ok 2 1 257
+  ./count_exact.asan 5 5 8 --zero > /dev/null 2>&1 && die "count_exact accepted more notes than residues"
+  ./count_exact.asan 2 3 0 --zero > /dev/null 2>&1 && die "count_exact accepted a zero modulus"
+  echo "ASAN: no error on a 17-note cell, on (4,6) at m = 23/24, or at m = 257; the invalid cells are refused"
 }
 
 case "${1:-all}" in

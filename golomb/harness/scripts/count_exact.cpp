@@ -14,6 +14,8 @@
 // The relation between the two counts is derived in count_orbits.py, not assumed here.
 //
 // usage: count_exact g b m [--soft] [--zero] [--refl] [--prefix a,b] [--dump FILE] [--progress N]
+//   the arrays are sized from m and n; the run refuses m <= 0, n > m, and n > 255 (a per-shift
+//   multiplicity in an unsigned char) instead of writing past a fixed bound.
 // exit:  0 = finished (count printed), 2 = usage
 #include <cstdio>
 #include <cstdlib>
@@ -25,12 +27,15 @@ using namespace std;
 
 static int m, n, g;
 static bool soft, refl, zero;
-static unsigned char cnt[256];
-static int capof[256];
-static char inS[256];
-static int chosen[64];
+// The per-shift arrays are sized from the modulus in main (they were fixed at 256, which a cell with
+// m > 256 wrote past before enumeration even started). `cnt` is unsigned char, so a multiplicity must
+// fit in 255: that is the one bound checked up front rather than discovered by corrupting memory.
+static vector<unsigned char> cnt;
+static vector<int> capof;
+static vector<char> inS;
+static vector<int> chosen;
 static long long nodes = 0, leaves = 0, prunes = 0, validSets = 0, progress = 0;
-static long long depthPrune[64], depthNode[64];
+static vector<long long> depthPrune, depthNode;
 static FILE* dump = nullptr;
 static chrono::steady_clock::time_point t0;
 
@@ -122,9 +127,23 @@ int main(int argc, char** argv) {
       if (!dump) { fprintf(stderr, "cannot open dump file\n"); return 2; }
     } else if (!strcmp(argv[i], "--progress") && i + 1 < argc) progress = atoll(argv[++i]);
   }
+  if (m <= 0) { fprintf(stderr, "count_exact: the modulus must be positive\n"); return 2; }
+  if (n > m) { fprintf(stderr, "count_exact: %d notes do not fit in Z/%d\n", n, m); return 2; }
+  // `cnt` holds a multiplicity in an unsigned char: a cell whose multiplicities can exceed 255 needs a
+  // wider counter, so the tool refuses it instead of wrapping.
+  if (n > 255) {
+    fprintf(stderr, "count_exact: n = %d exceeds the 255 a per-shift counter can hold\n", n);
+    return 2;
+  }
   t0 = chrono::steady_clock::now();
   touchedStride = 2 * (size_t)n + 2;
   touchedPool.assign((size_t)n * touchedStride, 0);
+  cnt.assign(m, 0);
+  capof.assign(m, 0);
+  inS.assign(m, 0);
+  chosen.assign(n, 0);
+  depthPrune.assign(n + 1, 0);
+  depthNode.assign(n + 1, 0);
   for (int t = 0; t < m; t++) capof[t] = g;
   if (soft)
     for (int t = 1; t < m; t++) if (((g + 1) * t) % m == 0) capof[t] = g + 1;
@@ -156,7 +175,7 @@ int main(int argc, char** argv) {
          "seconds=%.2f\n", m, g, n, soft ? "soft" : "strict", (int)refl, nodes, leaves, prunes, el);
   printf("COUNT valid_sets=%lld\n", validSets);
   printf("PRUNES");
-  for (int d = 0; d < n && d < 64; d++) printf(" %d:%lld/%lld", d, depthPrune[d], depthNode[d]);
+  for (int d = 0; d < n; d++) printf(" %d:%lld/%lld", d, depthPrune[d], depthNode[d]);
   printf("\n");
   return 0;
 }

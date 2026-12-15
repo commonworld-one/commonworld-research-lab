@@ -1,12 +1,12 @@
 // cnt56 — second, independent count of the 13-note 3-Golomb rulers of Z/56.
 //
 // Independence is deliberate:
-//   * different language, different traversal split (by the smallest nonzero note, one goroutine
+//   - different language, different traversal split (by the smallest nonzero note, one goroutine
 //     each) and a different prune bookkeeping (bitmask of shifts that are already full) than the
 //     C++ `count_exact`;
-//   * the leaf predicate is recomputed from the definition over all 55 shifts, so an incremental
+//   - the leaf predicate is recomputed from the definition over all 55 shifts, so an incremental
 //     bookkeeping bug cannot survive a single leaf;
-//   * the reported number is the number of *translation classes* (each ruler canonicalised to the
+//   - the reported number is the number of *translation classes* (each ruler canonicalised to the
 //     smallest of its 56 translates and deduplicated), which is a different quantity from "sets
 //     containing 0" and independently pins "no ruler is invariant under a nonzero shift".
 //
@@ -118,7 +118,8 @@ func dfs(chosen []int, cnt *[m]int) {
 	start := chosen[depth-1] + 1
 	for x := start; x < m; x++ {
 		bad := false
-		var touched [32]int
+		// sized from the cell's own note count: one entry per touched shift per existing note
+		var touched [2 * n]int
 		nt := 0
 		for _, p := range chosen {
 			d := x - p
