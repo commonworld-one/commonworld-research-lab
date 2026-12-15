@@ -211,8 +211,86 @@ PY
   else
     echo REJECTED
   fi
-  [[ "$rc" -eq 0 ]] && return 0
-  return 1
+  # The comparator's own status goes back to the caller: a crash (139) and a recorded refusal (1)
+  # are different facts, and `check` compares this number against the record.
+  return "$rc"
+}
+
+# probe_axioms <kind> <statement> <body> <params> <theorem> -> the axioms Lean reports
+# Runs `#print axioms` against the solution module in the same project shape the checker uses, so a
+# record states what the target actually rests on instead of guessing. Prints "none", a comma
+# separated list, or "unmeasured".
+probe_axioms() {
+  local kind=$1 statement=$2 body=$3 params=$4 theorem=$5
+  local tmp; tmp=$(mktemp -d "${TMPDIR:-/tmp}/case-ax-XXXXXX") || return 2
+  local header footer tl
+  tl=$(pget "$params" lean); [[ -n "$tl" ]] || tl="$CONJ_LEAN"
+  header=$(pget "$params" glue_header)
+  footer=$(pget "$params" glue_footer)
+  case "$kind" in
+    core)
+      printf '%s\n' "$tl" > "$tmp/lean-toolchain"
+      cat > "$tmp/lakefile.toml" <<'TOML'
+name = "judged"
+defaultTargets = ["Solution"]
+
+[[lean_lib]]
+name = "Solution"
+srcDir = "."
+globs = ["Solution"]
+
+[[lean_lib]]
+name = "Axes"
+srcDir = "."
+globs = ["Axes"]
+TOML
+      : > "$tmp/Solution.lean"
+      [[ -n "$header" ]] && printf '%s\n\n' "$header" >> "$tmp/Solution.lean"
+      cat "$body" >> "$tmp/Solution.lean"
+      [[ -n "$footer" ]] && printf '\n%s\n' "$footer" >> "$tmp/Solution.lean"
+      printf 'import Solution\n\n#print axioms %s\n' "$theorem" > "$tmp/Axes.lean"
+      ( cd "$tmp" && lake build Solution > /dev/null 2>&1 && lake env lean Axes.lean 2>&1 )
+      ;;
+    conjectures)
+      # judge.sh leaves its project behind in a run directory; ask it the same question there.
+      local runlog inner
+      runlog="$tmp/judge.out"
+      "$ROOT/research/lean-formalization/judge/judge.sh" --challenge "$statement" --main "$body" \
+        --theorem "$theorem" --runs-root "$tmp/runs" > "$runlog" 2>&1
+      inner=$(grep -m1 '^run: ' "$runlog" | sed 's/^run: //')
+      if [[ -z "$inner" || ! -d "$inner" ]]; then echo "unmeasured"; return 0; fi
+      printf 'import Solution\n\n#print axioms %s\n' "$theorem" > "$inner/Axes.lean"
+      ( cd "$inner" && lake env lean Axes.lean 2>&1 )
+      ;;
+    goal)
+      local repo commit cpath spath bridge gdir work
+      repo=$(pget "$params" repo); commit=$(pget "$params" commit)
+      cpath=$(pget "$params" challenge_path); spath=$(pget "$params" solution_path)
+      bridge=$(pget "$params" bridge)
+      gdir="$WORKROOT/goals/$(basename "$repo" .git)"
+      [[ -d "$gdir/.git" ]] || { echo "unmeasured"; return 0; }
+      work="$tmp/goal"
+      rsync -a --exclude .git --exclude .lake "$gdir"/ "$work"/
+      mkdir -p "$(dirname "$work/$cpath")" "$(dirname "$work/$spath")"
+      cp "$statement" "$work/$cpath"
+      { cat "$body"; [[ -n "$bridge" ]] && printf '\n%s\n' "$bridge"; } > "$work/$spath"
+      printf 'import %s\n\n#print axioms %s\n' \
+        "$(pget "$params" solution_module)" "$theorem" > "$work/Axes.lean"
+      ( cd "$work" && lake build "$(pget "$params" solution_module)" > /dev/null 2>&1; \
+        lake env lean Axes.lean 2>&1 )
+      ;;
+    *) echo "unmeasured"; return 0 ;;
+  esac | python3 -c '
+import re, sys
+out = sys.stdin.read()
+m = re.search(r"depends on axioms: \[([^\]]*)\]", out)
+if m:
+    print(",".join(x.strip() for x in m.group(1).split(",") if x.strip()))
+elif "does not depend on any axioms" in out:
+    print("none")
+else:
+    print("unmeasured")
+'
 }
 
 # verdict_line_of <log> <verdict> -> the one line that carries the verdict
@@ -230,6 +308,38 @@ verdict_line_of() {
 }
 
 # ---------------------------------------------------------------- verbs
+
+cmd_axioms() {
+  local id=${1:-}
+  [[ -n "$id" ]] || die "axioms needs <id>"
+  local dir="$CASES/$id"
+  [[ -f "$dir/case.json" ]] || die "axioms: no cases/$id"
+  local kind params theorem res json
+  kind=$(jget "$dir/case.json" run.kind)
+  params=$(jget "$dir/case.json" run.params)
+  theorem=$(pget "$params" theorem); [[ -n "$theorem" ]] || theorem=Bounty.target
+  if [[ "$kind" == attestation ]]; then
+    echo "case.sh: $id is an attestation; its axioms stay as recorded"
+    return 0
+  fi
+  echo "case.sh: measuring the axiom closure of $theorem for $id"
+  res=$(probe_axioms "$kind" "$dir/statement.lean" "$dir/artifact.lean" "$params" "$theorem")
+  case "$res" in
+    unmeasured) echo "case.sh: could not measure; the record keeps what it had"; return 1 ;;
+    none) json='[]' ;;
+    *) json=$(python3 -c 'import json,sys;print(json.dumps([x for x in sys.argv[1].split(",") if x]))' "$res") ;;
+  esac
+  python3 - "$dir/case.json" "$json" <<'AXJ'
+import json, sys
+rec = json.load(open(sys.argv[1], encoding="utf-8"))
+rec["axioms"] = json.loads(sys.argv[2])
+with open(sys.argv[1], "w", encoding="utf-8") as f:
+    json.dump(rec, f, indent=2, ensure_ascii=False)
+    f.write(chr(10))
+print("  axioms:", rec["axioms"])
+AXJ
+  cmd_index >/dev/null
+}
 
 cmd_probe() {
   local statement="" body="" kind="" log="" theorem="Bounty.target"
@@ -437,6 +547,7 @@ with open(os.path.join(dirp, "case.json"), "w", encoding="utf-8") as f:
 print("case.sh: wrote cases/%s/case.json" % env["CASE_ID"])
 PY
 
+  cmd_axioms "$id" >/dev/null || echo "case.sh: axioms not measured; run tools/case.sh axioms $id"
   cmd_index >/dev/null
   [[ "$vstate" == accepted ]] && return 0
   return 1
@@ -685,6 +796,7 @@ case "$verb" in
   new) cmd_new "$@" ;;
   probe) cmd_probe "$@" ;;
   check) cmd_check "$@" ;;
+  axioms) cmd_axioms "$@" ;;
   index) cmd_index "$@" ;;
   list) cmd_list "$@" ;;
   help|-h|--help) usage ;;

@@ -37,7 +37,9 @@
     "seconds": 5,
     "recorded_at": "2026-12-14T23:27:02Z"
   },
-  "axioms": [],
+  "axioms": [
+    "propext"
+  ],
   "integrity": {
     "byte_exact": true,
     "text_scan": "clean",
