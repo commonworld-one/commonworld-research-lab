@@ -13,7 +13,7 @@
   "machine": "arm64 Darwin 27.2.0",
   "lean_files": {
    "ModularGolomb/Walk.lean": "487 lines: multiplicities, the cut, soundness, the covering lemma, translation invariance, the deciding theorem",
-   "ModularGolomb/Cards03.lean": "52 lines: (2,3) at m = 8, 9 decided in the kernel; m = 53, 54, 55 of row (3,10) stated as equivalences"
+   "ModularGolomb/Cards03.lean": "122 lines: (2,3) at m = 8, 9 decided in the kernel; m = 53, 54, 55 of row (3,10) stated as equivalences; the strict cells (4,6), (5,4) and (3,8) closed from boundStrict"
   },
   "build": {
    "command": "rm -rf .lake && lake build",
@@ -45,17 +45,18 @@
  "measured_cost": {
   "walk_nodes_m55": 2775540129,
   "walk_nodes_m54_soft": 2119398913,
-  "kernel_rate": "the formalized walk decided 3 060 nodes in 20.3 s (measure/T2.lean) and did not finish 4 696 nodes in 12 minutes; about 150 nodes/s at the size it can reach",
-  "fast_prototype": "measure/Packed.lean — the same walk with multiplicities packed three bits per shift in one Nat, run under #eval: 10^4 nodes/s (200 284 nodes in 19.7 s). Its specification is not mechanized, so it is a timing artifact only.",
-  "extrapolation": "2 775 540 129 walk nodes is 77 CPU-hours at 10^4 nodes/s and of order two years at the formalized rate; either way it is four to five orders of magnitude outside a 300 s verdict budget"
+  "walk_nodes_m52_soft": 1305662081,
+  "kernel_rate": "measured on this machine with the shipped walk in Walk.lean: `noRuler 2 5 10 = true` (101 nodes of the C++ walk's accounting) elaborates in 1.7 s and `noRuler 2 6 15 = true` (781 nodes) in 34.9 s, i.e. tens of nodes per second in the kernel",
+  "fast_prototype": "measure/Packed.lean — the same strict walk with multiplicities packed five bits per shift in one Nat, run under #eval: 52 744 nodes in 0.9 s (6.1e4/s), 72 150 nodes in 1.2 s (6.1e4/s) and 840 995 nodes in 15.9 s (5.3e4/s), so about 5e4 nodes/s. Validated on thirteen cells against the strict table — noRuler 2 5 10 = true, 2 5 11 = false, 2 6 17 = true, 2 6 18 = false, 3 8 19 = true, 3 8 20 = true, 3 8 21 = false, 4 10 23 = true, 4 10 24 = false, 5 9 15 = true, 5 9 16 = false, and the two extremes that the earlier four-bit packing got wrong, noRuler 3 8 8 = true and noRuler 6 8 8 = true (Z/8 carries no 8-note 3- or 6-ruler: every shift has eight sources). Its specification is still not mechanized, so it is a timing artifact only.",
+  "extrapolation": "2 775 540 129 walk nodes is about 55 000 s (15 CPU-hours) at the prototype's 5e4 nodes/s and of order one to four years at the kernel's tens of nodes/s; either way it is two to five orders of magnitude outside a 300 s verdict budget"
  },
  "negative_control": {
-  "what": "the walk must still find rulers where they exist, otherwise the prune is over-strict: #eval noRuler 2 6 18 = false and #eval noRuler 2 5 11 = false, and the cells (2,3) at m = 8 and m = 9 are decided inside the build",
-  "result": "both false, i.e. a ruler is reported at m = 18 for (2,4) and at m = 11 for (2,3), matching the table"
+  "what": "the walk must still find rulers where they exist, otherwise the prune is over-strict: the packed prototype decides both sides of thirteen cells (see fast_prototype), and the cells (2,3) at m = 8 and m = 9 are decided inside the build",
+  "result": "the prototype returns false exactly at the witness moduli (2,3) 11, (2,4) 18, (3,5) 21, (4,6) 24, (5,4) 16 and true at the moduli below them, matching the strict table; the kernel decides (2,3) at 8 and 9 in the build"
  },
  "verdict": "partial — and where exactly: the cut and its covering lemma are kernel-checked, and the m = 55 verdict is proved to be exactly one walk term; the walk itself is excluded by exhaustive enumeration, 2 775 540 129 nodes, not mechanized",
  "limits": [
-  "excluded by exhaustive enumeration, 2 775 540 129 nodes, not mechanized",
+  "excluded by exhaustive enumeration, 2 775 540 129 nodes measured with the shipped sweep.sh (re-run on this pass: 27 branches, 0 leaves, found none), not mechanized",
   "the soft rule at m = 55 needs no separate treatment because the two rules coincide there (4t = 0 mod 55 forces t = 0), but that equality is not mechanized here",
   "the axiom closure covers the theorems of the file; it says nothing about the external C++ walk, which is checked against a second independent implementation instead",
   "the walk formalized here recomputes multiplicities from the prefix, so a node costs O(m k^2) reductions; a packed-state version would need its own invariant development"

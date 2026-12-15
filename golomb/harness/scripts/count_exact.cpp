@@ -24,7 +24,7 @@
 using namespace std;
 
 static int m, n, g;
-static bool soft, refl;
+static bool soft, refl, zero;
 static unsigned char cnt[256];
 static int capof[256];
 static char inS[256];
@@ -107,7 +107,7 @@ int main(int argc, char** argv) {
   for (int i = 4; i < argc; i++) {
     if (!strcmp(argv[i], "--soft")) soft = true;
     else if (!strcmp(argv[i], "--refl")) refl = true;
-    else if (!strcmp(argv[i], "--zero")) { /* default space; kept for symmetry with dfs_exact */ }
+    else if (!strcmp(argv[i], "--zero")) zero = true;
     else if (!strcmp(argv[i], "--prefix") && i + 1 < argc) {
       char buf[512];
       snprintf(buf, sizeof buf, "%s", argv[++i]);
@@ -121,6 +121,13 @@ int main(int argc, char** argv) {
   for (int t = 0; t < m; t++) capof[t] = g;
   if (soft)
     for (int t = 1; t < m; t++) if (((g + 1) * t) % m == 0) capof[t] = g + 1;
+  if (zero) {
+    if (prefix.empty()) prefix.push_back(0);
+    else if (std::find(prefix.begin(), prefix.end(), 0) == prefix.end()) {
+      fprintf(stderr, "--zero contradicts --prefix: the prefix does not contain 0\n");
+      return 2;
+    }
+  }
   sort(prefix.begin(), prefix.end());
   for (size_t i = 0; i < prefix.size(); i++) {
     int x = prefix[i];

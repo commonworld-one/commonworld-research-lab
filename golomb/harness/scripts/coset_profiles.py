@@ -4,12 +4,20 @@
 For a subgroup H <= Z/m of order e and its q = m/e cosets C_0..C_{q-1} with sizes m_j = |S & C_j|:
 
   (A)  sum_j m_j (m_j - 1)  =  number of pairs (x,y) of S with x - y in H \\ {0}
-                            =  sum over the e-1 nonzero shifts inside H
-                            <=  3 (e - 1)                                  [each shift carries <= 3]
+                            =  sum over the e-1 nonzero shifts inside H of r(t)
+                            <=  sum over those shifts of cap(t)
 
   (B)  for every nonzero coset a of Z/m by H
            sum_j m_j m_{j+a}  =  #pairs with x - y in that coset
-                              <=  3 e                                       [e shifts, <= 3 each]
+                              <=  sum over the e shifts of that coset of cap(t)
+
+where `cap(t)` is the rule's capacity for shift `t`: `g` under both rules, except `g + 1` under the
+soft rule on the shifts with `(g + 1) t = 0 (mod m)`, the only shifts that can carry an invariant
+`(g+1)`-set of sources (`Counting.r_le_g_add`, `Counting.sources_dvd`).  Under the strict rule every
+cap is `g` and the bounds collapse to `g (e - 1)` and `g e`; keeping the capacities rule-aware is
+what makes the same profile filter usable on a soft run — with the strict capacities it rejected
+every profile of an existing soft ruler and reported a complete UNSAT cover (the shipped soft ruler
+`{0, 6, 7, 12, 16, 18, 20, 21, 23}` at `m = 24` was one such casualty).
 
 Both are necessary conditions on the profile (m_0..m_{q-1}) alone, so if no profile of size n
 satisfies them for any subgroup, the modulus is impossible -- no search needed.  This is the same
@@ -17,7 +25,7 @@ kind of statement as the counting bound, one layer finer: it says not only that 
 into 54 buckets of size 3, but that every coherent way of distributing the notes over the cosets
 of every subgroup also fits.
 
-usage: python3 coset_profiles.py [--g 3 --b 10 --m 55]
+usage: python3 coset_profiles.py [--g 3 --b 10 --m 55] [--rule strict|soft]
 """
 import argparse, itertools, json
 from math import comb
@@ -47,8 +55,27 @@ def profiles(n, q, cap):
     return out
 
 
-def check(m, n, g, profile):
-    """Does this profile survive every subgroup test at modulus m?"""
+def cap(m, g, t, rule="strict"):
+    """The rule's capacity for shift `t`: `g`, or `g + 1` on the invariant-admitting shifts under
+    the soft rule.  This is exactly `Note.allowed`'s bound, so a necessary condition in `cap` is a
+    necessary condition for a ruler under that rule."""
+    if rule == "soft" and ((g + 1) * t) % m == 0:
+        return g + 1
+    return g
+
+
+def budget(m, g, shifts, rule="strict"):
+    """Sum of the capacities over a set of shifts: the number of pairs these shifts can carry."""
+    return sum(cap(m, g, t % m, rule) for t in shifts)
+
+
+def check(m, n, g, profile, rule="strict"):
+    """Does this profile survive every subgroup test of `rule` at modulus m?
+
+    The subgroup of order `e = m // q` is `H = {multiples of q}`, so its nonzero shifts are
+    `q, 2q, ..., (e-1)q` and the coset of `a` is `{a, a+q, ..., a+(e-1)q}`."""
+    if rule not in ("strict", "soft"):
+        raise ValueError(f"unknown rule {rule!r}")
     q = len(profile)
     e = m // q
     if e == 1:
@@ -56,13 +83,14 @@ def check(m, n, g, profile):
     total = sum(profile)
     if total != n:
         return False
-    # (A): within-coset pairs, e-1 shifts of capacity g
-    if sum(v * (v - 1) for v in profile) > g * (e - 1):
+    # (A): pairs inside the cosets, i.e. difference in H \ {0}
+    inside = [q * k for k in range(1, e)]
+    if sum(v * (v - 1) for v in profile) > budget(m, g, inside, rule):
         return False
-    # (B): cross-coset pairs, e shifts of capacity g
+    # (B): pairs between cosets a apart, i.e. difference in the coset a
     for a in range(1, q):
-        s = sum(profile[j] * profile[(j + a) % q] for j in range(q))
-        if s > g * e:
+        pairs = sum(profile[j] * profile[(j + a) % q] for j in range(q))
+        if pairs > budget(m, g, [a + q * k for k in range(e)], rule):
             return False
     return True
 
@@ -72,17 +100,18 @@ def main():
     ap.add_argument("--g", type=int, default=3)
     ap.add_argument("--b", type=int, default=10)
     ap.add_argument("--m", type=int, default=55)
+    ap.add_argument("--rule", default="strict", choices=["strict", "soft"])
     ap.add_argument("--verbose", action="store_true")
     a = ap.parse_args()
     n = a.g + a.b
-    print(f"cell ({a.g},{a.b}) n={n} modulus m={a.m}")
+    print(f"cell ({a.g},{a.b}) n={n} modulus m={a.m} rule={a.rule}")
     survivors = {}
     for e in subgroups(a.m):
         if e == 1 or e == a.m:
             continue
         q = a.m // e
         allp = profiles(n, q, e)
-        ok = [p for p in allp if check(a.m, n, a.g, p)]
+        ok = [p for p in allp if check(a.m, n, a.g, p, a.rule)]
         survivors[e] = ok
         print(f"  subgroup of order {e:3d} (q={q:3d} cosets of size {e:3d}): "
               f"{len(allp):6d} profiles of weight {n} on {q} cosets, of which {len(ok):5d} survive "

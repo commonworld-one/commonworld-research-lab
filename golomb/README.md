@@ -15,10 +15,10 @@ what was not verified at all.
 
 | Path | What it is |
 |---|---|
-| `records/mg-*.json` | 28 records: 19 for cells `(g,b)` under one rule each, 3 for the cells closed in the second pass, 3 for the row `(3,10)` at `m = 53, 54, 55`, 2 for the arrangement count at `m = 56`, 1 for the walk as a theorem |
+| `records/mg-*.json` | 29 records: 19 for cells `(g,b)` under one rule each, 3 for the cells closed in the second pass, 4 for the row `(3,10)` (`m = 52` under the soft rule, `m = 53, 54, 55`), 2 for the arrangement count at `m = 56`, 1 for the walk as a theorem |
 | `table.md` | The minimal-modulus table, one row per cell and rule, with the witness and how everything below the value was closed |
 | `table.json` | The same table as data: `rows` (29 cell rows), `row_3_10` (2 rows), the toolchain pins and the rule definitions |
-| `cards/*.md` | Three task statements for anyone who wants to attack the open parts: decide `m = 54`/`m = 55` for `(3,10)`, fill the next block of cells, certify the difference-set argument for `m = 53` |
+| `cards/*.md` | Four task statements for anyone who wants to attack the open parts: decide `m = 54`/`m = 55` for `(3,10)`, fill the next block of cells, certify the difference-set argument for `m = 53`, and prove the enumeration complete along a cheaper route than `decide` |
 | `harness/` | The counters (`count_exact`, `cnt56`), the literal checker, the orbit counter, the CNF route and the Lean development, with a README of its own: every number in the records can be re-run from here |
 | `scripts/verify.py` | The literal independent checker the records' upper-bound criterion calls; its sha256 is pinned inside every record |
 
@@ -69,13 +69,16 @@ than by the kernel, so the value rests on a computational cover as well as on th
 
    ```
    $ python3 scripts/verify.py check 2 4 18 0,1,2,4,7,12
-   g=2 b=4 m=18 S=[0, 1, 2, 4, 7, 12] valid=True
+   rule=soft g=2 b=4 m=18 S=[0, 1, 2, 4, 7, 12] canonical=True valid=True
      t= 1 r= 2 sources=[0, 1] ok=True
      ...
    ```
 
    Accept the witness when the first line ends `valid=True` and no shift reports `ok=False`.
    (`r` is the number of sources of that shift; under the strict rule it must never exceed `g`.)
+   The rule is explicit: `--rule soft` is the default, `--rule strict` refuses a set whose witness
+   needs the invariant exception, and `canonical=False` means the input was not `g + b` distinct
+   residues below `m` at all (it is judged invalid, not silently reduced).
 
 2. **The lower side.** `criterion.lower` names the route per record: a theorem of the kernel
    development over the counting bound `n(n-1) ≤ g(m-1)` (soft: `+ #R`, where `R` is the set of
@@ -87,20 +90,20 @@ than by the kernel, so the value rests on a computational cover as well as on th
 
    ```
    $ python3 scripts/verify.py check 2 4 17 0,1,2,4,7,12     # 18-witness at m = 17
-   g=2 b=4 m=17 S=[0, 1, 2, 4, 7, 12] valid=False
+   rule=soft g=2 b=4 m=17 S=[0, 1, 2, 4, 7, 12] canonical=True valid=False
 
    $ python3 scripts/verify.py check 4 4 14 0,3,4,6,8,9,10,11 # 15-witness at m = 14
-   g=4 b=4 m=14 S=[0, 3, 4, 6, 8, 9, 10, 11] valid=False
+   rule=soft g=4 b=4 m=14 S=[0, 3, 4, 6, 8, 9, 10, 11] canonical=True valid=False
 
    $ python3 scripts/verify.py check 3 10 56 0,1,2,4,8,9,13,19,21,24,31,34      # 12 notes, not 13
-   g=3 b=10 m=56 S=[0, 1, 2, 4, 8, 9, 13, 19, 21, 24, 31, 34] valid=False
+   rule=soft g=3 b=10 m=56 S=[0, 1, 2, 4, 8, 9, 13, 19, 21, 24, 31, 34] canonical=False valid=False
    ```
 
    The same checker on the full pinned witness returns `valid=True`:
 
    ```
-   $ python3 scripts/verify.py check 3 10 56 0,1,2,4,8,9,13,19,21,24,31,34,40
-   g=3 b=10 m=56 S=[0, 1, 2, 4, 8, 9, 13, 19, 21, 24, 31, 34, 40] valid=True
+   $ python3 scripts/verify.py check 3 10 56 0,1,2,4,8,9,13,19,21,24,31,34,40 --rule strict
+   rule=strict g=3 b=10 m=56 S=[0, 1, 2, 4, 8, 9, 13, 19, 21, 24, 31, 34, 40] canonical=True valid=True
    ```
 
 ## What is not here
@@ -111,7 +114,8 @@ than by the kernel, so the value rests on a computational cover as well as on th
   ignored, and the harness README says how to build them.
 * **Three cells from an earlier pass.** `(2,3)`, `(3,3)` and `(3,4)` appear in the table with the note
   that an earlier pass closed them; they are not re-recorded here.
-* **`(3,8)` under the soft rule.** It is open; the table and card 2 say so.
+* **Nothing open in the row `(3,10)`.** `m = 52` under the soft rule, the one modulus the earlier pass
+  had not looked at, is excluded by the walk in `records/mg-row-3-10-m52.json`.
 
 ## Provenance
 

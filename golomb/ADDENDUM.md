@@ -1,7 +1,7 @@
 # Addendum — the count at `m = 56`, two more cells, and the walk as a theorem
 
 This addendum extends the package in `handoffs/publication-mg/` (22 records, 24 cell rows). It adds
-six records, four cell rows, one counting statement, and one card. The question is unchanged:
+seven records, four cell rows, one counting statement, and one card. The question is unchanged:
 
 > Gupta–O'Bryant, [arXiv:2605.14229v2](https://arxiv.org/abs/2605.14229), problem 6: *given `g` and
 > `b`, what is the smallest `m` such that `Z/mZ` contains `g + b` elements making a `g`-Golomb ruler?*
@@ -19,6 +19,7 @@ checked mechanically, by which route, and what was not checked at all.
 | `records/mg-cell-4-7.json` | cell `(4,7)` = **30** under both rules |
 | `records/mg-cell-3-8.json` | cell `(3,8)` = **40** under both rules — the soft side closed on the lower side for the first time |
 | `records/mg-lean-m55.json` | What of row `(3,10)` at `m = 55` Lean accepts, and the measured reason it does not accept the rest |
+| `records/mg-row-3-10-m52.json` | The soft rule at `m = 52`: the counting bound is 52 there, so the row's soft value needed it excluded — the walk does, 1 305 662 081 nodes |
 | `table.md`, `table.json` | The table with 29 cell rows (24 before, plus `(5,5)`, `(4,7)` and the soft row of `(3,8)`) |
 | `cards/card-04-prove-the-walk-complete.md` | The open task: prove that the enumeration is a decision procedure, not just a run |
 
@@ -77,4 +78,7 @@ prototype) is in the record and in the shift report.
 ```
 
 `scripts/verify.py` is the literal checker
-whose sha256 is pinned in every record here (`238c636a…`), the same file the previous package pins.
+whose sha256 is pinned in every record here (`ccbd3bce…`), the same file the previous package pins. It
+takes the rule as an explicit argument — `--rule strict` or `--rule soft` (default) — and rejects a
+note set that is not `g + b` distinct residues below `m` instead of judging residues it does not
+have.

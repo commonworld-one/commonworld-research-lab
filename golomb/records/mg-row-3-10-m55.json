@@ -13,8 +13,8 @@
   "script_sha256": {
    "brc_53.py": "0d0edd66a6f253606fd61f3c30e9538a4a0ef2abf082ae920453e9d3d934e9fc",
    "dfs_exact.cpp": "f87a85bad41e341b843926a7c707ba8233969d4338d58000b34ab20d334e70e0",
-   "sweep.sh": "faa4beecac07b56f1076411c6e1fd540e9082f2885b25c4243cf3f3ac94ec502",
-   "verify.py": "238c636ae3a1ed6aee99d702047df5edfa76c74750dceb1c85233a66eaba84fa"
+   "sweep.sh": "7ab206bb92580b79ad165a826b0842c7a4c0d1a766292bfa27acfcb0e1d65788",
+   "verify.py": "ccbd3bceba4204e4a71e811ba812c1641b623c80b9f2e82945a4ba303558101b"
   }
  },
  "date": "2026-12-15",

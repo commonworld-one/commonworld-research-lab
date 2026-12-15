@@ -156,7 +156,7 @@ theorem no_fits_3_7 {m : Nat} (hm : m ≤ 30) : ¬ Fits 3 7 m := by
 
 theorem fits_3_7 : Fits 3 7 32 := ⟨[0, 4, 11, 12, 20, 22, 26, 28, 29, 31], by decide⟩
 
-/-- Cell (3,7), soft rule: closed at 32; `m = 31` is excluded by the exhaustive walk (8 408 670
+/-- Cell (3,7), soft rule: closed at 32; `m = 31` is excluded by the exhaustive walk (1 578 043
 nodes), not by counting. -/
 theorem cell_3_7_soft : (∀ m : Nat, m < 31 → ¬ Fits 3 7 m) ∧ Fits 3 7 32 :=
   ⟨fun _ hm => no_fits_3_7 (by omega), fits_3_7⟩

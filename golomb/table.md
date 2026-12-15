@@ -4,9 +4,6 @@
 sources is allowed). `lower` says how everything below the value was closed: `counting` = the
 kernel bound of `lean/ModularGolomb/Counting.lean`, `search` = complete enumeration
 (`dfs_exact`, node counts in `logs/`), `BRC` = Bruck–Ryser–Chowla.
-| (4,7) | 11 | strict | 30 | counting + search for 29 | {0, 5, 10, 11, 13, 19, 21, 22, 23, 25, 26} |
-| (4,7) | 11 | soft | 30 | counting + search for 29 | {0, 5, 10, 11, 13, 19, 21, 22, 23, 25, 26} |
-
 | cell | notes | rule | smallest m | lower | witness |
 |---|---:|---|---:|---|---|
 | (2,3) | 5 | strict | 11 | counting | {0, 1, 2, 4, 7} |
@@ -37,4 +34,4 @@ kernel bound of `lean/ModularGolomb/Counting.lean`, `search` = complete enumerat
 | (3,8) | 11 | strict | 40 | counting + search for 38, 39 | {0, 3, 10, 12, 14, 19, 20, 21, 24, 25, 37} |
 | (3,8) | 11 | soft | 40 | counting + search for 38, 39 | {0, 4, 5, 8, 18, 19, 21, 28, 34, 36, 39} |
 | (3,10) | 13 | strict | 56 | counting + BRC (53) + search (54, 55) | {0, 1, 2, 4, 8, 9, 13, 19, 21, 24, 31, 34, 40} |
-| (3,10) | 13 | soft | 56 | counting + BRC (53) + search (54, 55) | {0, 1, 2, 4, 8, 9, 13, 19, 21, 24, 31, 34, 40} |
+| (3,10) | 13 | soft | 56 | counting + BRC (53) + search (52, 54, 55) | {0, 1, 2, 4, 8, 9, 13, 19, 21, 24, 31, 34, 40} |

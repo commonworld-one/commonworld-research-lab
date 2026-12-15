@@ -17,15 +17,15 @@
   "scripts": {
    "sat_exact.py": "8f52dfe487b4bd938955120a59587ba651bb9ddf210973569e6f041723410c0a",
    "dfs_exact.cpp": "f87a85bad41e341b843926a7c707ba8233969d4338d58000b34ab20d334e70e0",
-   "cells.py": "4ace5e53254980710dd54b98e75208693c0686f4a8a1bb5f90cb03ee03d00b4f",
-   "verify.py": "238c636ae3a1ed6aee99d702047df5edfa76c74750dceb1c85233a66eaba84fa"
+   "cells.py": "f16a8511e3fb8d7d4cfe47a7594ce39764c919e4056051b7438d35aae538b93d",
+   "verify.py": "ccbd3bceba4204e4a71e811ba812c1641b623c80b9f2e82945a4ba303558101b"
   },
   "solver": "python-sat (kissat404 / cadical195) via pysat.solvers",
   "machine": "arm64 Darwin 27.2.0"
  },
  "criterion": {
-  "upper": "a witness the independent literal checker accepts: python3 verify.py check 4 5 19 <set> must print valid=True",
-  "lower": "no m below the value: the counting bound of lean/ModularGolomb/Counting.lean below it, and for every modulus above the counting bound an exhaustive enumeration (dfs_exact) whose node count is quoted",
+  "upper": "a witness the independent literal checker accepts: python3 verify.py check 4 5 19 <set> --rule strict must print valid=True",
+  "lower": "no m below 19: the counting bound of lean/ModularGolomb/Counting.lean below it, and for every modulus above the counting bound an exhaustive walk (dfs_exact, its RESULT and COUNT lines quoted verbatim in run.moduli)",
   "kernel": "lake comparator --paranoid on theorem Note.cell_4_5"
  },
  "run": {
@@ -35,10 +35,11 @@
    {
     "m": 19,
     "verdict": "SAT",
-    "sat_seconds": 0.054,
+    "sat_seconds": 0.03,
     "vars": 1909,
     "clauses": 4376,
-    "dfs": "RESULT m=19 g=4 n=9 rule=strict found=1 nodes=193 leaves=1 cap_prunes=548"
+    "dfs": "RESULT m=19 g=4 n=9 rule=strict refl=1 prefix=0 found=1 nodes=193 leaves=1 cap_prunes=548 seconds=0.00",
+    "count": "COUNT valid_sets=1"
    }
   ],
   "witness": [
@@ -52,9 +53,9 @@
    17,
    18
   ],
-  "witness_checker_line": "g=4 b=5 m=19 S=[0, 2, 4, 9, 10, 13, 16, 17, 18] valid=True",
-  "wall_clock_seconds": 0.05,
-  "when": "2026-12-15T16:30:12Z"
+  "witness_checker_line": "rule=strict g=4 b=5 m=19 S=[0, 2, 4, 9, 10, 13, 16, 17, 18] canonical=True valid=True",
+  "wall_clock_seconds": 0.03,
+  "when": "2026-12-15T19:49:41Z"
  },
  "result": {
   "verdict": "accepted",

@@ -65,5 +65,5 @@ cheapest way to check that a solver agrees with ours on the definition:
 | (3,5) | 21 | 20 | strict: counting, then 20 by walk; soft: counting only |
 | (3,6) | 26 | 24 | soft: counting only; strict: counting, then 25 by walk |
 | (3,7) | 33 | 32 | counting, then 31 (and 32 strict) by walk |
-| (3,8) | 40 | open | counting, then 38, 39 by walk |
-| (3,10) | 56 | 56 | counting; 53 by Bruck–Ryser–Chowla; 54, 55 by walk |
+| (3,8) | 40 | 40 | counting, then 38, 39 by walk |
+| (3,10) | 56 | 56 | counting; 53 by Bruck–Ryser–Chowla; soft 52 by walk; 54, 55 by walk |

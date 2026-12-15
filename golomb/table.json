@@ -65,10 +65,10 @@
    ],
    "note": "",
    "dfs": [
-    "RESULT m=15 g=2 n=6 rule=soft refl=1 prefix=0 found=0 nodes=2485 leaves=1152 cap_prunes=787 seconds=0.00",
-    "RESULT m=16 g=2 n=6 rule=soft refl=1 prefix=0 found=0 nodes=3424 leaves=1722 cap_prunes=1083 seconds=0.00",
-    "RESULT m=17 g=2 n=6 rule=soft refl=1 prefix=0 found=0 nodes=5550 leaves=3233 cap_prunes=1022 seconds=0.00",
-    "RESULT m=18 g=2 n=6 rule=soft refl=1 prefix=0 found=1 nodes=92 leaves=72 cap_prunes=36 seconds=0.00"
+    "COUNT valid_sets=0",
+    "COUNT valid_sets=0",
+    "COUNT valid_sets=0",
+    "COUNT valid_sets=1"
    ]
   },
   {
@@ -91,7 +91,11 @@
     12
    ],
    "note": "16, 17 excluded by the soft walk (a strict ruler is a soft one)",
-   "dfs": []
+   "dfs": [
+    "COUNT valid_sets=0",
+    "COUNT valid_sets=0",
+    "COUNT valid_sets=1"
+   ]
   },
   {
    "g": 2,
@@ -115,9 +119,9 @@
    ],
    "note": "",
    "dfs": [
-    "RESULT m=22 g=2 n=7 rule=strict refl=1 prefix=0 found=0 nodes=9604 leaves=0 cap_prunes=22806 seconds=0.00",
-    "RESULT m=23 g=2 n=7 rule=strict refl=1 prefix=0 found=0 nodes=13230 leaves=0 cap_prunes=33024 seconds=0.00",
-    "RESULT m=24 g=2 n=7 rule=strict refl=1 prefix=0 found=1 nodes=11 leaves=1 cap_prunes=51 seconds=0.00"
+    "COUNT valid_sets=0",
+    "COUNT valid_sets=0",
+    "COUNT valid_sets=1"
    ]
   },
   {
@@ -218,7 +222,7 @@
    ],
    "note": "",
    "dfs": [
-    "RESULT m=20 g=3 n=8 rule=soft refl=1 prefix=0 found=1 nodes=579 leaves=373 cap_prunes=404 seconds=0.00"
+    "COUNT valid_sets=1"
    ]
   },
   {
@@ -227,7 +231,7 @@
    "notes": 8,
    "rule": "strict",
    "smallest_m": 21,
-   "counting_bound": 18,
+   "counting_bound": 20,
    "excluded_by_search": [
     20
    ],
@@ -242,7 +246,10 @@
     16
    ],
    "note": "the soft witness at 20 carries four pairs on shifts 5, 10, 15 and is not strict",
-   "dfs": []
+   "dfs": [
+    "COUNT valid_sets=0",
+    "COUNT valid_sets=1"
+   ]
   },
   {
    "g": 3,
@@ -265,7 +272,7 @@
    ],
    "note": "",
    "dfs": [
-    "RESULT m=24 g=3 n=9 rule=soft refl=1 prefix=0 found=1 nodes=10772 leaves=4313 cap_prunes=13381 seconds=0.00"
+    "COUNT valid_sets=1"
    ]
   },
   {
@@ -291,8 +298,8 @@
    ],
    "note": "",
    "dfs": [
-    "RESULT m=25 g=3 n=9 rule=strict found=0 nodes=175862 leaves=0 cap_prunes=306126",
-    "RESULT m=26 g=3 n=9 rule=strict found=1 nodes=1761 leaves=1 cap_prunes=6703"
+    "COUNT valid_sets=0",
+    "COUNT valid_sets=1"
    ]
   },
   {
@@ -319,8 +326,8 @@
    ],
    "note": "",
    "dfs": [
-    "RESULT m=31 g=3 n=10 rule=soft refl=1 prefix=0 found=0 nodes=8408670 leaves=2183800 cap_prunes=8540532 seconds=1.79",
-    "RESULT m=32 g=3 n=10 rule=soft refl=1 prefix=0 found=1 nodes=40045 leaves=19587 cap_prunes=65565 seconds=0.01"
+    "COUNT valid_sets=0",
+    "COUNT valid_sets=1"
    ]
   },
   {
@@ -348,9 +355,9 @@
    ],
    "note": "",
    "dfs": [
-    "RESULT m=31 g=3 n=10 rule=strict found=0 nodes=1578043 leaves=0 cap_prunes=3419869",
-    "RESULT m=32 g=3 n=10 rule=strict refl=1 prefix=0 found=0 nodes=1888159 leaves=0 cap_prunes=4299256 seconds=0.25",
-    "RESULT m=33 g=3 n=10 rule=strict refl=1 prefix=0 found=1 nodes=22 leaves=1 cap_prunes=115 seconds=0.00"
+    "COUNT valid_sets=0",
+    "COUNT valid_sets=0",
+    "COUNT valid_sets=1"
    ]
   },
   {
@@ -435,7 +442,7 @@
    ],
    "note": "",
    "dfs": [
-    "RESULT m=15 g=4 n=8 rule=soft refl=1 prefix=0 found=1 nodes=161 leaves=92 cap_prunes=54 seconds=0.00"
+    "COUNT valid_sets=1"
    ]
   },
   {
@@ -458,7 +465,7 @@
    ],
    "note": "",
    "dfs": [
-    "RESULT m=15 g=4 n=8 rule=strict found=1 nodes=42 leaves=1 cap_prunes=93"
+    "COUNT valid_sets=1"
    ]
   },
   {
@@ -482,7 +489,7 @@
    ],
    "note": "",
    "dfs": [
-    "RESULT m=19 g=4 n=9 rule=soft refl=1 prefix=0 found=1 nodes=1030 leaves=520 cap_prunes=681 seconds=0.00"
+    "COUNT valid_sets=1"
    ]
   },
   {
@@ -506,7 +513,7 @@
    ],
    "note": "",
    "dfs": [
-    "RESULT m=19 g=4 n=9 rule=strict found=1 nodes=193 leaves=1 cap_prunes=548"
+    "COUNT valid_sets=1"
    ]
   },
   {
@@ -761,6 +768,7 @@
    "smallest_m": 56,
    "counting_bound": 52,
    "excluded_by_search": [
+    52,
     54,
     55
    ],
@@ -782,7 +790,7 @@
     34,
     40
    ],
-   "note": "the soft and strict rules coincide at 53 and 55 (gcd(4,m) = 1), and 54 is excluded for the soft rule itself; so the row has the same value under both rules"
+   "note": "the soft counting bound reaches 52 and is attained there (156 = 3*51 + 3), so it excludes only m < 52; 52 itself is the soft walk's (1 305 662 081 nodes, no leaf); 53 by Bruck-Ryser-Chowla (the rules coincide there); 54 under the soft rule (2 119 398 913 nodes); 55 by the strict walk (2 775 540 129 nodes, the rules coincide as gcd(4,55) = 1); 56 is the pin's witness"
   }
  ],
  "toolchain": {

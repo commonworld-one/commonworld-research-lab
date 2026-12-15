@@ -28,3 +28,7 @@ import ModularGolomb
 #print axioms ModularGolomb.Note.row_3_10_at_53
 #print axioms ModularGolomb.Note.row_3_10_at_54
 #print axioms ModularGolomb.Note.row_3_10_at_55
+#print axioms ModularGolomb.Note.cell_4_6_strict
+#print axioms ModularGolomb.Note.cell_5_4_strict
+#print axioms ModularGolomb.Note.cell_3_8_strict
+

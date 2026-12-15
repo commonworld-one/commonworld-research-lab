@@ -59,7 +59,7 @@ def main():
     divs = [d for d in range(1, m) if m % d == 0]
     order = a.order or max(divs)
     q = m // order
-    cand = [p for p in all_profiles(n, q, order) if profile_ok(m, n, a.g, p)]
+    cand = [p for p in all_profiles(n, q, order) if profile_ok(m, n, a.g, p, a.rule)]
     print(f"cell ({a.g},{a.b}) m={m} rule={a.rule}: subgroup of order {order} (q={q} cosets), "
           f"{len(cand)} profiles survive the coset counting constraints", flush=True)
     t0 = time.time()

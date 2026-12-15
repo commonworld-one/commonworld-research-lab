@@ -12,9 +12,9 @@
   "machine": "arm64 Darwin 27.2.0",
   "solver": "kissat404 via sat_exact.py, plus dfs_exact for the independent walk",
   "script_sha256": {
-   "cells.py": "4ace5e53254980710dd54b98e75208693c0686f4a8a1bb5f90cb03ee03d00b4f",
+   "cells.py": "f16a8511e3fb8d7d4cfe47a7594ce39764c919e4056051b7438d35aae538b93d",
    "dfs_exact.cpp": "f87a85bad41e341b843926a7c707ba8233969d4338d58000b34ab20d334e70e0",
-   "verify.py": "238c636ae3a1ed6aee99d702047df5edfa76c74750dceb1c85233a66eaba84fa"
+   "verify.py": "ccbd3bceba4204e4a71e811ba812c1641b623c80b9f2e82945a4ba303558101b"
   }
  },
  "date": "2026-12-15",

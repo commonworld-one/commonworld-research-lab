@@ -17,15 +17,15 @@
   "scripts": {
    "sat_exact.py": "8f52dfe487b4bd938955120a59587ba651bb9ddf210973569e6f041723410c0a",
    "dfs_exact.cpp": "f87a85bad41e341b843926a7c707ba8233969d4338d58000b34ab20d334e70e0",
-   "cells.py": "4ace5e53254980710dd54b98e75208693c0686f4a8a1bb5f90cb03ee03d00b4f",
-   "verify.py": "238c636ae3a1ed6aee99d702047df5edfa76c74750dceb1c85233a66eaba84fa"
+   "cells.py": "f16a8511e3fb8d7d4cfe47a7594ce39764c919e4056051b7438d35aae538b93d",
+   "verify.py": "ccbd3bceba4204e4a71e811ba812c1641b623c80b9f2e82945a4ba303558101b"
   },
   "solver": "python-sat (kissat404 / cadical195) via pysat.solvers",
   "machine": "arm64 Darwin 27.2.0"
  },
  "criterion": {
-  "upper": "a witness the independent literal checker accepts: python3 verify.py check 3 7 33 <set> must print valid=True",
-  "lower": "no m below the value: the counting bound of lean/ModularGolomb/Counting.lean below it, and for every modulus above the counting bound an exhaustive enumeration (dfs_exact) whose node count is quoted",
+  "upper": "a witness the independent literal checker accepts: python3 verify.py check 3 7 33 <set> --rule strict must print valid=True",
+  "lower": "no m below 33: the counting bound of lean/ModularGolomb/Counting.lean below it, and for every modulus above the counting bound an exhaustive walk (dfs_exact, its RESULT and COUNT lines quoted verbatim in run.moduli)",
   "kernel": "lake comparator --paranoid on theorem Note.cell_3_7_strict"
  },
  "run": {
@@ -35,26 +35,29 @@
    {
     "m": 31,
     "verdict": "UNSAT",
-    "sat_seconds": 10.709,
+    "sat_seconds": 7.843,
     "vars": 4171,
     "clauses": 10022,
-    "dfs": "RESULT m=31 g=3 n=10 rule=strict found=0 nodes=1578043 leaves=0 cap_prunes=3419869"
+    "dfs": "RESULT m=31 g=3 n=10 rule=strict refl=1 prefix=0 found=0 nodes=1578043 leaves=0 cap_prunes=3419869 seconds=0.21",
+    "count": "COUNT valid_sets=0"
    },
    {
     "m": 32,
     "verdict": "UNSAT",
-    "sat_seconds": 13.271,
+    "sat_seconds": 8.84,
     "vars": 4440,
     "clauses": 10678,
-    "dfs": "RESULT m=32 g=3 n=10 rule=strict refl=1 prefix=0 found=0 nodes=1888159 leaves=0 cap_prunes=4299256 seconds=0.25"
+    "dfs": "RESULT m=32 g=3 n=10 rule=strict refl=1 prefix=0 found=0 nodes=1888159 leaves=0 cap_prunes=4299256 seconds=0.28",
+    "count": "COUNT valid_sets=0"
    },
    {
     "m": 33,
     "verdict": "SAT",
-    "sat_seconds": 0.053,
+    "sat_seconds": 0.039,
     "vars": 4717,
     "clauses": 11354,
-    "dfs": "RESULT m=33 g=3 n=10 rule=strict refl=1 prefix=0 found=1 nodes=22 leaves=1 cap_prunes=115 seconds=0.00"
+    "dfs": "RESULT m=33 g=3 n=10 rule=strict refl=1 prefix=0 found=1 nodes=22 leaves=1 cap_prunes=115 seconds=0.00",
+    "count": "COUNT valid_sets=1"
    }
   ],
   "witness": [
@@ -69,9 +72,9 @@
    27,
    28
   ],
-  "witness_checker_line": "g=3 b=7 m=33 S=[0, 3, 5, 8, 9, 12, 16, 26, 27, 28] valid=True",
-  "wall_clock_seconds": 24.03,
-  "when": "2026-12-15T16:30:11Z"
+  "witness_checker_line": "rule=strict g=3 b=7 m=33 S=[0, 3, 5, 8, 9, 12, 16, 26, 27, 28] canonical=True valid=True",
+  "wall_clock_seconds": 17.21,
+  "when": "2026-12-15T19:45:48Z"
  },
  "result": {
   "verdict": "accepted",

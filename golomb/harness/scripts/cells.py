@@ -42,17 +42,31 @@ def counting_bound(g, b, soft):
 
 
 def dfs(g, b, m, soft):
+    """The literal walk on one modulus. `result` is the walk's own accounting line and `count` its
+    verdict line — both are quoted verbatim in the records, so a record's numbers can be diffed
+    against a fresh run character by character."""
     exe = HERE / "dfs_exact"
     cmd = [str(exe), str(g), str(b), str(m)] + (["--soft"] if soft else []) + ["--refl"]
     t0 = time.time()
+    if not exe.exists():
+        raise SystemExit(f"cells.py: {exe} is missing — run ./run_all.sh build first")
     p = subprocess.run(cmd, capture_output=True, text=True, timeout=3600)
     out = p.stdout.strip().splitlines()
-    tail = out[-1] if out else ""
+    result = next((l for l in out if l.startswith("RESULT")), "")
+    count = next((l for l in out if l.startswith("COUNT")), "")
     S = None
     for line in out:
         if line.startswith("M="):
             S = [int(x) for x in line.split("S=")[1].split(",")]
-    return dict(found=p.returncode == 1, set=S, line=tail, seconds=round(time.time() - t0, 3))
+    # dfs_exact exits 0 (nothing found) or 1 (found); anything else is a broken tool, and a run
+    # without its accounting lines is not evidence. Either way the cell gets no verdict.
+    if p.returncode not in (0, 1) or not result or not count:
+        raise SystemExit(
+            f"cells.py: dfs_exact failed on ({g},{b}) at m = {m} under {soft and 'soft' or 'strict'}: "
+            f"exit {p.returncode}, RESULT {'present' if result else 'missing'}, "
+            f"COUNT {'present' if count else 'missing'}; stderr: {p.stderr.strip()[-300:]}")
+    return dict(found=p.returncode == 1, set=S, result=result, count=count,
+                seconds=round(time.time() - t0, 3))
 
 
 def run_cell(g, b, rule, solver="kissat404", max_moduli=8, dfs_for_unsat=True):

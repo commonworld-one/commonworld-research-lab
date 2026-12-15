@@ -26,7 +26,9 @@ so" into "the cell is closed".
 **What already exists.** `ModularGolomb/Walk.lean` in the third pass proves both halves for the
 straightforward implementation (multiplicities recomputed from the prefix), plus translation
 invariance, with axiom closure exactly `[propext, Classical.choice, Quot.sound]`. What it does not do
-is *run*: at ≈ 150 nodes/s in the kernel, the `m = 55` instance (2 775 540 129 nodes) is out of reach.
+is *run*: at the kernel's measured rate of tens of nodes per second, the `m = 55` instance
+(2 775 540 129 nodes) is years of compute; even the packed prototype, which runs at about 5·10^4
+nodes/s under `#eval` and is not kernel-checked, needs roughly 15 CPU-hours.
 
 **Two ways to improve on it.**
 

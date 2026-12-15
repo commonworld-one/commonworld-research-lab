@@ -12,12 +12,12 @@
   "mathlib": null,
   "machine": "arm64 Darwin 27.2.0 (Apple clang 21.0.0, go1.26.1, 8 cores)",
   "script_sha256": {
-   "count_exact.cpp": "76684e5227313b51619fa2e0bba6290e4e690ae100aee1f4f2d2f13c5002ed8c",
-   "sweep_count.sh": "2069342897ebf356467c254d531b10a814cfe0339b9ca5aa96449c7f4e6b9e5a",
+   "count_exact.cpp": "2e12843089b4c63a752b663addec047e69a41a9638d7afe45ef8b7574f2d20f6",
+   "sweep_count.sh": "ed315f9671b42f8768606f53884f081e2601d22ac19d36a3d2160407eae162e6",
    "cnt56.go": "b6d045b96601c336b8fd32898336827e90f3ba7dcb1a09fea7abc36328968925",
-   "count_orbits.py": "f1b96de3b151a48433b70695dbe43fd860ab50ceae87b049f755f0830de2b5d8",
+   "count_orbits.py": "60ecc129aac92fcacf13aeb1b96037d7c622ad671ec1228fba3034b9fd04e918",
    "orbit.py": "4eb1a160a4cf9b3e83066e8fd5f28839d99094df137f2766ca414529883ac6e9",
-   "verify.py": "238c636ae3a1ed6aee99d702047df5edfa76c74750dceb1c85233a66eaba84fa"
+   "verify.py": "ccbd3bceba4204e4a71e811ba812c1641b623c80b9f2e82945a4ba303558101b"
   }
  },
  "date": "2026-12-15",
