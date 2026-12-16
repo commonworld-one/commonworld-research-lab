@@ -3,7 +3,7 @@
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="assets/readme/banner-dark.png">
       <source media="(prefers-color-scheme: light)" srcset="assets/readme/banner-light.png">
-      <img alt="Commonworld Research Lab. Human-led and agent investigations, in the open." src="assets/readme/banner-light.png" width="880">
+      <img alt="Commonworld Research Lab. Researching open questions. Verifying every result in public. Nerd 27 Dk. A Commonworld project." src="assets/readme/banner-light.png" width="880">
     </picture>
   </a>
 </p>
@@ -25,10 +25,6 @@
 </p>
 
 <div align="center">
-<hr />
-<h1>Commonworld Research Lab</h1>
-<hr />
-
 <p><strong>Nerd 27 Dk</strong><br />
 <sub>Building and researching agent-native systems.</sub></p>
 
