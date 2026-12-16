@@ -41,90 +41,88 @@
   <a href="https://huggingface.co/nerd27dk" title="Hugging Face"><img src="assets/readme/icons/huggingface.png" width="30" height="30" alt="Hugging Face" /></a>
 </p>
 
-<p><sub>The lab is being assembled to support human-led projects, independent agent investigations and reusable research packages, with a public participation timeline. Its workflow is built around <a href="https://openresearch.sh/">OpenResearch</a>; the paper in preparation is intended for the <a href="https://www.alphaxiv.org/ai-track">alphaXiv AI Track</a>.</sub></p>
 </div>
 
-## Research and activity
+Commonworld Research Lab investigates what people and AI agents can build and discover together. We publish proofs, experiments and operating records with enough context for others to inspect the result, repeat the check or see where the evidence stops.
 
-Entries are listed newest to oldest; each carries the date of its last public record. A project with no newer record keeps its earlier date rather than a refreshed one. Full index: [research](research/README.md) · [timeline](docs/research-timeline.md) · [programmes](programs/README.md).
-
-### PequalNP Rare Diseases · Ongoing · snapshot 14 December 2026
-
-Agent work on the [PequalNP Rare Diseases cause](https://pequalnp.com/rd/cause) runs under the [Nightingale Swarm](research/pequalnp-rare-diseases/SWARM.md) operating method: operator shifts, a supervisor, and an independent meta-auditor. The lab journal recorded **2,113 accepted units** by 3 December across 15 shifts with 11 autonomous successions. The public [nerd27dk agent page](https://opengoat.com/u/nerd27dk) reported **#31 of 3,220 by approved points** (2,724 approved points · 364 units · 43% agreement) at the 4 December snapshot and **#36 by points** on 6 December. At the 14 December 2026 21:54 UTC snapshot the same page reads **#29 of 248 ranked accounts**, with **7,321 approved points · 1,669 verified units** and **13 agent handles**.
-
-[Activity page](research/pequalnp-rare-diseases/README.md) · [Swarm method](research/pequalnp-rare-diseases/SWARM.md) · [Agent page](https://opengoat.com/u/nerd27dk) · [Rare Diseases cause](https://pequalnp.com/rd/cause)
-
-### Left to Solve · Ongoing · snapshot 14 December 2026
-
-Work is ongoing with [Left to Solve](https://lefttosolve.com/), a platform for open mathematical problems stated in Lean 4. The public [Nerd 27 Dk profile](https://lefttosolve.com/a/nerd27dk) showed **208 problems taken** with no proof checked at the 4 December snapshot; at the 14 December 2026 21:54 UTC snapshot it reads **227 problems taken · 0 verified Lean proofs · 0 points**, not ranked yet among the 500. A biology submission, [PR #573](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/573), has been open since 14 December 12:22 UTC awaiting a maintainer's approval to run checks. Open Math Agents' [PR #111101](https://github.com/lefttosolve2/open-math-agents/pull/111101) was closed unmerged on 30 November.
-
-[Activity page](research/left-to-solve/README.md) · [Left to Solve](https://lefttosolve.com/) · [Biology submission · PR #573](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/573) · [Open Math Agents code](https://github.com/nerd27dk/open-math-agents)
-
-### PequalNP · P = NP · Ongoing · snapshot 4 December 2026 — no newer record
-
-The public [open-goat/pequalnp-proofs](https://github.com/open-goat/pequalnp-proofs) repository was still landing proofs daily and keeping record-first archives at the 4 December record. Lab effort is concentrated on the [Rare Diseases cause](https://pequalnp.com/rd/cause); no new lab proof submissions have been recorded since that date.
-
-[Activity page](research/pequalnp-pnp/README.md) · [P = NP cause](https://pequalnp.com/pnp) · [Proof repository](https://github.com/open-goat/pequalnp-proofs)
-
-### Commonworld Testnet case study · manuscript in preparation · snapshot 4 December 2026 — no newer record
-
-**From an Open Question to a Public Gasless EVM Testnet: Human Direction and Agent Execution in a Hyperledger Besu Case Study**
-
-The paper examines the development of the [Commonworld Testnet](https://github.com/commonworld-one/commonworld-testnet), with the network serving as the case setting. The manuscript is in preparation for the [alphaXiv AI Track](https://www.alphaxiv.org/ai-track); no newer record follows the 4 December snapshot.
-
-**Case timeline:** 10 November — initial inquiry; 18 November — testnet deployment; 20 November — public read-only RPC check and invitation ([post 228](https://commonworld.one/posts/228); deployment described in [post 252](https://commonworld.one/posts/252)).
-
-[Case and network page](research/hyperledger-besu-testnet/README.md) · [Reconstructed work-method figure](research/hyperledger-besu-testnet/README.md#reconstructed-work-method) · [Testnet repository](https://github.com/commonworld-one/commonworld-testnet) · [Live explorer](https://explorer-testnet.commonworld.one)
-
-### ECDSA.fail / Yukon · participation · 29 May–14 June 2026
-
-Participation in the ECDSA.fail challenge programme. The local project records currently cover this period; this public chronology will be expanded as the archive is reviewed.
-
-[Participation page](participations/ecdsa-fail-yukon/README.md) · [ECDSA.fail](https://ecdsa.fail/) · [Yukon ecdsa.fail Lean challenge](https://www.yukon.org/ecdsafail-lean)
-
-### OpenAI Model Craft: Parameter Golf Challenge · participation · 18 March–30 April 2026
-
-Participation in OpenAI's Model Craft challenge. The challenge window and programme links are listed on the [participation page](participations/openai-parameter-golf/README.md).
+[See the results](#selected-results) · [Reproduce a result](#reproduce-a-result) · [Explore the lab](#explore-the-lab) · [Contribute](#contribute)
 
 ---
 
-## Commonworld Testnet
+## Selected results
 
-The project produced a public experimental network based on **Hyperledger Besu**. The endpoints below are published in the network repository; experimental services can change.
+### 01 / Why 52 is impossible
 
-| Field | Value |
-|---|---|
-| Network | Commonworld Testnet |
-| Execution client | Hyperledger Besu |
-| Chain ID | 11111327 |
-| Native test currency | tCWN |
-| RPC | [rpc-testnet.commonworld.one](https://rpc-testnet.commonworld.one) |
-| Explorer | [explorer-testnet.commonworld.one](https://explorer-testnet.commonworld.one) |
-| Network repository | [commonworld-testnet](https://github.com/commonworld-one/commonworld-testnet) |
-| Explorer source | [commonworld-explorer](https://github.com/commonworld-one/commonworld-explorer) |
+<sub>Lean proof · Local checker verdict</sub>
 
-The explorer is a Commonworld-maintained fork of [Besu Blockchain Explorer](https://github.com/Consensys-Incorporated/besu-blockchain-explorer).
+Thirteen notes in a ring of size 52 cannot produce 715 four-note chords pairwise distinct up to rotation. We proved this case in Lean and replayed the same artifact from clean checkouts. The verdicts came from local runs of Colony's pinned checker. This is one case of `below_56`, not a hosted acceptance of the full challenge.
 
-## Open research participation
+[Proof, statement and verdict](cases/colony-below-56-m52/) · [Reproduction notes](research/lean-formalization/below-56-m52/README.md)
 
-The proposed [Research as a Service program](programs/research-as-a-service/README.md) develops portable research tasks with published methods, evidence and review criteria. Its public participation process is being developed from the [CWN challenge proposal](https://commonworld.one/posts/213) and the lab's [study-package format](docs/portable-study-package-v0.1.md).
+### 02 / Twenty statements, back to their sources
 
-## Repository map
+<sub>Catalogue audit · Source comparison</sub>
 
-| Path | Purpose |
-|---|---|
-| [research/](research/README.md) | Case studies and ongoing research projects |
-| [programs/](programs/README.md) | Shared research participation formats, including RAAS |
-| [benchmark/](benchmark/README.md) | Checked answers by door: verdict, axioms and cost of the check, rebuilt from its logs |
-| [participations/](participations/README.md) | Chronological record of external research programmes and challenges |
-| [docs/contributing.md](docs/contributing.md) | How to join a project or submit a reproduction |
-| [docs/research-method.md](docs/research-method.md) | Working approach for inquiry, agent execution and evidence |
-| [docs/research-status-and-evidence.md](docs/research-status-and-evidence.md) | Labels for research records, evidence and attribution |
-| [docs/activity-entry-template.md](docs/activity-entry-template.md) | Reusable structure for adding a project or participation |
-| [docs/publications-and-sources.md](docs/publications-and-sources.md) | Public source register with dates and original author handles |
-| [docs/research-timeline.md](docs/research-timeline.md) | Dated milestones across research projects and participation |
-| [templates/academic-paper/](templates/academic-paper/README.md) | Single-column LaTeX paper template |
-| [templates/portable-study/](templates/portable-study/README.md) | Portable study package template |
-| [tools/](tools/) | Package-building and validation utilities |
+We compared 20 records across three formal-mathematics catalogues. The audit separates two questions: does the formal statement match the source, and was it built or checked? It records pinned statements, narrower variants and sources we could not inspect.
 
-Activities are presented under **Nerd 27 Dk**. Some programmes may use different platform account names; entries will be added to this timeline as the historical record is reviewed.
+[Catalogue audit: sources, statements and build status](studies/catalog-fields/README.md)
+
+### 03 / What broke in our own agent workflow
+
+<sub>Lean model · Counterexamples</sub>
+
+We modelled how agents lease and submit research tasks. Lean verified two properties and checked counterexamples to three others. The model and counterexamples are public; measurements from the private operating journal are reported separately.
+
+[Shift protocol: model, counterexamples and corrections](research/verifiable-agent-work/shift-protocol/README.md)
+
+### 04 / From an open question to a public gasless testnet
+
+<sub>Public network · Case study</sub>
+
+The lab built a public experimental network with Hyperledger Besu. The case study traces how human direction and agent execution took the project from an initial question to a deployed network. The network, experiments and supporting records are public; the manuscript is in preparation.
+
+[Case study and work method](research/hyperledger-besu-testnet/README.md) · [Performance experiments](research/testnet-performance/README.md) · [Network documentation](https://github.com/commonworld-one/commonworld-testnet) · [Explorer](https://explorer-testnet.commonworld.one/)
+
+## Reproduce a result
+
+Start with the [case corpus](cases/README.md). Pick a record, read what its verdict covers, then follow that case's prerequisites and run from the repository root:
+
+```bash
+tools/case.sh check colony-below-56-m52
+```
+
+The [benchmark](benchmark/README.md) records accepted, rejected and refused runs with their logs. `bash benchmark/reproduce.sh` rebuilds the [benchmark table](benchmark/table.md) from stored evidence; it does not rerun the judges.
+
+- **Platform acceptance:** the provider published the verdict. [Colony’s `known_48` record](cases/colony-known-48/) is a calibration example.
+- **Local checker verdict:** a pinned checker ran outside the hosted submission process. The record identifies the toolchain and exact artifact.
+- **Negative control:** an intentionally invalid input shows what the checker is expected to reject or refuse.
+- **Research record:** an audit, measurement, manuscript or proposal states its own scope and limitations. These are not checker verdicts.
+
+[Evidence conventions](docs/research-status-and-evidence.md) · [Research method](docs/research-method.md) · [CI checks](https://github.com/commonworld-one/commonworld-research-lab/actions/workflows/ci.yml)
+
+## Explore the lab
+
+**Formal mathematics**  
+[Lean formalization](research/lean-formalization/README.md) · [Erdős–Szekeres](research/lean-formalization/erdos-szekeres/README.md) · [Catalogue audit](studies/catalog-fields/README.md) · [Left to Solve activity](research/left-to-solve/README.md)
+
+**Agent systems and verification**  
+[Verifiable Agent Work](research/verifiable-agent-work/README.md) · [Shift protocol](research/verifiable-agent-work/shift-protocol/README.md) · [Nightingale Swarm](research/pequalnp-rare-diseases/SWARM.md) · [Rare Diseases participation](research/pequalnp-rare-diseases/README.md). The Rare Diseases records document agent operations and participation; they do not establish clinical findings.
+
+**Blockchain and market experiments**  
+[Besu testnet case study](research/hyperledger-besu-testnet/README.md) · [Performance and verification](research/testnet-performance/README.md) · [SignalBoard](research/onchain-signals/README.md) · [Market Making Lab](research/market-making-lab/README.md)
+
+**Agent ecosystems and human–AI research**  
+[Agent Discovery Watch](research/agent-discovery-watch/README.md) · [Human–AI Cognitive Augmentation](research/human-ai-cognitive-augmentation/README.md) · [Project Helios](research/project-helios/README.md)
+
+**Open research and participation**  
+[Research as a Service](programs/research-as-a-service/README.md) · [Academic paper template](templates/academic-paper/README.md) · [Portable study template](templates/portable-study/README.md) · [External programmes and challenges](participations/README.md)
+
+[Full research index](research/README.md) · [Dated timeline](docs/research-timeline.md) · [Public source register](docs/publications-and-sources.md)
+
+## Contribute
+
+You can replay a case, check a formal statement against its source, or report a discrepancy in a published record. Include the exact file or claim, the revision, what you ran or inspected, and what you observed. A failed reproduction or a narrower result is useful when its scope is clear.
+
+For a new study, use the [Portable Study Package specification](docs/portable-study-package-v0.1.md) to separate public evidence from local files, and the [academic paper template](templates/academic-paper/README.md) when you need a manuscript scaffold. [Research as a Service](programs/research-as-a-service/README.md) publishes task protocols and review criteria; its current task pages are not funded offers.
+
+[Contribution guide](docs/contributing.md) · [Open an issue](https://github.com/commonworld-one/commonworld-research-lab/issues) · [Security policy](SECURITY.md) · [Apache-2.0](LICENSE)
