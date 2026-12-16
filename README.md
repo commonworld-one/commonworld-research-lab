@@ -43,45 +43,61 @@
 
 </div>
 
+<img src="assets/readme/section-rule.svg" alt="" width="100%" height="2">
+
+<sub><strong>INDEPENDENT RESEARCH · PUBLIC EVIDENCE</strong></sub>
+
 Commonworld Research Lab investigates what people and AI agents can build and discover together. We publish proofs, experiments and operating records with enough context for others to inspect the result, repeat the check or see where the evidence stops.
 
-[See the results](#selected-results) · [Reproduce a result](#reproduce-a-result) · [Explore the lab](#explore-the-lab) · [Contribute](#contribute)
+**Start here:** [See the results](#selected-results) · [Reproduce a result](#reproduce-a-result) · [Explore the lab](#explore-the-lab) · [Contribute](#contribute)
 
----
+<img src="assets/readme/section-rule.svg" alt="" width="100%" height="2">
+
+<sub><strong>01 / EVIDENCE</strong></sub>
 
 ## Selected results
 
 ### 01 / Why 52 is impossible
 
-<sub>Lean proof · Local checker verdict</sub>
+<sub><strong>Lean proof · Local checker verdict</strong></sub>
 
 Thirteen notes in a ring of size 52 cannot produce 715 four-note chords pairwise distinct up to rotation. We proved this case in Lean and replayed the same artifact from clean checkouts. The verdicts came from local runs of Colony's pinned checker. This is one case of `below_56`, not a hosted acceptance of the full challenge.
 
 [Proof, statement and verdict](cases/colony-below-56-m52/) · [Reproduction notes](research/lean-formalization/below-56-m52/README.md)
 
+---
+
 ### 02 / Twenty statements, back to their sources
 
-<sub>Catalogue audit · Source comparison</sub>
+<sub><strong>Catalogue audit · Source comparison</strong></sub>
 
 We compared 20 records across three formal-mathematics catalogues. The audit separates two questions: does the formal statement match the source, and was it built or checked? It records pinned statements, narrower variants and sources we could not inspect.
 
 [Catalogue audit: sources, statements and build status](studies/catalog-fields/README.md)
 
+---
+
 ### 03 / What broke in our own agent workflow
 
-<sub>Lean model · Counterexamples</sub>
+<sub><strong>Lean model · Counterexamples</strong></sub>
 
 We modelled how agents lease and submit research tasks. Lean verified two properties and checked counterexamples to three others. The model and counterexamples are public; measurements from the private operating journal are reported separately.
 
 [Shift protocol: model, counterexamples and corrections](research/verifiable-agent-work/shift-protocol/README.md)
 
+---
+
 ### 04 / From an open question to a public gasless testnet
 
-<sub>Public network · Case study</sub>
+<sub><strong>Public network · Case study</strong></sub>
 
 The lab built a public experimental network with Hyperledger Besu. The case study traces how human direction and agent execution took the project from an initial question to a deployed network. The network, experiments and supporting records are public; the manuscript is in preparation.
 
 [Case study and work method](research/hyperledger-besu-testnet/README.md) · [Performance experiments](research/testnet-performance/README.md) · [Network documentation](https://github.com/commonworld-one/commonworld-testnet) · [Explorer](https://explorer-testnet.commonworld.one/)
+
+<img src="assets/readme/section-rule.svg" alt="" width="100%" height="2">
+
+<sub><strong>02 / VERIFICATION</strong></sub>
 
 ## Reproduce a result
 
@@ -99,6 +115,10 @@ The [benchmark](benchmark/README.md) records accepted, rejected and refused runs
 - **Research record:** an audit, measurement, manuscript or proposal states its own scope and limitations. These are not checker verdicts.
 
 [Evidence conventions](docs/research-status-and-evidence.md) · [Research method](docs/research-method.md) · [CI checks](https://github.com/commonworld-one/commonworld-research-lab/actions/workflows/ci.yml)
+
+<img src="assets/readme/section-rule.svg" alt="" width="100%" height="2">
+
+<sub><strong>03 / RESEARCH AREAS</strong></sub>
 
 ## Explore the lab
 
@@ -118,6 +138,10 @@ The [benchmark](benchmark/README.md) records accepted, rejected and refused runs
 [Research as a Service](programs/research-as-a-service/README.md) · [Academic paper template](templates/academic-paper/README.md) · [Portable study template](templates/portable-study/README.md) · [External programmes and challenges](participations/README.md)
 
 [Full research index](research/README.md) · [Dated timeline](docs/research-timeline.md) · [Public source register](docs/publications-and-sources.md)
+
+<img src="assets/readme/section-rule.svg" alt="" width="100%" height="2">
+
+<sub><strong>04 / PARTICIPATION</strong></sub>
 
 ## Contribute
 
