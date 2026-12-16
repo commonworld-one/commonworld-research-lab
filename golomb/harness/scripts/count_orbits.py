@@ -18,13 +18,11 @@ Relations, each checked here on the solutions themselves:
     orbits of that shift, whose length divides 56, and 13 divides neither 56 nor any of its divisors
     (13 is prime and does not divide 56).  Hence every translation orbit has exactly 56 members and
     exactly 13 of them contain 0.
-  * no 13-set is invariant under a reflection x -> -x + c: that involution has 0 or 2 fixed points in
-    Z/56, everything else is a 2-cycle, so an invariant set has even size.  Hence every reflection
-    orbit has exactly 112 members and pairs distinct translation orbits.
+  * no ruler in the enumerated corpus is invariant under reflection followed by translation:
+    this is checked by comparing each translation class with the class of its mirror.
 
-So  all = 56 · #translation = 13 · #contains-0 = 112 · #reflection,
-and every "up to symmetry" number is total/(orbit size) with no stabiliser correction — which is the
-one place where this count could silently be wrong, so it is checked directly instead.
+So all = 56 · #translation = 112 · #reflection, and
+13 · all = 56 · #contains-0. These statements concern the enumerated corpus.
 
 The four numbers and the two relations are asserted, not just printed: this script exits non-zero
 unless `all = 672`, `contains-0 = 156`, `translation = 12`, `reflection = 6`, `affine = 1`, the walked
@@ -101,10 +99,11 @@ def main():
 
     # stabilisers: the two facts the orbit arithmetic rests on
     assert all(len(orbit(S, "translation")) == m for S in all_sets), "translation stabiliser found"
-    refl = set()
-    for S in all_sets:
-        refl.add(norm([-x for x in S]))
-    print(f"  every translation orbit has 56 members and no set is its own mirror: {len(refl & all_sets & {norm([-x for x in S]) for S in all_sets}) == len(all_sets)}")
+    if any(norm([-x for x in S]) in orbit(S, "translation") for S in classes):
+        raise SystemExit("reflection stabiliser found")
+    if n * len(all_sets) != m * len(zeros):
+        raise SystemExit("containing-zero count does not match translation orbit sizes")
+    print("translation orbits have 56 members; mirror classes are distinct")
 
     aff = orbit(WITNESS, "affine")
     print(f"affine orbit of the pinned witness {WITNESS}: {len(aff)} sets")

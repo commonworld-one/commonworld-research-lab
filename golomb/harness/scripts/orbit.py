@@ -13,10 +13,10 @@ themselves rather than assumed:
 
   * every 13-set has trivial translation stabiliser (13 does not divide 56), so each translation
     orbit has exactly 56 members and contains exactly 13 sets that contain 0;
-  * no 13-set is invariant under x -> -x + c: such a set would split into fixed points (0 or 2 of
-    them) and 2-cycles, so its size would be even.  Hence every reflection orbit has exactly 112
-    members and every set is its own mirror's distinct partner;
-  * consequently all = 56 * (#translation orbits) = 13 * (#sets containing 0) = 112 * (#half-space).
+  * the observed ruler classes have no mirror stabiliser, verified by comparison of the
+    enumerated classes, not by parity;
+  * for this census, all = 56 * (#translation orbits) = 112 * (#reflection orbits),
+    and 13 * all = 56 * (#sets containing zero).
 
 usage: python3 orbit.py S1 S2 ...   (each S a comma separated note list, e.g. 0,1,2,4,8,...)
 """

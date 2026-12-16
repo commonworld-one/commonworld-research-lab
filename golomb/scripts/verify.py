@@ -99,13 +99,15 @@ if __name__ == "__main__":
         g, b, m = int(argv[2]), int(argv[3]), int(argv[4])
         S = [int(x) for x in argv[5].split(",")]
         canon = range_ok(g, b, S, m)
-        print(f"rule={rule} g={g} b={b} m={m} S={S} canonical={canon} valid={valid(g, b, S, m, rule)}")
+        ok = valid(g, b, S, m, rule)
+        print(f"rule={rule} g={g} b={b} m={m} S={S} canonical={canon} valid={ok}")
         if not canon:
             print("  not a canonical note set: need 0 < m, exactly g + b distinct residues in 0..m-1")
         for t in range(1, m):
             a = sources(S, m, t)
             good = len(a) <= g if rule == "strict" else shift_ok(g, S, m, t)
             print(f"  t={t:2d} r={len(a):2d} sources={a} ok={good}")
+        sys.exit(0 if ok else 1)
     else:
         g, b, lo, hi = map(int, argv[2:6])
         for m, S in search(g, b, lo, hi, rule):

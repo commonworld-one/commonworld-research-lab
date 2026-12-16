@@ -112,7 +112,12 @@ int main(int argc, char** argv) {
   g = atoi(argv[1]);
   int b = atoi(argv[2]);
   m = atoi(argv[3]);
-  n = g + b;
+  const long long notes = static_cast<long long>(g) + b;
+  if (g <= 0 || b < 0 || notes > 255) {
+    fprintf(stderr, "count_exact: need positive g, nonnegative b, and at most 255 notes\n");
+    return 2;
+  }
+  n = static_cast<int>(notes);
   vector<int> prefix;
   for (int i = 4; i < argc; i++) {
     if (!strcmp(argv[i], "--soft")) soft = true;
@@ -129,10 +134,15 @@ int main(int argc, char** argv) {
   }
   if (m <= 0) { fprintf(stderr, "count_exact: the modulus must be positive\n"); return 2; }
   if (n > m) { fprintf(stderr, "count_exact: %d notes do not fit in Z/%d\n", n, m); return 2; }
-  // `cnt` holds a multiplicity in an unsigned char: a cell whose multiplicities can exceed 255 needs a
-  // wider counter, so the tool refuses it instead of wrapping.
-  if (n > 255) {
-    fprintf(stderr, "count_exact: n = %d exceeds the 255 a per-shift counter can hold\n", n);
+  if (zero) {
+    if (prefix.empty()) prefix.push_back(0);
+    else if (std::find(prefix.begin(), prefix.end(), 0) == prefix.end()) {
+      fprintf(stderr, "--zero contradicts --prefix: the prefix does not contain 0\n");
+      return 2;
+    }
+  }
+  if (prefix.size() > static_cast<size_t>(n)) {
+    fprintf(stderr, "count_exact: prefix has more entries than the target note count\n");
     return 2;
   }
   t0 = chrono::steady_clock::now();
@@ -146,14 +156,7 @@ int main(int argc, char** argv) {
   depthNode.assign(n + 1, 0);
   for (int t = 0; t < m; t++) capof[t] = g;
   if (soft)
-    for (int t = 1; t < m; t++) if (((g + 1) * t) % m == 0) capof[t] = g + 1;
-  if (zero) {
-    if (prefix.empty()) prefix.push_back(0);
-    else if (std::find(prefix.begin(), prefix.end(), 0) == prefix.end()) {
-      fprintf(stderr, "--zero contradicts --prefix: the prefix does not contain 0\n");
-      return 2;
-    }
-  }
+    for (int t = 1; t < m; t++) if (((g + 1LL) * t) % m == 0) capof[t] = g + 1;
   sort(prefix.begin(), prefix.end());
   for (size_t i = 0; i < prefix.size(); i++) {
     int x = prefix[i];

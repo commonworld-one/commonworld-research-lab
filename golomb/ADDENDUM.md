@@ -36,12 +36,11 @@ The relation between "all" and "up to symmetry" is not a division by a group ord
 
 * no 13-set is invariant under a nonzero shift — such a set would be a union of shift orbits whose
   lengths divide 56, and 13 is prime and does not divide 56;
-* no 13-set is invariant under a reflection `x ↦ -x + c` — that involution has 0 or 2 fixed points in
-  `Z/56` and everything else is a 2-cycle, so an invariant set has even size.
+* the enumerated translation classes are pairwise distinct from their own mirror classes;
+  `count_orbits.py` checks this directly. Odd cardinality alone does not rule out a reflection.
 
-Hence every stabiliser is trivial, `all = 56 · translation = 13 · containing-0 = 112 · reflection`,
-and each equality was verified on the found solutions rather than assumed. Every one of the 672 has
-multiplicity profile `{0: 3, 3: 52}`.
+Thus `all = 56 · translation = 112 · reflection` and `13 · all = 56 · containing-0`.
+Every one of the 672 has multiplicity profile `{0: 3, 3: 52}`.
 
 Two independent enumerations agree to the unit: a complete walk in C++ (`count_exact`, 3 076 888 994
 nodes over the `0 ∈ S` space, 3 074 745 079 with the reflection condition) and a second program in Go
