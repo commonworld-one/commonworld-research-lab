@@ -26,10 +26,10 @@ Research as a Service organizes bounded research questions into tasks that peopl
 
 | Task | Question | Status | Record |
 |---|---|---|---|
-| [EXP-001](EXP-001-lean-formalization.md) | Lean formalization against a provider-pinned statement and checker | Protocol published; two green verdicts recorded locally on provider pins | [Lean formalization](../../research/lean-formalization/README.md) |
-| [EXP-002](EXP-002-below-56.md) | `below_56`: moduli 53, 54 and 55 still open; 52 closed | Open and unsolved; no accepted proof | [issue 1](https://github.com/colpg/proving-ground-distinct-chords/issues/1) |
+| [EXP-001](EXP-001-lean-formalization.md) | Lean formalization against a provider-pinned statement and checker | Protocol published; one platform acceptance and two local checker verdicts recorded | [Lean formalization](../../research/lean-formalization/README.md) |
+| [EXP-002](EXP-002-below-56.md) | `below_56`: rule out valid 13-note scales below 56 or exhibit one | Lean checks the case at 52 locally; a separate lab study reports exclusions for 53–55. No hosted Colony verdict is claimed. | [Evidence by modulus](EXP-002-below-56.md#cases-in-this-queue) |
 
-EXP-001 is the first instance of the programme: a task type with a published protocol, a pinned checker and a record of accepted work. EXP-002 is the first entry in the open queue: the acceptance criterion is published, three cases are left, and no result exists. The difference is what a reader may conclude from each page — EXP-001 has two verified instances on record; EXP-002 has none.
+EXP-001 records what pinned checkers verified and distinguishes local checks from hosted acceptance. EXP-002 tracks a single Colony problem and links the lab’s mathematical evidence separately from the platform’s submission and acceptance process.
 
 ## Step 6 — recognition and the public record
 
