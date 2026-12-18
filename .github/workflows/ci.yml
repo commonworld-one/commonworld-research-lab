@@ -50,6 +50,16 @@ jobs:
         run: tools/verify-cases.sh --ci
 
 
+  public-log-paths:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Test the public log path check
+        run: python3 tools/test_check_public_log_paths.py
+      - name: Check tracked logs for home-directory paths
+        run: python3 tools/check_public_log_paths.py
+
   benchmark:
     runs-on: ubuntu-latest
     timeout-minutes: 5
