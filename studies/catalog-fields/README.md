@@ -28,7 +28,7 @@ Pins: FC `d7374a80e898669310656782dac731c1739a4665` (main, 2026-12-14T22:30Z), F
 | B3 | `OeisA100475.conjecture` | `d7374a8` | `FormalConjectures/OEIS/100475.lean:134` | `58b6331ad0b48be2…` | not built | match |
 | B4 | `AgohGiuga.agoh_giuga.variants.equivalence` | `d7374a8` | `FormalConjectures/Wikipedia/AgohGiuga.lean:76` | `5093e1fb794bbbfb…` | `sorryAx` | match |
 | B5 | `AuslanderReiten.auslander_reiten.variants.normal` | `d7374a8` | `FormalConjectures/Paper/AuslanderReiten.lean:154` | `f4031952243ec299…` | clean, external artifact | narrowed |
-| B6 | `Green100.green_100.variants.residuallyFinite_isSofic` | `d7374a8` | `FormalConjectures/GreensOpenProblems/100.lean:199` | `e388787bb35a6a79…` | not built | match |
+| B6 | `Green100.green_100.variants.residuallyFinite_isSofic` | `d7374a8` | `FormalConjectures/GreensOpenProblems/100.lean:199` | `e388787bb35a6a79…` | not built | narrowed |
 | B7 | `Arxiv.«0805.3777».isGenericRank_cube` | `d7374a8` | `FormalConjectures/Arxiv/0805.3777/TensorRank.lean:240` | `b4776abb4a9dad67…` | not built | narrowed |
 | B8 | `Mathoverflow210811.kriesell_conjecture.variants.minDegree_lt_33_over_100` | `d7374a8` | `FormalConjectures/Mathoverflow/210811.lean:155` | `b9f68ceae5f1b80e…` | not built | differs |
 | C1 | `Erdos1005.erdos_1005` | `d7374a8` | `FormalConjectures/ErdosProblems/1005.lean:70` | `0a8b4ffb0960c207…` | `sorryAx` | weaker |
@@ -78,7 +78,7 @@ verdict. That step is unverified, not passed. Seven of the eight Palomar artifac
 - Artifact sha256: `c1a99fc56ba347763a7485132e7e936020de65289e0124350f31a9d680294492`
 - Text scan (comments removed): sorry 0, axiom 0, native_decide 0, unsafe 0, over 50 declarations
 - Build: not built
-- Acceptance: solution (theorem OMA.solution : type_of% @<цель>)
+- Acceptance: solution (theorem OMA.solution : type_of% @<target>)
 - Fidelity: **narrowed** — source https://www.erdosproblems.com/1032
 
 > We say that a graph is $4$-chromatic critical if it has chromatic number $4$, and removing any edge decreases the chromatic number to $3$. Is there, for arbitrarily large $n$, a $4$-chromatic critical graph on $n$ vertices with minimum degree $\gg n$? ... This problem is also open for $5$-chromatic critical graphs.
@@ -103,7 +103,7 @@ theorem erdos_1032.variants.five :
 - Artifact sha256: `ed800f9eea3d120842cf8f15492f1fdf8a3f67a023d8bc4c2b15a787a58d1069`
 - Text scan (comments removed): sorry 0, axiom 0, native_decide 0, unsafe 0, over 3 declarations
 - Build: not built
-- Acceptance: solution (theorem OMA.solution : type_of% @<цель>)
+- Acceptance: solution (theorem OMA.solution : type_of% @<target>)
 - Fidelity: **match** — source https://oeis.org/A079727
 
 > Conjectures: if prime p is in A003625 then 1) a(p^2) == 8 + p^2 (mod p^3)
@@ -127,7 +127,7 @@ theorem conjecture1 (p : ℕ) (hp : OeisA3625.A p) :
 - Artifact sha256: `7385062e193454939975a8a16f59d360b35ea917843f2da323a9de67885ce93c`
 - Text scan (comments removed): sorry 0, axiom 0, native_decide 0, unsafe 0, over 19 declarations
 - Build: not built
-- Acceptance: solution (theorem OMA.solution : type_of% @<цель>)
+- Acceptance: solution (theorem OMA.solution : type_of% @<target>)
 - Fidelity: **narrowed** — source https://mathoverflow.net/questions/417600
 
 > Question: Which pentagon gives the least packing density on the Euclidean plane?
@@ -204,7 +204,7 @@ end OMA.S_mo_417600
 - Artifact sha256: `fae321f21135befe3570f2d82c385cd93288c44845572a8bfa658d4b4145bec8`
 - Text scan (comments removed): sorry 0, axiom 0, native_decide 0, unsafe 0, over 140 declarations
 - Build: not built
-- Acceptance: solution (theorem OMA.solution : type_of% @<цель>)
+- Acceptance: solution (theorem OMA.solution : type_of% @<target>)
 - Fidelity: **narrowed** — source https://arxiv.org/abs/1803.05008
 
 > We also conjecture and support numerically a tight upper bound for the cut-off.
@@ -288,7 +288,7 @@ end OMA.S_arxiv_1803_05008
 - Artifact sha256: `61a9a4e7eecd34919627d1c9ad5bf71f019ec11d0c4cdf070b2010cd9e85fe1c`
 - Text scan (comments removed): sorry 0, axiom 0, native_decide 0, unsafe 0, over 197 declarations
 - Build: not built
-- Acceptance: solution (theorem OMA.solution : type_of% @<цель>)
+- Acceptance: solution (theorem OMA.solution : type_of% @<target>)
 - Fidelity: **match** — source https://oeis.org/A370237
 
 > Conjecture: a(n) = (1/(2^13 * 3^4 * 5 * 7)) * (35*n^6 - 819*n^5 + 7589*n^4 - 36009*n^3 + 93464*n^2 - 129060*n + 95040)/((2*n - 11)*(2*n - 9)*(2*n - 7)*(2*n - 5)*(2*n - 3)*(2*n - 1)) * (1/(n-8)!) * (2*n)!/n!.
@@ -365,7 +365,7 @@ end OMA.S_oeis_a370237
 - Artifact sha256: `31e1699686eeb2b1784827f2b5a7ff2d4724d872a0615007e28cfd79f76c3b5d`
 - Text scan (comments removed): sorry 0, axiom 0, native_decide 0, unsafe 0, over 10 declarations
 - Build: not built
-- Acceptance: disproof (theorem OMA.disproof : ¬ type_of% @<цель>)
+- Acceptance: disproof (theorem OMA.disproof : ¬ type_of% @<target>)
 - Fidelity: **unreadable source** — source https://www.openproblemgarden.org/op/atomicity_of_the_poset_of_multifuncoids
 
 > Conjecture   The poset of completary multifuncoids of the form is for every sets and : \item atomic; \item atomistic.
@@ -433,7 +433,7 @@ end OMA.S_opg_atomicity_of_the_poset_of_multifuncoids
 - Artifact sha256: `34896b04bea1c1e2f91995f64b9714ca967b93f12401874756d9b85798e83bcb`
 - Text scan (comments removed): sorry 0, axiom 0, native_decide 0, unsafe 0, over 36 declarations
 - Build: not built
-- Acceptance: disproof (theorem OMA.disproof : ¬ type_of% @<цель>)
+- Acceptance: disproof (theorem OMA.disproof : ¬ type_of% @<target>)
 - Fidelity: **match** — source https://arxiv.org/abs/2506.23631
 
 > **Problem 4.2.** Let $\Omega \subset \mathbb{R}$ be a finite union of three or more intervals. If $\Omega$ weakly tiles its complement, must it also tile its complement properly?
@@ -459,7 +459,7 @@ theorem problem_4_2 :
 - Artifact sha256: `d24a5668ce97f04faa61bd7d1b576b78f83e0386c25b09e84f183ffec1c14087`
 - Text scan (comments removed): sorry 0, axiom 0, native_decide 0, unsafe 0, over 9 declarations
 - Build: not built
-- Acceptance: solution (theorem OMA.solution : type_of% @<цель>)
+- Acceptance: solution (theorem OMA.solution : type_of% @<target>)
 - Fidelity: **match** — source https://doi.org/10.21203/rs.3.rs-11410600/v1
 
 > Conjecture (Bellini, 2026): for every even n and every a ≠ 0, F_a is not CCZ-equivalent to a permutation of 𝔽_{2^n}.
@@ -638,9 +638,8 @@ theorem auslander_reiten.variants.normal [IsDomain R] [IsIntegrallyClosed R]
 - Fetch: `https://raw.githubusercontent.com/google-deepmind/formal-conjectures/d7374a80e898669310656782dac731c1739a4665/FormalConjectures/GreensOpenProblems/100.lean`
 - Artifact: `ChironTheCentaur/formal-conjectures-proofs@6ae55c74e397 (Palomar PALOMAR-2026-12-04-000054)`
 - Build: not built
-- Fidelity: **match** — source https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf
-
-> The *Green’s Open Problems* PDF could not be opened during this review.
+- Fidelity: **narrowed** relative to [Green, Problem 100, pp. 47–48](https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf#page=47). Green asks whether every group is sofic; the Lean statement restricts the question to residually finite groups and states the known result in [Pestov (2008), Example 4.2](https://arxiv.org/abs/0804.3968).
+- Source check (18 December 2026): the PDF was unavailable during the original audit and was consulted for this correction. The external proof was not built or rechecked.
 
 
 ```lean
