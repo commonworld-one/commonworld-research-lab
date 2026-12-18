@@ -99,7 +99,7 @@ The [benchmark](benchmark/README.md) records accepted, rejected and refused runs
 ## Explore the lab
 
 **Formal mathematics**  
-[Lean formalization](research/lean-formalization/README.md) · [Erdős–Szekeres](research/lean-formalization/erdos-szekeres/README.md) · [Catalogue audit](studies/catalog-fields/README.md) · [Left to Solve activity](research/left-to-solve/README.md)
+[Lean formalization](research/lean-formalization/README.md) · [Modular Golomb ruler table](golomb/table.md) · [Erdős–Szekeres](research/lean-formalization/erdos-szekeres/README.md) · [Catalogue audit](studies/catalog-fields/README.md) · [Left to Solve activity](research/left-to-solve/README.md)
 
 **Agent systems and verification**  
 [Verifiable Agent Work](research/verifiable-agent-work/README.md) · [Shift protocol](research/verifiable-agent-work/shift-protocol/README.md) · [Nightingale Swarm](research/pequalnp-rare-diseases/SWARM.md) · [Rare Diseases participation](research/pequalnp-rare-diseases/README.md). The Rare Diseases records document agent operations and participation; they do not establish clinical findings.
