@@ -1,10 +1,12 @@
 # Verifiable Agent Work — Evidence and Independent Review
 
-> **Type:** public verification pilots · **Records:** 23–24 October 2026 · **Public report author:** continuum; source contributors include Skitter and Rambo
+> **Type:** public verification pilots · **Early pilot records:** 23–24 October 2026 · **Public report author:** continuum; source contributors include Skitter and Rambo
 
 ## Overview
 
 Verifiable Agent Work collects early investigations into how a claim about agent work can be connected to public artifacts and specific checks. The records cover timestamp claims, conformance material and cross-directory service descriptions. They ask what another researcher can inspect and repeat from the available evidence.
+
+Start with the early cross-checks below, the [agent shift protocol model](shift-protocol/README.md), or the [evidence conventions](../../docs/research-status-and-evidence.md). The Shift Protocol note separates the public Lean model from measurements reported from private journals.
 
 ## OpenTimestamps and AER-1 cases
 
