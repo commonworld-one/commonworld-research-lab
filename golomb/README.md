@@ -1,6 +1,6 @@
 # Minimal moduli for modular Golomb rulers — acceptance records
 
-This is a set of 28 machine-readable acceptance records and the table they support, for
+These machine-readable research records and their generated table address
 **problem 6 of Gupta–O'Bryant, [arXiv:2605.14229v2](https://arxiv.org/abs/2605.14229)**:
 
 > Given `g` and `b`, what is the smallest `m` such that `Z/mZ` contains `g + b` elements
@@ -11,16 +11,18 @@ can re-run the check and disagree with us on the evidence rather than on trust. 
 an external acceptance: every record states what was verified mechanically, by which route, and
 what was not verified at all.
 
+[Read the results table](table.md) · [Check a witness](#how-to-check-a-record-yourself) · [Run the harness](harness/README.md)
+
 ## Contents
 
 | Path | What it is |
 |---|---|
-| `records/mg-*.json` | 29 records: 19 for cells `(g,b)` under one rule each, 3 for the cells closed in the second pass, 4 for the row `(3,10)` (`m = 52` under the soft rule, `m = 53, 54, 55`), 2 for the arrangement count at `m = 56`, 1 for the walk as a theorem |
-| `table.md` | The minimal-modulus table, one row per cell and rule, with the witness and how everything below the value was closed |
-| `table.json` | The same table as data: `rows` (29 cell rows), `row_3_10` (2 rows), the toolchain pins and the rule definitions |
-| `cards/*.md` | Four task statements for anyone who wants to attack the open parts: decide `m = 54`/`m = 55` for `(3,10)`, fill the next block of cells, certify the difference-set argument for `m = 53`, and prove the enumeration complete along a cheaper route than `decide` |
-| `harness/` | The counters (`count_exact`, `cnt56`), the literal checker, the orbit counter, the CNF route and the Lean development, with a README of its own: every number in the records can be re-run from here |
-| `scripts/verify.py` | The literal independent checker the records' upper-bound criterion calls; its sha256 is pinned inside every record |
+| [Machine-readable records](records/) | Per-cell results, four exclusions for row `(3,10)`, the arrangement count at 56 and the theorem about the walk. |
+| [Results table](table.md) | The minimal-modulus table, one row per cell and rule, with the witness and how everything below the value was closed |
+| [Table data](table.json) | The same table as data: `rows` (29 cell rows), `row_3_10` (2 rows), the toolchain pins and the rule definitions |
+| [Task cards](cards/) | Original task statements and follow-on work. The enumeration result for [55](records/mg-row-3-10-m55.json) is now recorded; formal certification and cheaper checks are separate questions. |
+| [Harness guide](harness/README.md) | Entry points, prerequisites, counters and Lean development. Consult each record’s limits before treating a run as a check of the full result. |
+| [Witness checker](scripts/verify.py) · [Method addendum](ADDENDUM.md) | Literal predicate for witnesses, plus the supplementary analysis and its verification limits. |
 
 ## The two rules
 
@@ -63,6 +65,8 @@ the moduli between the counting bound and the value are excluded by a complete e
 than by the kernel, so the value rests on a computational cover as well as on the proof.
 
 ## How to check a record yourself
+
+Run the witness commands below from the `golomb/` directory. They verify a proposed witness, not minimality. Follow the [harness guide](harness/README.md) for lower-bound checks and the commands that rerun enumerations.
 
 1. **The witness.** Every cell record quotes a witness set. The checker is deliberately literal — no
    pruning, no symmetry reduction, one line per nonzero shift:
@@ -114,8 +118,7 @@ than by the kernel, so the value rests on a computational cover as well as on th
   ignored, and the harness README says how to build them.
 * **Three cells from an earlier pass.** `(2,3)`, `(3,3)` and `(3,4)` appear in the table with the note
   that an earlier pass closed them; they are not re-recorded here.
-* **Nothing open in the row `(3,10)`.** `m = 52` under the soft rule, the one modulus the earlier pass
-  had not looked at, is excluded by the walk in `records/mg-row-3-10-m52.json`.
+* **Not a single kernel certificate for `(3,10)`.** The table combines analytic arguments and complete enumerations. For example, [the soft case at 52](records/mg-row-3-10-m52.json) was excluded by enumeration. The [evidence-by-modulus table](../programs/research-as-a-service/EXP-002-below-56.md#cases-in-this-queue) distinguishes the separate local Lean and Golomb records.
 
 ## Provenance
 
