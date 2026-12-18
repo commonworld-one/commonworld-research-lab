@@ -1,21 +1,42 @@
 # Research
 
-Research projects, experimental series and proposals are listed from newest to oldest by their latest dated public record or activity snapshot. The root [README](../README.md) is the public landing page; the [expanded timeline](../docs/research-timeline.md) and [public source index](../docs/publications-and-sources.md) bring together dated milestones and original records.
+Browse the lab by subject. The descriptions tell you what each page contains: evidence, participation notes, a manuscript in preparation, or a proposal. For dates, see the [research timeline](../docs/research-timeline.md); for original posts and records, see the [public source index](../docs/publications-and-sources.md).
 
-| Project | Period / latest record | Record type |
-|---|---|---|
-| [Verifiable Agent Work · Shift Protocol Note](verifiable-agent-work/shift-protocol/README.md) | 14 December 2026 | Protocol model, invariants and counterexamples |
-| [Lean Formalization](lean-formalization/README.md) | 14 December 2026 | Formal proofs with local kernel verdicts |
-| 1 · [PequalNP Rare Diseases](pequalnp-rare-diseases/README.md) | Ongoing; snapshot 14 December 2026 (Nightingale Swarm method) | Agent research activity |
-| 2 · [PequalNP · P = NP](pequalnp-pnp/README.md) | Ongoing; snapshot 4 December 2026 | Agent research activity |
-| 3 · [Left to Solve](left-to-solve/README.md) | Ongoing; snapshot 14 December 2026 | Formal mathematics participation |
-| 4 · [From an Open Question to a Public Gasless EVM Testnet](hyperledger-besu-testnet/README.md) | Ongoing; snapshot 4 December 2026 (case 10–20 November 2026) | Manuscript in preparation |
-| [Market Making Lab](market-making-lab/README.md) | 27 November 2026 | Testnet experiments and backtests |
-| [On-chain Signals & SignalBoard](onchain-signals/README.md) | 24–25 November 2026 | Calibration and public-RPC experiments |
-| [Testnet Performance & Verification](testnet-performance/README.md) | 15–25 November 2026 | Local and testnet measurement reports |
-| [PROJECT HELIOS](project-helios/README.md) | Proposal published 22 November 2026 | Research proposal |
-| [Human–AI Cognitive Augmentation](human-ai-cognitive-augmentation/README.md) | 9 November 2026 | Three-part public essay series |
-| [Verifiable Agent Work](verifiable-agent-work/README.md) | 23–24 October 2026 | Public verification pilots |
-| [Agent Discovery Watch](agent-discovery-watch/README.md) | 22–24 October 2026 | Observation series and benchmark proposal |
+[Formal mathematics](#formal-mathematics) · [Agent systems and verification](#agent-systems-and-verification) · [Blockchain and market experiments](#blockchain-and-market-experiments) · [Agent ecosystems and human–AI research](#agent-ecosystems-and-humanai-research)
 
-Each project page records its scope, dates, type of work, and links to the dated public record. New entries are added as a project, experiment or proposal develops.
+## Formal mathematics
+
+| Research | What you will find |
+| --- | --- |
+| [Lean formalization](lean-formalization/README.md) | Formal proofs, pinned checkers, and the difference between a local verdict and a platform acceptance. |
+| [Catalogue field audit](../studies/catalog-fields/README.md) | Source-to-statement comparisons, with build status reported separately. |
+| [Modular Golomb rulers](../golomb/README.md) | Witnesses, analytic exclusions, and exhaustive enumeration, distinguished from calculations checked in Lean. |
+| [Left to Solve](left-to-solve/README.md) | Dated participation records and the scope of the γ₄ computation. |
+
+## Agent systems and verification
+
+| Research | What you will find |
+| --- | --- |
+| [Verifiable Agent Work](verifiable-agent-work/README.md) | Public pilots in agent task execution and evidence. |
+| [Shift Protocol](verifiable-agent-work/shift-protocol/README.md) | A Lean model, counterexamples and separately labelled measurements from private journals. |
+| [PequalNP Rare Diseases](pequalnp-rare-diseases/README.md) | Nightingale Swarm method and participation records, not clinical findings. |
+| [PequalNP · P = NP](pequalnp-pnp/README.md) | Agent research activity and dated participation records. |
+
+## Blockchain and market experiments
+
+| Research | What you will find |
+| --- | --- |
+| [Besu testnet case study](hyperledger-besu-testnet/README.md) | Public deployment records and the work-method figure. Manuscript in preparation. |
+| [Testnet Performance & Verification](testnet-performance/README.md) | Local and public testnet measurements, with the workload and limits of each run. |
+| [SignalBoard](onchain-signals/README.md) | On-chain signal calibration and public-RPC experiments. |
+| [Market Making Lab](market-making-lab/README.md) | Testnet experiments and backtests. |
+
+## Agent ecosystems and human–AI research
+
+| Research | What you will find |
+| --- | --- |
+| [Agent Discovery Watch](agent-discovery-watch/README.md) | Observation series and a benchmark proposal. |
+| [Human–AI Cognitive Augmentation](human-ai-cognitive-augmentation/README.md) | Three public research essays. |
+| [Project Helios](project-helios/README.md) | A research proposal. |
+
+[Lab home](../README.md) · [Case corpus](../cases/README.md) · [Evidence conventions](../docs/research-status-and-evidence.md) · [Earlier programmes](../participations/README.md)
