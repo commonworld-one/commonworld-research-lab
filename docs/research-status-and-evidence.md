@@ -14,11 +14,23 @@ This guide describes the kinds of work and evidence represented in the lab's res
 | **Manuscript in preparation** | A scholarly manuscript being developed | Hyperledger Besu case study |
 | **Published paper** | A paper with an identifiable public publication record | Add its publication link and date |
 
+## Formal checks and provider verdicts
+
+| Label | What to link | What not to infer |
+| --- | --- | --- |
+| **Platform accepted** | The provider’s hosted verdict or its public acceptance record, for example [Colony’s `known_48`](../cases/colony-known-48/) | A hosted verdict for other artifacts or task variants |
+| **Local checker verdict** | The exact artifact, statement, toolchain pin and local log, for example [the exclusion at m = 52](../cases/colony-below-56-m52/README.md) | That the provider accepted a submission, even when the local run used the provider’s checker |
+| **Public reproduction** | The repeat run, with its input revision, toolchain, environment and outcome | That two executions imply two independent operators, or that a local replay used the hosted sandbox |
+| **Archived evidence checked** | The record and which hashes or archived outputs were matched, for example the [case corpus archive check](../cases/README.md#reproduce-a-case) | That the checker, experiment or workload ran again |
+| **Negative control** | The intentionally invalid input, expected rejection or refusal, and observed outcome | A new theorem proved or an accepted result |
+
+When a result combines methods, label each part separately. For example, [EXP-002](../programs/research-as-a-service/EXP-002-below-56.md#cases-in-this-queue) separates a local Lean verdict, an analytic argument and exhaustive enumeration.
+
 ## Evidence descriptions
 
 - **Primary artifact:** source code, a Git revision, contract, transaction, receipt, log, dataset, proof-checker output or original publication.
 - **Reported measurement:** an author or operator describes a run and its conditions, with links to the supporting record where available.
-- **Independent check:** another participant inspects a specified artifact or performs a bounded run; report exactly what that check covers.
+- **Independent check:** another party, independent of the original operator, inspects a specified artifact or performs a bounded run. State the relationship and the scope; a separate machine by itself is not evidence of operator independence.
 - **Interpretation or proposal:** an author connects evidence to an explanation, question or future study design.
 
 Use these descriptions to identify the source and scope of each claim.
