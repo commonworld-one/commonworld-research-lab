@@ -49,11 +49,11 @@ Commonworld Research Lab investigates what people and AI agents can build and di
 
 ### 01 / Why 52 is impossible
 
-<sub>Lean proof · Local checker verdict</sub>
+<sub>Lean proof · Reproduced locally · Not submitted to Colony</sub>
 
-Thirteen notes in a ring of size 52 cannot produce 715 four-note chords pairwise distinct up to rotation. We proved this case in Lean and replayed the same artifact from clean checkouts. The verdicts came from local runs of Colony's pinned checker. This is one case of `below_56`, not a hosted acceptance of the full challenge.
+Thirteen notes on a 52-position ring cannot produce 715 four-note chords that are all distinct up to rotation. Lean checked the proof, and six public reports document local replays from clean checkouts. This is one case, not a solution to the full `below_56` challenge.
 
-[Proof, statement and verdict](cases/colony-below-56-m52/) · [Reproduction notes](research/lean-formalization/below-56-m52/README.md)
+[See the proof, public replays and reproduction command](cases/colony-below-56-m52/README.md)
 
 ### 02 / Twenty statements, back to their sources
 
