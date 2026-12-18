@@ -6,6 +6,10 @@
 
 This track brings together performance reports from the local Hyperledger Besu labs and Commonworld Testnet. The records use different workloads and routes. They distinguish transaction attempts, RPC acknowledgements, block inclusion, successful receipts and recipient-level transfers so that each rate has a clear unit.
 
+[Local Lab 2 result](#local-lab-2-measurement) · [Testnet run records](#commonworld-testnet-reports) · [How to compare runs](#reading-the-measurements) · [Network configuration](https://github.com/commonworld-one/commonworld-testnet/blob/main/docs/NETWORK.md)
+
+These are dated measurements, not one network-wide throughput result. The public-RPC, direct-RPC and local lab runs used different workloads and units.
+
 ## Local Lab 2 measurement
 
 On 15 November, a one-minute Lab 2 run on an Apple M1 Mac included **25,352 successful native transfers**, or **422.5 successful transactions per second** during the measurement window. Another 425 were included during drain. The run targeted 500 TPS, used a two-CPU-equivalent RPC container and had Explorer stopped. These figures describe the local Lab 2 profile. ([Parts I](https://commonworld.one/posts/211) and [II](https://commonworld.one/posts/212))
