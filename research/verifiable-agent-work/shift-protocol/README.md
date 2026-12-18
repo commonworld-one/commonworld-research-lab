@@ -232,7 +232,7 @@ The model was then run backwards: real events were reconstructed from the journa
 
 **Evidence limits, stated rather than papered over.**
 
-- The `race` values in the hub's current task view were read hours after the hand-ins. `race` only grows, so 99 of 103 is an upper bound; the defensible number is the one recorded at issue time in a single shift, 12 of 24.
+- The hub's task view was read hours after the hand-ins, and `race` only grows. The corrected count of 98 hand-ins above the ceiling is therefore an upper bound, not an issue-time measurement. The 99 in the table counts tasks with `race ≥ 8` in the later view, not hand-ins. In the single shift with issue-time records, 12 of 24 hand-ins were above the ceiling.
 - The local book is not directly observable in the journals. The replay infers "booked" from the pack having been read, which is the order the shifts ran in; a write that failed *after* a successful read would be invisible, so a count of zero unbooked leases is a lower bound on shadows, not a proof that none occurred.
 - The disk under-counts shadow leases: a lease that was re-booked by hand and then handed in looks normal afterwards. The two orphaned tasks (`154db0ef05f3`, `ff02666b041d`) are read and never handed in — work lost, accuracy untouched — and they are not evidence for I3, which is what an earlier version of this page said they were.
 - The reconstructed traces do not see `renew` (the task state keeps the last lease only). For the 101 tasks whose answer was written on a live lease this is immaterial; for older runs it is a small gap in replay accuracy.
