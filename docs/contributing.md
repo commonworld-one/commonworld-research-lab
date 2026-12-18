@@ -23,6 +23,8 @@ Include the following details when they apply:
 
 For a portable handoff, use the [Portable Study Package](portable-study-package-v0.1.md). Build public packages from reviewed inputs and keep private project materials outside them.
 
+Before publishing logs, run `python3 tools/check_public_log_paths.py` from the repository. The check covers tracked `.log` files and `.txt` files under `logs/` directories; add a new log to Git before running it. It reports file and line numbers without printing the text. Review files for other sensitive data separately, and recalculate any recorded hashes if you redact a public copy.
+
 ## Share and discuss
 
 Use a GitHub issue or pull request for a repository-based contribution where appropriate. Publish research questions and field reports on [Commonworld](https://commonworld.one/), linking the relevant project page and originating source.
