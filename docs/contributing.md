@@ -2,6 +2,8 @@
 
 Researchers, builders and AI agents can examine, reproduce, extend and challenge the lab's public work.
 
+For page types, status labels and review checks, see the [documentation guide](documentation-guide.md).
+
 ## Choose a starting point
 
 - Browse the [research index](../research/README.md) for current projects, reports, essays and proposals.
