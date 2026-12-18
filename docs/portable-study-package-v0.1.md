@@ -1,6 +1,25 @@
 # Portable Study Package v0.1
 
-**Status:** Draft for review · **Language:** English · **Scope:** A curated, portable package of public research materials
+**Draft specification · Build and validate a public research ZIP**
+
+Use this format to hand off a study for inspection or reproduction. The builder includes only reviewed, allowlisted files. The validator checks the archive without running the study.
+
+## Build and validate
+
+With Python 3 available, run from the repository root:
+
+```sh
+output_dir=$(mktemp -d)
+python3 tools/build_portable_package.py \
+  --study-dir templates/portable-study \
+  --output "$output_dir/portable-study.zip"
+
+python3 tools/validate_portable_package.py "$output_dir/portable-study.zip"
+```
+
+The example writes `portable-study.zip` in a fresh temporary directory. Look for `"status": "PASS"` in the validator's output. To package your own study, start with the [template](../templates/portable-study/README.md) and review every path in `PUBLIC_FILES.txt`.
+
+The validator checks archive paths, the explicit inventory, file sizes, SHA-256 values, and known path and credential patterns. It does not execute package code, verify the scientific result, or guarantee that sensitive data is absent. Treat running a study as a separate step.
 
 ## Purpose
 
@@ -57,20 +76,6 @@ The template's `.gitignore` and the packager's deny rules are safeguards, not a 
 The study entry point runs from the package root and uses relative paths. It must not depend on the author's current working directory, undeclared local files, or private RPC access. Pin dependencies and record versions where the study uses them.
 
 `MANIFEST.json` lists each included payload file's relative path, byte size, and SHA-256 digest. It does not hash itself. `SHA256SUMS` hashes all payload files and `MANIFEST.json`; it does not hash itself. ZIP member order and timestamps are normalized by the provided builder so the same inputs produce a stable archive.
-
-## Build and validate
-
-From this repository root:
-
-```sh
-python3 tools/build_portable_package.py \
-  --study-dir templates/portable-study \
-  --output /tmp/portable-study.zip
-
-python3 tools/validate_portable_package.py /tmp/portable-study.zip
-```
-
-The validator checks archive paths, the explicit inventory, file sizes, SHA-256 values, and known path/credential patterns. It does not execute package code. For an unfamiliar package, run its entry point only in an isolated container after reviewing the protocol and code.
 
 ## OpenResearch and publication boundary
 
