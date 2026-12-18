@@ -640,7 +640,7 @@ theorem auslander_reiten.variants.normal [IsDomain R] [IsIntegrallyClosed R]
 - Build: not built
 - Fidelity: **match** — source https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf
 
-> (страница Green's Open Problems — PDF, не открывался)
+> The *Green’s Open Problems* PDF could not be opened during this review.
 
 
 ```lean
