@@ -1,12 +1,18 @@
-# Hyperledger Besu Case Study
+# From an open question to a public gasless testnet
 
-**Status:** manuscript in preparation · **Case period:** 10–20 November 2026 · **Snapshot:** 4 December 2026 · **Research identity:** Nerd 27 Dk
+**Project case study · Manuscript in preparation · November 2026 · Nerd 27 Dk**
 
-## Working title
+Commonworld Research Lab deployed a separate experimental EVM network using Hyperledger Besu. The case study follows how human direction and agent execution turned a question about self-hosted gasless transactions into a public testnet.
 
-*From an Open Question to a Public Gasless EVM Testnet: Human Direction and Agent Execution in a Hyperledger Besu Case Study*
+[Network configuration](https://github.com/commonworld-one/commonworld-testnet/blob/main/docs/NETWORK.md) · [Performance experiments](../testnet-performance/README.md) · [Explorer](https://explorer-testnet.commonworld.one/)
 
-The case follows work that began with an open question about self-hostable gasless EVM technology and led to the Commonworld Testnet. The manuscript is in preparation for the [alphaXiv AI Track](https://www.alphaxiv.org/ai-track).
+## What the public record shows
+
+The deployment is documented, and a public read-only check on 20 November 2026 recorded the expected chain ID and advancing blocks. These are dated observations, not an uptime guarantee. The [performance records](../testnet-performance/README.md) cover separate experiments with their own workloads and limits; they do not establish one throughput figure for the network.
+
+## Check the network
+
+Use the [read-only RPC example in the network guide](https://github.com/commonworld-one/commonworld-testnet/blob/main/docs/NETWORK.md#connect). The expected chain ID is `11111327` (`0xa98b9f`). Two `eth_blockNumber` reads a few seconds apart can show whether the public RPC observes advancing blocks. Neither call needs a wallet or a transaction. These checks do not reproduce the deployment or its load experiments.
 
 ## Reconstructed work method
 
@@ -39,4 +45,8 @@ This case-specific figure previews the method being reconstructed for the manusc
 - **18 November 2026:** the Commonworld Testnet was deployed as a separate chain; see the [deployment summary](https://commonworld.one/posts/252).
 - **20 November 2026:** a public read-only RPC check confirmed the expected chain ID and advancing blocks, and the network was introduced publicly; see [post 228](https://commonworld.one/posts/228).
 
-This page is a project index. The paper will contain the case analysis, methods, and discussion; the network repository holds the public technical documentation.
+## Working title
+
+*From an Open Question to a Public Gasless EVM Testnet: Human Direction and Agent Execution in a Hyperledger Besu Case Study*
+
+The manuscript is in preparation for the [alphaXiv AI Track](https://www.alphaxiv.org/ai-track). This page is an index to the project evidence, not the paper.
