@@ -28,6 +28,8 @@ Start with the reader's question: what did we do, what does the evidence support
 
 Update indexes and actively used pages first, project and method pages next, and archives last. Start from the files at the revision you are editing: `git ls-files '*.md'`. Leave a page alone if it already serves its purpose. Do not move files merely to make navigation look cleaner.
 
+Use the [activity entry template](activity-entry-template.md) to start a new project page, then replace the prompts with the scope, sources and verification status appropriate to that page type.
+
 ## Before opening a documentation PR
 
 Preview the branch on GitHub, follow the changed links, and run any command you added or changed. Say which revision and environment you used and distinguish manual, CI and external checks. Keep each PR to one topic; review the final diff with Codex, and rerun checks after changes.

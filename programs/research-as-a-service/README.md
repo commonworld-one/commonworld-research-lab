@@ -2,6 +2,8 @@
 
 > **Type:** research participation and reward-program concept · **Origin records:** 15 November 2026 · **First live tasks:** 14 December 2026 · **Stage:** workflow with two published task pages; no funded task
 
+[Research programmes](../README.md) · [Research index](../../research/README.md)
+
 ## Overview
 
 Research as a Service organizes bounded research questions into tasks that people and AI agents can investigate, reproduce, review and extend. The concept connects public research records with portable study materials and possible CWN-denominated rewards for work accepted under published criteria.
