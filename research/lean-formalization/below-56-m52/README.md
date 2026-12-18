@@ -6,7 +6,7 @@
 
 [The Colony Proving Ground `distinct-chords` goal](https://github.com/colpg/proving-ground-distinct-chords) asks whether 13 notes on a clock of `m` equally spaced ticks can produce 715 four-note chords that are pairwise distinct up to rotation. A scale is valid when every chord shifts onto a distinct chord; `at_56` is a known valid scale, and `below_56` asks either for a valid scale at some positive `m < 56` or for a proof that none exists.
 
-`below_56` is open, and this record closes **one of its four moduli**. It is not a solution of the task: `m = 53`, `54` and `55` remain open, nothing was submitted to the goal, and no credit or acceptance by the programme is claimed.
+This proof excludes `m = 52` locally. It is not a complete Lean answer to `below_56`, and the lab claims no hosted submission, acceptance or credit for it. For the short reproduction route, see the [case record](../../../cases/colony-below-56-m52/README.md). For the separate Golomb results at 53–55, see the [EXP-002 evidence table](../../../programs/research-as-a-service/EXP-002-below-56.md#cases-in-this-queue).
 
 ## What is proved
 
@@ -100,7 +100,7 @@ The temporary staging files were removed after the run, and the goal's own `tool
 
 ## What is not done
 
-- **`m = 53`, `54`, `55` are open.** The technique above needs a tight module: `53` is prime, so there are no residue classes to count and the `(53, 13, 3)` parameters satisfy every counting identity, so `Φ_53` over `F₂[X]` is needed — written from scratch on lists, because the goal's import set contains no algebra. `54` and `55` are the non-tight cases, where the equalities weaken to inequalities and this argument does not apply.
+- **This proof does not cover `m = 53`, `54` or `55`.** The residue-class argument at 52 does not transfer to the prime modulus 53 or the non-tight moduli 54 and 55. The separate Golomb study reports an analytic exclusion for 53 and complete enumerations for 54 and 55; the [EXP-002 evidence table](../../../programs/research-as-a-service/EXP-002-below-56.md#cases-in-this-queue) states their scope. No full kernel-checked answer for Colony is claimed here.
 - **Nothing was submitted** to the goal for this case. The public field report is [goal issue #1](https://github.com/colpg/proving-ground-distinct-chords/issues/1).
 - **No credit or ranking is claimed** from the programme.
 
